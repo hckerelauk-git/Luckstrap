@@ -23,9 +23,9 @@ A multi-purpose Roblox launcher based on [Bloxstrap](https://github.com/bloxstra
 
 ## Install
 
-Download `Luckstrap.exe` from [Releases](https://github.com/hckerelauk-git/Luckstrap/releases) and run it.
+Download a build from [Releases](https://github.com/hckerelauk-git/Luckstrap/releases).
 
-Single file, no .NET runtime required.
+`Luckstrap-full.exe` is a single file and needs no runtime. `Luckstrap-lite.exe` needs the .NET 10 desktop runtime.
 
 ## Migrating from Bloxstrap
 
@@ -51,7 +51,7 @@ No. The game process is not modified, and game memory is not read or written.
 
 **Missing DLL**
 
-Wrong file. `Luckstrap.exe` in Releases is a self-contained single file.
+`Luckstrap-lite.exe` needs the .NET 10 desktop runtime. `Luckstrap-full.exe` does not.
 
 **SSL errors**
 
@@ -96,9 +96,9 @@ MIT
 
 ## 安装
 
-从 [Releases](https://github.com/hckerelauk-git/Luckstrap/releases) 下载 `Luckstrap.exe` 运行。
+从 [Releases](https://github.com/hckerelauk-git/Luckstrap/releases) 下载。
 
-单文件，无需安装 .NET 运行时。
+`Luckstrap-full.exe` 是单文件，不需要运行时。`Luckstrap-lite.exe` 需要 .NET 10 桌面运行时。
 
 ## 从 Bloxstrap 迁移
 
@@ -124,7 +124,7 @@ MIT
 
 **提示缺少 DLL**
 
-下载的文件不对。Releases 里的 `Luckstrap.exe` 是自包含单文件。
+`Luckstrap-lite.exe` 需要 .NET 10 桌面运行时，`Luckstrap-full.exe` 不需要。
 
 **SSL 错误**
 
