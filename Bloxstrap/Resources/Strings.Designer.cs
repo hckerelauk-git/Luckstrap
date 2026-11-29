@@ -2600,6 +2600,69 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Above normal.
+        /// </summary>
+        public static string Menu_Behaviour_ProcessPriority_AboveNormal {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ProcessPriority.AboveNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Below normal.
+        /// </summary>
+        public static string Menu_Behaviour_ProcessPriority_BelowNormal {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ProcessPriority.BelowNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sets the priority of the Roblox process..
+        /// </summary>
+        public static string Menu_Behaviour_ProcessPriority_Description {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ProcessPriority.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to High.
+        /// </summary>
+        public static string Menu_Behaviour_ProcessPriority_High {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ProcessPriority.High", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Low.
+        /// </summary>
+        public static string Menu_Behaviour_ProcessPriority_Idle {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ProcessPriority.Idle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Normal.
+        /// </summary>
+        public static string Menu_Behaviour_ProcessPriority_Normal {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ProcessPriority.Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Process priority.
+        /// </summary>
+        public static string Menu_Behaviour_ProcessPriority_Title {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ProcessPriority.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Roblox in the background instead of waiting. Not recommended for slow networks. At least 3GB of free storage space is required for this feature to work..
         /// </summary>
         public static string Menu_Behaviour_BackgroundUpdates_Description {

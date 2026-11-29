@@ -509,6 +509,27 @@
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>自动更新 Luckstrap</value>
   </data>
+  <data name="Menu.Behaviour.ProcessPriority.AboveNormal" xml:space="preserve">
+    <value>高于正常</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.BelowNormal" xml:space="preserve">
+    <value>低于正常</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Description" xml:space="preserve">
+    <value>设置 Roblox 进程的优先级。</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Idle" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Title" xml:space="preserve">
+    <value>进程优先级</value>
+  </data>
   <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
     <value>再次启动 Roblox 前先确认，避免关掉正在运行的进程</value>
   </data>

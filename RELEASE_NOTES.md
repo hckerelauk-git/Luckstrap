@@ -1,8 +1,5 @@
-- Discord status: the small image is your own avatar when "Show Roblox account" is on, the game creator's avatar when off
-- Join button shows for private servers as well, not only public ones
-- Discord options apply on save, no restart
-- Buttons with no link are skipped
-- README is bilingual
+- New "Process priority" setting under Behaviour, applied on the next Roblox launch
+- Discord status shows the launcher icon and your avatar while you are not in a game
 
 **Files**
 
@@ -21,11 +18,8 @@ The two exes are single files. The zips hold the same two builds: `full-compress
 
 ---------------------------------------------------------------------------------------------------
 
-- Discord 状态：开「显示 Roblox 账户」时小图是自己的头像，关掉时是游戏作者的头像
-- 私服也会显示加入按钮，不再只有公开服务器才有
-- Discord 开关保存后立即生效，不用重启
-- 缺少链接的按钮会被跳过
-- README 改成中英双语
+- 设置 → 行为新增「进程优先级」，下次启动 Roblox 时生效
+- 没进游戏时 Discord 状态显示启动器图标和当前账号头像
 
 **文件说明**
 

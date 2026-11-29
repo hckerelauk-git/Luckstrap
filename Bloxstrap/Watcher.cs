@@ -68,6 +68,40 @@ namespace Bloxstrap
             _notifyIcon = new(this);
         }
 
+        /// <summary>
+        /// 按设置里的优先级改一次游戏进程。句柄用完立刻释放，不长时间挂着
+        /// </summary>
+        private void ApplyProcessPriority()
+        {
+            const string LOG_IDENT = "Watcher::ApplyProcessPriority";
+
+            ProcessPriorityOption option = App.Settings.Prop.ProcessPriority;
+
+            if (option == ProcessPriorityOption.Normal)
+                return;
+
+            try
+            {
+                using var process = Process.GetProcessById(_watcherData!.ProcessId);
+
+                process.PriorityClass = option switch
+                {
+                    ProcessPriorityOption.High => ProcessPriorityClass.High,
+                    ProcessPriorityOption.AboveNormal => ProcessPriorityClass.AboveNormal,
+                    ProcessPriorityOption.BelowNormal => ProcessPriorityClass.BelowNormal,
+                    ProcessPriorityOption.Idle => ProcessPriorityClass.Idle,
+                    _ => ProcessPriorityClass.Normal
+                };
+
+                App.Logger.WriteLine(LOG_IDENT, $"Priority set to {option}");
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Could not set priority to {option}");
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
+        }
+
         public void KillRobloxProcess() => CloseProcess(_watcherData!.ProcessId, true);
 
         public void CloseProcess(int pid, bool force = false)
@@ -102,6 +136,8 @@ namespace Bloxstrap
         {
             if (!_lock.IsAcquired || _watcherData is null)
                 return;
+
+            ApplyProcessPriority();
 
             ActivityWatcher?.Start();
 

@@ -57,5 +57,8 @@ namespace Bloxstrap.Models.Persistable
         /// 关掉就直接拉起已安装的 RobloxStudioBeta.exe，跳过更新和模组注入
         /// </summary>
         public bool StudioCheckForUpdates { get; set; } = true;
+
+        /// <summary>Roblox 进程优先级，启动后由 Watcher 应用一次。Normal 表示不修改。</summary>
+        public ProcessPriorityOption ProcessPriority { get; set; } = ProcessPriorityOption.Normal;
     }
 }

@@ -14,6 +14,9 @@ namespace Bloxstrap.Integrations
         // 设置里改完 Discord 相关开关，用它立刻重推一次状态
         public static DiscordRichPresence? Current { get; private set; }
 
+        // 启动器图标。Discord 客户端会把 https 直链转成 mp:external，不用在应用后台上传资源
+        private const string LauncherIconUrl = "https://raw.githubusercontent.com/hckerelauk-git/Luckstrap/main/Images/Luckstrap.png";
+
         private readonly DiscordRpcClient _rpcClient = new(DiscordApplicationId);
         private readonly ActivityWatcher _activityWatcher;
         private readonly Queue<Message> _messageQueue = new();
@@ -69,7 +72,12 @@ namespace Bloxstrap.Integrations
                 App.Logger.WriteLine(LOG_IDENT, $"Lost connection to Discord RPC - {e.Reason} ({e.Code})");
 
             if (App.Settings.Prop.UseDiscordRichPresence)
+            {
                 StartClient();
+
+                // 启动时游戏还没进服务器，先把主页状态推上去
+                _ = Task.Run(() => SetCurrentGame());
+            }
         }
 
         private void StartClient()
@@ -392,6 +400,51 @@ namespace Bloxstrap.Integrations
             }
         }
 
+        /// <summary>
+        /// 没进游戏时的状态：大图启动器图标，小图当前登录账号的头像
+        /// </summary>
+        private async Task SetLauncherPresenceAsync()
+        {
+            const string LOG_IDENT = "DiscordRichPresence::SetLauncherPresence";
+
+            string smallImage = "";
+            string smallImageText = "";
+
+            try
+            {
+                AccountSnapshot? account = CurrentAccount.ReadLocal();
+
+                if (account is not null && account.UserId > 0)
+                {
+                    var userDetails = await UserDetails.Fetch(account.UserId);
+
+                    smallImage = userDetails.Thumbnail.ImageUrl ?? "";
+                    smallImageText = $"{userDetails.Data.DisplayName} (@{userDetails.Data.Name})";
+                }
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
+
+            _currentPresence = new DiscordRPC.RichPresence
+            {
+                Details = "In the Roblox app",
+                State = "Not in a game",
+                Assets = new Assets
+                {
+                    LargeImageKey = LauncherIconUrl,
+                    LargeImageText = App.ProjectName,
+                    SmallImageKey = smallImage,
+                    SmallImageText = smallImageText
+                }
+            };
+
+            _originalPresence = _currentPresence.Clone();
+
+            UpdatePresence();
+        }
+
         public async Task<bool> SetCurrentGame()
         {
             const string LOG_IDENT = "DiscordRichPresence::SetCurrentGame";
@@ -408,12 +461,12 @@ namespace Bloxstrap.Integrations
 
             if (!_activityWatcher.InGame)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Not in game, clearing presence");
+                App.Logger.WriteLine(LOG_IDENT, "Not in game, showing launcher presence");
 
-                _currentPresence = _originalPresence =  null;
                 _messageQueue.Clear();
 
-                UpdatePresence();
+                await SetLauncherPresenceAsync();
+
                 return true;
             }
 

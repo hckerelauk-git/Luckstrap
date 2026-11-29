@@ -30,6 +30,22 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public Visibility WebEnvironmentVisibility => App.Settings.Prop.DeveloperMode ? Visibility.Visible : Visibility.Collapsed;
 
+        // 顺序要和 ProcessPriorityOption 的枚举顺序一致
+        public string[] ProcessPriorityOptions => new[]
+        {
+            Strings.Menu_Behaviour_ProcessPriority_High,
+            Strings.Menu_Behaviour_ProcessPriority_AboveNormal,
+            Strings.Menu_Behaviour_ProcessPriority_Normal,
+            Strings.Menu_Behaviour_ProcessPriority_BelowNormal,
+            Strings.Menu_Behaviour_ProcessPriority_Idle
+        };
+
+        public int ProcessPriorityIndex
+        {
+            get => (int)App.Settings.Prop.ProcessPriority;
+            set => App.Settings.Prop.ProcessPriority = (ProcessPriorityOption)value;
+        }
+
         public bool ShouldExportConfig { get; set; } = true;
 
         public bool ShouldExportLogs { get; set; } = true;
