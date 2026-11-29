@@ -15,7 +15,7 @@
 
 The two exes are single files. The zips hold the same two builds: `full-compressed` is self-extracting and adds about a second to startup, `lite-compressed` extracts to an exe and a set of dlls in the same folder.
 
-`Luckstrap.exe` without a suffix is for auto-update from older versions.
+`Luckstrap.exe` without a suffix is the compressed self-contained build. Older clients use it for auto-update.
 
 `lite` builds require the .NET 10 desktop runtime.
 
@@ -38,6 +38,6 @@ The two exes are single files. The zips hold the same two builds: `full-compress
 
 两个 exe 都是单文件。压缩包里是同样的两个版本：`full-compressed` 启动时自解压，启动时间多约一秒；`lite-compressed` 解压后是 exe 和若干 dll，放在同一目录。
 
-不带后缀的 `Luckstrap.exe` 供旧版本自动更新使用。
+不带后缀的 `Luckstrap.exe` 是压缩且自带运行时的版本，供旧版本自动更新使用。
 
 `lite` 版本需要 .NET 10 桌面运行时。
