@@ -241,7 +241,8 @@ namespace Bloxstrap.Integrations
             ulong? smallImgFetch = null;
             ulong? largeImgFetch = null;
 
-            if (presenceData.SmallImage is not null)
+            // 开了「显示 Roblox 账户」就不让游戏改小图
+            if (presenceData.SmallImage is not null && !App.Settings.Prop.ShowAccountOnRichPresence)
             {
                 if (presenceData.SmallImage.Clear)
                 {
