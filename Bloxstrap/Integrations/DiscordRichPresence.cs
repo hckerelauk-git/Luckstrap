@@ -436,7 +436,7 @@ namespace Bloxstrap.Integrations
             if (String.IsNullOrEmpty(smallImage))
             {
                 smallImage = await GetCreatorIconAsync(universeDetails.Data.Creator) ?? "";
-                smallImageText = universeDetails.Data.Creator?.Name ?? "";
+                smallImageText = universeDetails.Data.Creator.Name;
             }
 
             if (!_activityWatcher.InGame || placeId != activity.PlaceId)
