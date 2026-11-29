@@ -35,6 +35,9 @@ namespace Bloxstrap.Integrations
 
         private bool _visible = true;
 
+        // 客户端连不连 Discord 由「显示游戏活动」决定，关着就不建连接
+        private bool _clientStarted;
+
         public DiscordRichPresence(ActivityWatcher activityWatcher)
         {
             const string LOG_IDENT = "DiscordRichPresence";
@@ -65,6 +68,16 @@ namespace Bloxstrap.Integrations
             _rpcClient.OnClose += (_, e) =>
                 App.Logger.WriteLine(LOG_IDENT, $"Lost connection to Discord RPC - {e.Reason} ({e.Code})");
 
+            if (App.Settings.Prop.UseDiscordRichPresence)
+                StartClient();
+        }
+
+        private void StartClient()
+        {
+            if (_clientStarted)
+                return;
+
+            _clientStarted = true;
             _rpcClient.Initialize();
         }
 
@@ -135,8 +148,11 @@ namespace Bloxstrap.Integrations
 
                 if (_currentPresence != null)
                 {
-                    _currentPresence.Assets.SmallImageKey = smallUrl;
-                    _currentPresence.Assets.LargeImageKey = largeUrl;
+                    if (!String.IsNullOrEmpty(smallUrl))
+                        _currentPresence.Assets.SmallImageKey = smallUrl;
+
+                    if (!String.IsNullOrEmpty(largeUrl))
+                        _currentPresence.Assets.LargeImageKey = largeUrl;
                 }
             }
             else if (smallImg != null)
@@ -151,7 +167,7 @@ namespace Bloxstrap.Integrations
 
                 AddToThumbnailCache((ulong)smallImg, url);
 
-                if (_currentPresence != null)
+                if (_currentPresence != null && !String.IsNullOrEmpty(url))
                     _currentPresence.Assets.SmallImageKey = url;
             }
             else if (largeImg != null)
@@ -166,7 +182,7 @@ namespace Bloxstrap.Integrations
 
                 AddToThumbnailCache((ulong)largeImg, url);
 
-                if (_currentPresence != null)
+                if (_currentPresence != null && !String.IsNullOrEmpty(url))
                     _currentPresence.Assets.LargeImageKey = url;
             }
 
@@ -331,9 +347,16 @@ namespace Bloxstrap.Integrations
             _visible = visible;
 
             if (_visible)
+            {
                 UpdatePresence();
+            }
             else
-                _rpcClient.ClearPresence();
+            {
+                if (_clientStarted)
+                    _rpcClient.ClearPresence();
+
+                _arRpc?.Clear();
+            }
         }
 
         /// <summary>
@@ -372,7 +395,17 @@ namespace Bloxstrap.Integrations
         public async Task<bool> SetCurrentGame()
         {
             const string LOG_IDENT = "DiscordRichPresence::SetCurrentGame";
-            
+
+            // 关掉状态功能就不查游戏资料，也不推
+            if (!App.Settings.Prop.UseDiscordRichPresence)
+            {
+                _currentPresence = _originalPresence = null;
+                _messageQueue.Clear();
+
+                UpdatePresence();
+                return true;
+            }
+
             if (!_activityWatcher.InGame)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Not in game, clearing presence");
@@ -476,7 +509,7 @@ namespace Bloxstrap.Integrations
             // this is used for configuration from BloxstrapRPC
             _originalPresence = _currentPresence.Clone();
 
-            if (_messageQueue.Any())
+            while (_messageQueue.Any())
             {
                 App.Logger.WriteLine(LOG_IDENT, "Processing queued messages");
                 ProcessRPCMessage(_messageQueue.Dequeue(), false);
@@ -498,6 +531,8 @@ namespace Bloxstrap.Integrations
                 bool show = false;
 
                 if (data.ServerType == ServerType.Public)
+                    show = true;
+                else if (data.ServerType == ServerType.Private && !String.IsNullOrEmpty(data.AccessCode))
                     show = true;
                 else if (data.ServerType == ServerType.Reserved && !String.IsNullOrEmpty(data.RPCLaunchData))
                     show = true;
@@ -524,6 +559,18 @@ namespace Bloxstrap.Integrations
         public void UpdatePresence()
         {
             const string LOG_IDENT = "DiscordRichPresence::UpdatePresence";
+
+            // 关了「显示游戏活动」就清掉状态，开关立刻生效
+            if (!App.Settings.Prop.UseDiscordRichPresence)
+            {
+                if (_clientStarted)
+                    _rpcClient.ClearPresence();
+
+                _arRpc?.Clear();
+                return;
+            }
+
+            StartClient();
 
             // 每次推状态对齐一次开关
             SyncArRpcBridge();
@@ -576,7 +623,10 @@ namespace Bloxstrap.Integrations
         public void Dispose()
         {
             App.Logger.WriteLine("DiscordRichPresence::Dispose", "Cleaning up Discord RPC and Presence");
-            _rpcClient.ClearPresence();
+
+            if (_clientStarted)
+                _rpcClient.ClearPresence();
+
             _rpcClient.Dispose();
             _arRpc?.Dispose();
 

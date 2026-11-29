@@ -61,8 +61,8 @@ namespace Bloxstrap
                     };
                 }
 
-                if (App.Settings.Prop.UseDiscordRichPresence)
-                    RichPresence = new(ActivityWatcher);
+                // 一律创建，开关在推状态时判断，设置里改完不用重开游戏
+                RichPresence = new(ActivityWatcher);
             }
 
             _notifyIcon = new(this);

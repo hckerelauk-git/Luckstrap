@@ -216,11 +216,23 @@ namespace Bloxstrap.Integrations
             if (buttons is null || buttons.Length == 0)
                 return;
 
+            // 标签或链接缺一个都不发，空链接会让整组按钮失效
+            List<DiscordRPC.Button> valid = new();
+
+            foreach (DiscordRPC.Button button in buttons)
+            {
+                if (!String.IsNullOrEmpty(button.Label) && !String.IsNullOrEmpty(button.Url))
+                    valid.Add(button);
+            }
+
+            if (valid.Count == 0)
+                return;
+
             // Discord 那边按钮分两处放：显示文字在 activity.buttons，链接在 metadata.button_urls
             writer.WritePropertyName("buttons");
             writer.WriteStartArray();
 
-            foreach (DiscordRPC.Button button in buttons)
+            foreach (DiscordRPC.Button button in valid)
                 writer.WriteStringValue(button.Label);
 
             writer.WriteEndArray();
@@ -230,7 +242,7 @@ namespace Bloxstrap.Integrations
             writer.WritePropertyName("button_urls");
             writer.WriteStartArray();
 
-            foreach (DiscordRPC.Button button in buttons)
+            foreach (DiscordRPC.Button button in valid)
                 writer.WriteStringValue(ToBrowserUrl(button.Url));
 
             writer.WriteEndArray();

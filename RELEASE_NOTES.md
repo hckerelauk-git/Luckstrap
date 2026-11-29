@@ -1,5 +1,7 @@
 - Discord status: with "Show Roblox account" on the small image is your own avatar, with it off it is the game creator's avatar
-- Both Discord options take effect as soon as you save settings, no restart and no rejoining
+- Join button now shows for private servers as well, not only public ones
+- All Discord options take effect as soon as you save settings, no restart and no rejoining
+- Buttons without a link are dropped instead of breaking the whole row
 - README is now bilingual
 
 **Which file**
@@ -20,7 +22,9 @@ Unpacking a zip gives you `Luckstrap.exe`. The `full-compressed` build unpacks i
 ---------------------------------------------------------------------------------------------------
 
 - Discord 状态：开「显示 Roblox 账户」时小图是自己的头像，关掉时是游戏作者的头像
-- 两个 Discord 开关保存后立即生效，不用重启，也不用重进游戏
+- 私服也会显示加入按钮，不再只有公开服务器才有
+- Discord 的几个开关保存后立即生效，不用重启，也不用重进游戏
+- 缺少链接的按钮直接丢掉，不会把整排按钮带坏
 - README 改成中英双语
 
 **下载哪个**
