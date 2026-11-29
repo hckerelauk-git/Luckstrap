@@ -19,6 +19,7 @@ A multi-purpose Roblox launcher based on [Bloxstrap](https://github.com/bloxstra
 - **Discord status**: shows the current game and server, supports BloxstrapRPC
 - **FastFlags**: editor, presets, profiles, old client versions
 - **Mods**: death sound, mouse cursor, fonts, emoji
+- **Process priority**: sets the priority of the Roblox process
 - **Interface**: several launcher styles, follows the system language
 
 ## Install
@@ -92,6 +93,7 @@ MIT
 - **Discord 状态**：显示当前游戏与服务器，支持 BloxstrapRPC
 - **FastFlags**：编辑器、预设、方案管理、旧版客户端
 - **模组**：死亡音效、鼠标指针、字体、表情
+- **进程优先级**：设置 Roblox 进程的优先级
 - **界面**：多种启动器风格，跟随系统语言
 
 ## 安装
