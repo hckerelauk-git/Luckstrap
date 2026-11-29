@@ -1,4 +1,6 @@
-- Web Discord status now shows the game thumbnail and the account avatar
+- Discord status: with "Show Roblox account" on the small image is your own avatar, with it off it is the game creator's avatar
+- Both Discord options take effect as soon as you save settings, no restart and no rejoining
+- README is now bilingual
 
 **Which file**
 
@@ -15,9 +17,11 @@ Unpacking a zip gives you `Luckstrap.exe`. The `full-compressed` build unpacks i
 
 `lite` builds need the .NET 10 desktop runtime. If it is missing, Windows shows a prompt with a download link.
 
----
+---------------------------------------------------------------------------------------------------
 
-- 网页版 Discord 状态显示游戏封面和账号头像
+- Discord 状态：开「显示 Roblox 账户」时小图是自己的头像，关掉时是游戏作者的头像
+- 两个 Discord 开关保存后立即生效，不用重启，也不用重进游戏
+- README 改成中英双语
 
 **下载哪个**
 

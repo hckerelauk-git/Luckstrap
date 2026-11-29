@@ -44,8 +44,7 @@ namespace Bloxstrap.Integrations
         }
 
         /// <summary>
-        /// 清空历史。除了删文件，还要留个时间戳 —— 不然下次启动从 Roblox 日志补录，
-        /// 刚清掉的记录又全回来了
+        /// 清空历史。删文件之外再写一个时间戳，补录时不会把清掉的记录带回来
         /// </summary>
         public static void Clear()
         {
@@ -95,8 +94,7 @@ namespace Bloxstrap.Integrations
 
                 foreach (var entry in entries)
                 {
-                    // UniverseId 的 setter 会顺手查一次 UniverseDetails 缓存，
-                    // 缓存命中的话游戏名直接就出来了，不用等网络
+                    // UniverseId 的 setter 会查一次 UniverseDetails 缓存
                     history.Add(new ActivityData
                     {
                         UniverseId = entry.UniverseId,
@@ -125,8 +123,7 @@ namespace Bloxstrap.Integrations
         }
 
         /// <summary>
-        /// 老版本把游戏里传送也算成一局，同一个 universe 连着记好几条。
-        /// 读的时候顺手合并，保证界面上一个游戏的一局只出现一次
+        /// 读的时候合并同一个 universe 的连续记录
         /// </summary>
         private static List<ActivityData> MergeTeleports(List<ActivityData> history)
         {

@@ -4,11 +4,82 @@
 
 <h1 align="center">Luckstrap</h1>
 
-<p align="center">新一代 Roblox 启动器</p>
-
 ----
 
-基于 [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap) 修改的多功能Roblox启动器
+A multi-purpose Roblox launcher based on [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap).
+
+## Features
+
+- **Multiple accounts**: saved login states, switch without re-entering a password
+- **Favourites**: store Place IDs, game links and private server codes
+- **Quick launch**: start from favourites or recently played
+- **Region filter**: filter servers by region, or list all of them
+- **Recently played**: keeps the last 50 servers
+- **Network diagnostics**: tests each domain on the launch path
+- **Discord status**: shows the current game and server, supports BloxstrapRPC
+- **FastFlags**: editor, presets, profiles, old client versions
+- **Mods**: death sound, mouse cursor, fonts, emoji
+- **Interface**: several launcher styles, follows the system language
+
+## Install
+
+Download `Luckstrap.exe` from [Releases](https://github.com/hckerelauk-git/Luckstrap/releases) and run it.
+
+Single file, no .NET runtime required.
+
+## Migrating from Bloxstrap
+
+Install over the existing one. Config lives in `%LOCALAPPDATA%\Luckstrap`, separate from Bloxstrap.
+
+## Documentation
+
+The `?` next to each setting links to its page.
+
+- [FastFlags presets](https://github.com/hckerelauk-git/Luckstrap/wiki/FastFlags)
+- [Game tracking and Discord status](https://github.com/hckerelauk-git/Luckstrap/wiki/Activity-Tracking)
+- [Mods](https://github.com/hckerelauk-git/Luckstrap/wiki/Mods)
+- [Shortcut icons](https://github.com/hckerelauk-git/Luckstrap/wiki/Shortcut-Icons)
+- [Game language](https://github.com/hckerelauk-git/Luckstrap/wiki/Localisation)
+- [Roblox download fails](https://github.com/hckerelauk-git/Luckstrap/wiki/Unable-to-download-Roblox)
+- [Roblox crashes or does not launch](https://github.com/hckerelauk-git/Luckstrap/wiki/Roblox-crashes-or-does-not-launch)
+
+## FAQ
+
+**Will this get me banned**
+
+No. The game process is not modified, and game memory is not read or written.
+
+**Missing DLL**
+
+Wrong file. `Luckstrap.exe` in Releases is a self-contained single file.
+
+**SSL errors**
+
+Run the network diagnostics in settings.
+
+**Antivirus flags it**
+
+Unsigned binaries get false positives. The source is in this repository.
+
+**Updates**
+
+Checked at launch, downloaded through GitHub mirrors.
+
+## Building
+
+Requires the .NET 10 SDK.
+
+```
+dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained true -o publish
+```
+
+## License
+
+MIT
+
+---------------------------------------------------------------------------------------------------
+
+基于 [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap) 修改的多功能 Roblox 启动器
 
 ## 功能
 

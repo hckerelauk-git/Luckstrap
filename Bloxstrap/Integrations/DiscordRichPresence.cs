@@ -11,6 +11,9 @@ namespace Bloxstrap.Integrations
         // 名字和图标都在那个后台改，改完要等 Discord 客户端缓存刷新才看得到。
         public const string DiscordApplicationId = "1573974229865595020";
 
+        // 设置里改完 Discord 相关开关，用它立刻重推一次状态
+        public static DiscordRichPresence? Current { get; private set; }
+
         private readonly DiscordRpcClient _rpcClient = new(DiscordApplicationId);
         private readonly ActivityWatcher _activityWatcher;
         private readonly Queue<Message> _messageQueue = new();
@@ -23,6 +26,9 @@ namespace Bloxstrap.Integrations
 
         private FixedSizeList<ThumbnailCacheEntry> _thumbnailCache = new FixedSizeList<ThumbnailCacheEntry>(20);
 
+        // 作者图标缓存
+        private readonly Dictionary<long, string?> _creatorIconCache = new();
+
         private ulong? _smallImgBeingFetched = null;
         private ulong? _largeImgBeingFetched = null;
         private CancellationTokenSource? _fetchThumbnailsToken;
@@ -34,6 +40,7 @@ namespace Bloxstrap.Integrations
             const string LOG_IDENT = "DiscordRichPresence";
 
             _activityWatcher = activityWatcher;
+            Current = this;
 
             _activityWatcher.OnGameJoin += (_, _) => Task.Run(() => SetCurrentGame());
             _activityWatcher.OnGameLeave += (_, _) => Task.Run(() => SetCurrentGame());
@@ -328,6 +335,39 @@ namespace Bloxstrap.Integrations
                 _rpcClient.ClearPresence();
         }
 
+        /// <summary>
+        /// 取游戏作者图标。群组走 groups/icons，个人作者走 avatar-headshot
+        /// </summary>
+        private async Task<string?> GetCreatorIconAsync(GameCreator? creator)
+        {
+            const string LOG_IDENT = "DiscordRichPresence::GetCreatorIcon";
+
+            if (creator is null || creator.Id <= 0)
+                return null;
+
+            if (_creatorIconCache.TryGetValue(creator.Id, out string? cached))
+                return cached;
+
+            string url = String.Equals(creator.Type, "Group", StringComparison.OrdinalIgnoreCase)
+                ? $"https://thumbnails.roblox.com/v1/groups/icons?groupIds={creator.Id}&size=150x150&format=Png&isCircular=false"
+                : $"https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds={creator.Id}&size=150x150&format=Png&isCircular=false";
+
+            try
+            {
+                var response = await Http.GetJson<ApiArrayResponse<ThumbnailResponse>>(url);
+                string? imageUrl = response?.Data?.FirstOrDefault()?.ImageUrl;
+
+                _creatorIconCache[creator.Id] = imageUrl;
+
+                return imageUrl;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+                return null;
+            }
+        }
+
         public async Task<bool> SetCurrentGame()
         {
             const string LOG_IDENT = "DiscordRichPresence::SetCurrentGame";
@@ -342,11 +382,6 @@ namespace Bloxstrap.Integrations
                 UpdatePresence();
                 return true;
             }
-
-            string icon = "roblox";
-            string smallImageText = "Roblox";
-            string smallImage = "roblox";
-            
 
             var activity = _activityWatcher.Data;
             long placeId = activity.PlaceId;
@@ -377,14 +412,31 @@ namespace Bloxstrap.Integrations
 
             var universeDetails = activity.UniverseDetails!;
 
-            icon = universeDetails.Thumbnail.ImageUrl!;
+            // 大图固定是游戏封面，小图分两种：开了「显示 Roblox 账户」放自己的头像，
+            // 没开就放作者头像，群组游戏放群组图标
+            string largeImage = universeDetails.Thumbnail.ImageUrl ?? "";
+            string smallImage = "";
+            string smallImageText = "";
 
-            if (App.Settings.Prop.ShowAccountOnRichPresence)
+            if (App.Settings.Prop.ShowAccountOnRichPresence && activity.UserId > 0)
             {
-                var userDetails = await UserDetails.Fetch(activity.UserId);
+                try
+                {
+                    var userDetails = await UserDetails.Fetch(activity.UserId);
 
-                smallImage = userDetails.Thumbnail.ImageUrl!;
-                smallImageText = $"Playing on {userDetails.Data.DisplayName} (@{userDetails.Data.Name})"; // i.e. "axell (@Axelan_se)"
+                    smallImage = userDetails.Thumbnail.ImageUrl ?? "";
+                    smallImageText = $"{userDetails.Data.DisplayName} (@{userDetails.Data.Name})";
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+
+            if (String.IsNullOrEmpty(smallImage))
+            {
+                smallImage = await GetCreatorIconAsync(universeDetails.Data.Creator) ?? "";
+                smallImageText = universeDetails.Data.Creator?.Name ?? "";
             }
 
             if (!_activityWatcher.InGame || placeId != activity.PlaceId)
@@ -413,7 +465,7 @@ namespace Bloxstrap.Integrations
                 Buttons = GetButtons(),
                 Assets = new Assets
                 {
-                    LargeImageKey = icon,
+                    LargeImageKey = largeImage,
                     LargeImageText = universeDetails.Data.Name,
                     SmallImageKey = smallImage,
                     SmallImageText = smallImageText
@@ -472,8 +524,7 @@ namespace Bloxstrap.Integrations
         {
             const string LOG_IDENT = "DiscordRichPresence::UpdatePresence";
 
-            // 以前桥是在构造函数里按开关决定建不建的，用户在设置里打开得重启才生效，
-            // 看起来就是「开了没反应」。现在每次推状态都对齐一次开关
+            // 每次推状态对齐一次开关
             SyncArRpcBridge();
 
             if (_currentPresence is null)
@@ -496,9 +547,8 @@ namespace Bloxstrap.Integrations
         }
 
         /// <summary>
-        /// 网页版 Discord 没有本地 IPC 管道，桌面版那套推送碰不到它。
-        /// 开关打开就在 1337 上起一个 arRPC 兼容的桥，浏览器装插件才能显示状态。
-        /// 关掉就立刻释放端口，不然用户关了开关端口还占着，arRPC 本体反而起不来
+        /// 网页版 Discord 没有本地 IPC 管道。开关打开时在 1337 上起一个 arRPC 兼容的桥，
+        /// 浏览器装了插件才能显示状态；关掉立刻释放端口
         /// </summary>
         private void SyncArRpcBridge()
         {
@@ -528,6 +578,10 @@ namespace Bloxstrap.Integrations
             _rpcClient.ClearPresence();
             _rpcClient.Dispose();
             _arRpc?.Dispose();
+
+            if (Current == this)
+                Current = null;
+
             GC.SuppressFinalize(this);
         }
     }

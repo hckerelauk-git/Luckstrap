@@ -145,7 +145,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 ServerHistoryStore.Clear();
 
-                // 内存里那份也要清，不然下次退游戏保存时又写回来了
+                // 内存里的记录一起清
                 ActivityWatcher.Current?.History.Clear();
 
                 HistoryList.ItemsSource = null;

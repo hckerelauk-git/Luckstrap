@@ -37,7 +37,7 @@ namespace Bloxstrap.Integrations
         // 而广播是 fire-and-forget 的，那个异常最后会冒到全局异常处理器
         private readonly CancellationToken _token;
 
-        // 最后一条状态。浏览器可能比游戏晚连上来，连上先补一条，不然要等到下次游戏事件才有东西显示
+        // 最后一条状态，浏览器连上来先补发
         private string? _lastPayload;
 
         private bool _started;
@@ -617,10 +617,7 @@ namespace Bloxstrap.Integrations
                 }
                 finally
                 {
-                    // _writeLock 不跟着 Dispose 一起释放。
-                    // 以前这里 Dispose 会把信号量也 dispose 掉，另一个线程正卡在
-                    // WaitAsync/Release 上就直接抛 ObjectDisposedException，
-                    // 表现就是 arRPC 偶发一条异常日志
+                    // _writeLock 不跟着 Dispose 一起释放
                     _writeLock.Release();
                 }
             }

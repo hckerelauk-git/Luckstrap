@@ -15,11 +15,8 @@
         public string AsDocument => String.Join('\n', History);
 
         /// <summary>
-        /// 打开日志文件。会依次尝试安装目录、临时目录、LocalAppData，
-        /// 全部失败才退化成「只记在内存里」，并把失败原因写进 History。
-        ///
-        /// 以前只有一个目录，而且 <c>Directory.CreateDirectory</c> 抛异常时没人接，
-        /// 表现就是启动直接闪退或者弹「无法写入日志」然后整个会话没有日志。
+        /// 打开日志文件。依次尝试安装目录、临时目录、LocalAppData，
+        /// 全部失败就只记在内存里，并把失败原因写进 History。
         /// </summary>
         public void Initialize(bool useTempDir = false)
         {

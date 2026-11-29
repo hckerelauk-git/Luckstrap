@@ -529,8 +529,7 @@ namespace Bloxstrap
                 EnableRaisingEvents = true
             };
 
-            // 以前用 AutoResetEvent.WaitOne 阻塞等，现在改成等 Task。
-            // 顺带把句柄的生命周期交给 using，别每次启动漏一个 watcher
+            // 等日志文件出现，最多 15 秒
             var logCreated = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
             logWatcher.Created += (_, e) =>
@@ -728,10 +727,7 @@ namespace Bloxstrap
 
             var versionComparison = Utilities.CompareVersions(App.Version, releaseInfo.TagName);
 
-            // 只有远端比本机新才更新。以前这里写的是
-            //   if (IsProductionBuild && Equal || GreaterThan)
-            // && 比 || 优先，分支构建（ref 是 branch/main，IsProductionBuild 为 false）
-            // 在版本相等时会一路走到下载，每次启动都重下一遍 70MB，装完还是同一个版本
+            // 远端版本更新才下载
             if (versionComparison != VersionComparison.LessThan)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"No updates found ({App.Version} vs {releaseInfo.TagName})");
@@ -759,8 +755,7 @@ namespace Bloxstrap
 #else
                 var asset = releaseInfo.Assets![0];
 
-                // 文件名带上版本号。以前固定叫 Luckstrap.exe，一次下载失败留下的旧包
-                // 会被下一次更新直接拿去装，装完版本还是旧的
+                // 下载文件按版本号命名
                 string downloadLocation = Path.Combine(Paths.TempUpdates, $"Luckstrap-{releaseInfo.TagName}.exe");
 
                 Directory.CreateDirectory(Paths.TempUpdates);
@@ -781,10 +776,7 @@ namespace Bloxstrap
                         {
                             App.Logger.WriteLine(LOG_IDENT, $"Trying {source}");
 
-                            // 只给建连和首字节 15 秒。死掉的镜像以前要干等 HttpClient 那 30 秒，
-                            // 三个源排下来就是一分半，用户看到的就是「检查更新卡住」。
-                            // 用 ResponseHeadersRead 把计时限定在响应头之前，真开始传数据之后不再计时，
-                            // 慢速镜像也能把 70MB 传完
+                            // 建连和响应头最多等 15 秒，之后传数据不再计时
                             using var connectTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
 
                             using var response = await App.HttpClient.GetAsync(
@@ -845,8 +837,7 @@ namespace Bloxstrap
 
                 App.Settings.Save();
 
-                // 这把锁必须显式释放。以前这里只写了 new 不接返回值，
-                // 对象一直挂在那儿，新进程起来要抢同一把锁，等 5 秒拿不到就直接放弃更新
+                // 更新锁，5 秒抢不到就跳过
                 using (var updateLock = new InterProcessLock("AutoUpdater", TimeSpan.FromSeconds(5)))
                 {
                     if (!updateLock.IsAcquired)
@@ -884,8 +875,6 @@ namespace Bloxstrap
         /// </summary>
         private static bool TryDeleteRobloxInDirectory(string dir)
         {
-            // 这里以前写的是 File.Exists(dir)，拿目录去问 File.Exists 恒为 false，
-            // 于是函数永远返回 true，运行中的客户端保护等于没有
             string[] executables = { "RobloxPlayerBeta.exe", "RobloxStudioBeta.exe" };
 
             foreach (string name in executables)
@@ -1323,8 +1312,7 @@ namespace Bloxstrap
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // 某个子目录没权限的时候，以前这里会把整次启动打断。
-                // 模组没应用上是小事，游戏起不来是大事
+                // 枚举失败按空处理，不阻断启动
                 App.Logger.WriteLine(LOG_IDENT, "Failed to enumerate the modifications folder");
                 App.Logger.WriteException(LOG_IDENT, ex);
 

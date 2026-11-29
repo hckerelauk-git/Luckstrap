@@ -79,7 +79,7 @@ namespace Bloxstrap
 
         /// <summary>
         /// 构建时写进程序集的发行形态：full / lite / full-compressed / lite-folder。
-        /// 自更新靠这个值决定下哪个产物，不然 lite 用户更新完会被换成 76MB 的自包含版
+        /// 自更新按这个值选择产物
         /// </summary>
         public static string Variant = GetVariant();
 

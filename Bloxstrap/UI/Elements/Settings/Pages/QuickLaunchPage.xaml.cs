@@ -42,7 +42,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
             PlaceIdBox.Text = game.PlaceId.ToString();
 
-            // 私服优先填私服码，公开服填 jobId，不然选中一条记录只能进游戏、回不到那个服
+            // 私服填私服码，公开服填 jobId
             if (!String.IsNullOrEmpty(game.AccessCode))
                 JobIdBox.Text = game.AccessCode;
             else if (!String.IsNullOrEmpty(game.JobId))
@@ -63,8 +63,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
             if (input.Contains("privateServerLinkCode="))
             {
-                // 私服分享链接里的那串是私服码，只能走 accessCode。
-                // 以前一律当 jobId 拼成 gameInstanceId，私服根本进不去
+                // 私服分享链接里的那串是私服码，走 accessCode
                 int idx = input.IndexOf("privateServerLinkCode=", StringComparison.OrdinalIgnoreCase);
                 _accessCode = input[(idx + "privateServerLinkCode=".Length)..].Split('&')[0].Trim();
             }

@@ -101,9 +101,7 @@ namespace Bloxstrap.Models.Entities
         {
             const string LOG_IDENT = "ActivityData::QueryServerLocation";
 
-            // 这里以前是直接 throw。但调用方全是 async void 的事件处理器（进游戏提示、服务器信息窗口），
-            // 抛出去会冒到 UI 线程的全局异常处理器，弹个框然后把整个程序退掉。
-            // 地址拿不到就是查不了位置，返回 null 让调用方显示「不可用」就行。
+            // 地址拿不到就返回 null，由调用方显示「不可用」
             if (!MachineAddressValid)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Skipping location query, machine address is invalid ({MachineAddress})");
@@ -199,8 +197,7 @@ namespace Bloxstrap.Models.Entities
 
                 if (!String.IsNullOrEmpty(location))
                 {
-                    // 拿到结果就把剩下的请求掐掉，顺手等它们收尾，
-                    // 不然 CTS 先 dispose 掉，还在跑的请求会摸到已释放的 token
+                    // 拿到结果就掐掉剩下的请求，等它们收尾
                     cts.Cancel();
 
                     try
@@ -239,7 +236,7 @@ namespace Bloxstrap.Models.Entities
             if (String.IsNullOrEmpty(city))
                 return null;
 
-            // 城市名跟省/州重名时只留一个，不然会显示成「Tokyo, Tokyo, JP」
+            // 城市名跟省/州重名时只留一个
             if (city == region || String.IsNullOrEmpty(region))
                 return String.IsNullOrEmpty(country) ? city : $"{city}, {country}";
 

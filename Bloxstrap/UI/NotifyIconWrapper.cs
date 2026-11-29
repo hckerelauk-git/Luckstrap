@@ -35,8 +35,7 @@ namespace Bloxstrap.UI
 
             _notifyIcon.MouseClick += MouseClickEventHandler;
 
-            // 以前是「启动时 ShowServerDetails 为真才订阅」，用户在设置里打开得重启才生效，
-            // 看起来就像这个功能坏了。现在一律订阅，开关在进房那一下再判断
+            // 一律订阅，开关在进房那一下判断
             if (_activityWatcher is not null)
                 _activityWatcher.OnGameJoin += OnGameJoin;
 
@@ -64,8 +63,7 @@ namespace Bloxstrap.UI
             if (!App.Settings.Prop.ShowServerDetails)
                 return;
 
-            // 这是 async void，是事件处理器，异常没地方接。
-            // 以前查位置失败会直接把整个程序弹窗退掉，进游戏就崩，所以整段包起来
+            // 事件处理器里的异常没人接，整段包起来
             string? serverLocation;
 
             try
@@ -79,8 +77,7 @@ namespace Bloxstrap.UI
                 return;
             }
 
-            // 查不到也提示一句。以前这里直接 return，用户看到的就是「进服务器什么反应都没有」，
-            // 分不清是功能没开还是查询失败
+            // 查不到也提示一句，显示「未知」
             string location = String.IsNullOrEmpty(serverLocation)
                 ? Strings.Server_RegionUnknown
                 : serverLocation;

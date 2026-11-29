@@ -214,7 +214,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             item.Account.CookieBlob = blob;
             item.Account.SavedAt = DateTime.Now;
 
-            // 顺手把名字也刷新一下，免得存档名跟实际登录的号对不上
+            // 刷新存档名
             string? cookie = RobloxCookies.ReadAuthCookie(blob);
 
             if (cookie is not null)

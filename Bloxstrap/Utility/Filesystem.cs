@@ -41,8 +41,7 @@ namespace Bloxstrap.Utility
                         if (drive.Name.Length <= matchedLength)
                             continue;
 
-                        // 空的读卡器、断开的网络盘在这里会抛 IOException。
-                        // 以前没有兜底，机器上插个读卡器就能让启动直接失败
+                        // 读卡器、断开的网络盘在这里会抛 IOException
                         freeSpace = drive.AvailableFreeSpace;
                         matchedLength = drive.Name.Length;
                     }
@@ -102,8 +101,7 @@ namespace Bloxstrap.Utility
 
             try
             {
-                // 递归取全部文件。以前只扫顶层，产物里只要出现子目录
-                // （runtimes、satellite 程序集之类）就会漏拷，装完起不来
+                // 递归取全部文件，保留子目录
                 files = Directory.GetFiles(sourceDir, "*", SearchOption.AllDirectories);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

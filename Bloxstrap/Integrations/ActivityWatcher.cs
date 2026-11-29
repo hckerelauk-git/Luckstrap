@@ -54,8 +54,7 @@
         public bool IsDisposed = false;
 
         /// <summary>
-        /// 当前这个实例。设置页要清空历史的时候得把内存里那份也清掉，
-        /// 否则下一次退游戏又把旧记录写回磁盘
+        /// 当前实例。清空历史时要一并清掉内存里的记录。
         /// </summary>
         public static ActivityWatcher? Current { get; private set; }
 
@@ -322,7 +321,7 @@
                     Data.TimeLeft = DateTime.Now;
                     History.Insert(0, Data);
 
-                    // 落到磁盘，不然进程一退历史就没了
+                    // 写入磁盘
                     ServerHistoryStore.Save(History);
 
                     InGame = false;
@@ -427,8 +426,7 @@
 
             IsDisposed = true;
 
-            // 用户直接关游戏窗口的时候，Time to disconnect 那条不一定来得及打，
-            // 这局就漏记了。退出前补一条，顺手落盘
+            // 退出前补记一局
             if (InGame && Data.PlaceId != 0)
             {
                 Data.TimeLeft = DateTime.Now;

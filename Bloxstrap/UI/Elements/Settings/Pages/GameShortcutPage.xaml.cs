@@ -57,8 +57,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             if (PickBox.SelectedItem is not GamePickItem game)
                 return;
 
-            // 选「手动输入」时把上一项带过来的值清掉，
-            // 不然会拿着上一个游戏的 jobId 和名字去建快捷方式
+            // 手动输入时清掉上一项带过来的值
             if (game.PlaceId == 0)
             {
                 PlaceIdBox.Text = "";
@@ -95,8 +94,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 int idx = jobId.IndexOf("privateServerLinkCode=", StringComparison.OrdinalIgnoreCase);
 
-                // 分享链接里的那串是私服码，只能走 accessCode。
-                // 以前当成 jobId 拼成 gameInstanceId，做出来的快捷方式进不去
+                // 分享链接里的那串是私服码，走 accessCode
                 accessCode = jobId[(idx + "privateServerLinkCode=".Length)..].Split('&')[0].Trim();
                 jobId = "";
             }

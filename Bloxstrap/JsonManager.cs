@@ -60,8 +60,7 @@ namespace Bloxstrap
                         Frontend.ShowMessageBox($"{message}\n\n{ex.Message}", System.Windows.MessageBoxImage.Warning);
                 }
 
-                // 先把读不动的原文件留一份，再写默认值。
-                // 以前是先 Save() 再备份，等于把用户原来的内容直接盖掉，出了问题也没法查
+                // 读不动的原文件先留一份 .corrupt
                 try
                 {
                     if (File.Exists(FileLocation))
@@ -100,7 +99,7 @@ namespace Bloxstrap
                 {
                     if (File.Exists(FileLocation))
                     {
-                        // 旧文件会被挪到 .bak，等于每次保存都留了一份上一次能用的副本
+                        // 旧文件挪到 .bak
                         File.Replace(tempPath, FileLocation, FileLocation + ".bak", true);
                     }
                     else
@@ -152,8 +151,7 @@ namespace Bloxstrap
         /// </summary>
         public bool HasFileOnDiskChanged()
         {
-            // 文件被删掉的情况以前会在这里抛 FileNotFoundException，
-            // 调用方（ApplyModifications）没有兜底，整次启动就断在这
+            // 文件被删掉算有变化
             if (!File.Exists(FileLocation))
                 return true;
 

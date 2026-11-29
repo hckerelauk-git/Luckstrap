@@ -330,8 +330,7 @@ namespace Bloxstrap
 
             try
             {
-                // 用户手删过安装目录的时候，这里以前会抛 DirectoryNotFoundException，
-                // 整个卸载流程就断在半路
+                // 目录读不到按「不删」处理
                 deleteFolder = Directory.GetFiles(Paths.Base).Length <= 3;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -432,8 +431,7 @@ namespace Bloxstrap
 
             Filesystem.AssertReadOnly(Paths.Application);
 
-            // 这把锁要盖住整个拷贝过程。以前 using 块在 File.Copy 之前就结束了，
-            // 真正写文件的时候两个实例可以同时进来，写出半截 exe 就再也起不来
+            // 锁盖住整个拷贝过程
             using (var ipl = new InterProcessLock("AutoUpdater", TimeSpan.FromSeconds(5)))
             {
                 if (!ipl.IsAcquired)
@@ -559,8 +557,7 @@ namespace Bloxstrap
 
                     string oldDesktopPath = Path.Combine(Paths.Desktop, "Play Roblox.lnk");
 
-                    // 原版 Bloxstrap 和之前几版测试版都把开始菜单项放在 Programs\<名字>\ 子目录里，
-                    // 我们的是直接丢在 Programs\ 下，所以这些旧目录要单独清掉，不然开始菜单会留一堆僵尸项
+                    // 清掉旧版留在 Programs\<名字>\ 下的开始菜单目录
                     foreach (string legacyName in new[] { "Bloxstrap", "Bloxstrap Pro" })
                     {
                         string legacyPath = Path.Combine(Paths.WindowsStartMenu, legacyName);

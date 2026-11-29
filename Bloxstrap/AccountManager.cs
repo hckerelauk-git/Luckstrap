@@ -53,7 +53,7 @@ namespace Bloxstrap
             File.WriteAllText(FilePath, JsonSerializer.Serialize(accounts, WriteOptions));
         }
 
-        /// <summary>Roblox 开着的时候不要写登录态文件，不然会被它自己覆盖回去。</summary>
+        /// <summary>Roblox 运行时不写登录态文件。</summary>
         public static bool IsRobloxRunning()
         {
             string[] names = { "RobloxPlayerBeta", "Windows10Universal" };
@@ -79,9 +79,7 @@ namespace Bloxstrap
         {
             const string LOG_IDENT = "AccountManager::WhoAmI";
 
-            // 用 App.HttpClient，别自己 new 一个：那个走的是系统代理 + 固定的 TLS 配置，
-            // 跟查游戏、查服务器用的是同一条链路。单独 new 出来的在部分网络下会握手失败。
-            // 日志处理器只记方法和 URL，不记请求头，cookie 不会落到日志里
+            // 走 App.HttpClient，和查游戏、查服务器同一条链路
             try
             {
                 using var request = new HttpRequestMessage(HttpMethod.Get, "https://users.roblox.com/v1/users/authenticated");

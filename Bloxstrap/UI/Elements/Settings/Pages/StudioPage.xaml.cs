@@ -57,11 +57,11 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 ProcessStartInfo psi;
 
-                // 没装的时候必须走 Luckstrap，不然没有可执行文件可以拉起来
+                // 没装 Studio 时走 Luckstrap
                 if (!App.IsStudioVisible || App.Settings.Prop.StudioCheckForUpdates)
                 {
-                    // 走完整流程：更新检查、安装、FastFlags、模组都由 Luckstrap 处理。
-                    // 拉新进程而不是在设置窗口里直接启动，免得把设置窗口一起关掉
+                    // 更新检查、安装、FastFlags、模组都交给 Luckstrap，
+                    // 拉新进程启动，不在设置窗口里直接拉
                     psi = new ProcessStartInfo
                     {
                         FileName = Paths.Process,

@@ -3,9 +3,8 @@ namespace Bloxstrap.Integrations
     /// <summary>
     /// 收藏游戏的落盘和元数据抓取。
     ///
-    /// 存在 %LOCALAPPDATA%\Luckstrap\Favorites.json，跟设置文件放一起。
-    /// 添加的时候顺手把游戏名、作者、图标抓下来一起存，
-    /// 这样即使 Roblox 接口抽风，收藏列表也能正常显示和启动。
+    /// 存在 %LOCALAPPDATA%\Luckstrap\Favorites.json。
+    /// 添加时一并保存游戏名、作者和图标。
     /// </summary>
     internal static class FavoriteStore
     {

@@ -6,7 +6,7 @@ namespace Bloxstrap.Utility
 {
     /// <summary>
     /// 游戏快捷方式的公共逻辑：图标、文件名、.lnk 落盘。
-    /// 设置页和收藏页都用这一份，免得两边行为对不上。
+    /// 设置页和收藏页共用。
     /// </summary>
     internal static class GameShortcut
     {
@@ -109,7 +109,7 @@ namespace Bloxstrap.Utility
         }
 
         /// <summary>
-        /// 在指定目录建 .lnk。已存在先删，不然改了服务器 ID 也不更新
+        /// 在指定目录建 .lnk。已存在先删
         /// </summary>
         public static List<string> Create(string name, string link, IEnumerable<string> folders, string? iconPath)
         {

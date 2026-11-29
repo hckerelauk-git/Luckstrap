@@ -45,7 +45,7 @@ namespace Bloxstrap.UI.Elements.Settings
             // 右上角账号卡要读登录态再打网络请求，异步做，别卡窗口
             Loaded += (_, _) => LoadCurrentAccount();
 
-            // 换完号回到窗口要能立刻变过来，不然还显示上一个号
+            // 切号后刷新
             Activated += (_, _) =>
             {
                 string? blob = SafeReadBlob();
@@ -71,7 +71,7 @@ namespace Bloxstrap.UI.Elements.Settings
             _shownBlob = null;
             _avatarUserId = 0;
 
-            // 旧号的头像先清掉，不然换号之后还挂着上一个号的脸
+            // 切号时清掉旧头像
             AccountAvatarBrush.ImageSource = null;
 
             LoadCurrentAccount();

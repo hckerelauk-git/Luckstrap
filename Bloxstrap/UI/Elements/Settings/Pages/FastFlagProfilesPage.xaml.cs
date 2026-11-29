@@ -220,7 +220,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 string newPath = MakeFilePath(name, oldPath);
                 WriteProfile(profile, newPath);
 
-                // 改了名字就换文件名，老文件删掉，不然会留一份重名的
+                // 改名后删除旧文件
                 if (!string.Equals(newPath, oldPath, StringComparison.OrdinalIgnoreCase))
                 {
                     try
@@ -389,7 +389,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 return;
             }
 
-            // 右边表格里改了但没点保存的，也算进来，不然用户以为改了就是改了
+            // 表格里未保存的改动也算
             var flags = ReadRows();
             string name = NameBox.Text.Trim();
 
@@ -412,7 +412,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 ApplyFlags(flags);
 
-                // 顺手把表格里改的东西落到方案文件上，不然下次点进来又变回旧的
+                // 应用后写回方案文件
                 PersistAfterApply(flags);
 
                 Info(Strings.Dlg_067, String.Format(Strings.DlgF_Applied, name, flags.Count), InfoBarSeverity.Success);
@@ -424,8 +424,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         }
 
         /// <summary>
-        /// 应用之后把表格里的 flag 写回方案文件，不然下次点进来又变回旧的。
-        /// 只写 flag 和保存时间——名字、备注归「保存修改」管，免得改了一半的名字被悄悄写进去。
+        /// 应用之后把表格里的 flag 写回方案文件。
+        /// 只写 flag 和保存时间，名字和备注归「保存修改」管。
         /// </summary>
         private void PersistAfterApply(Dictionary<string, string> flags)
         {
@@ -455,7 +455,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             foreach (var pair in flags)
                 next[pair.Key] = pair.Value;
 
-            // FastFlagManager.Load 每次都会强制这两项，整套覆盖之后得补回来，不然会被冲掉
+            // 整套覆盖后补回这两项
             next[FastFlagManager.PresetFlags["Network.Log"]] = "7";
             next[FastFlagManager.PresetFlags["Rendering.ManualFullscreen"]] = "False";
 

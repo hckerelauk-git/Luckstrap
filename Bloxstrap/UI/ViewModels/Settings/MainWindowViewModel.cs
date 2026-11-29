@@ -59,6 +59,10 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             App.PendingSettingTasks.Clear();
 
+            // Discord 的两个开关改完立刻按新配置重推一次状态
+            if (Integrations.DiscordRichPresence.Current is not null)
+                _ = Integrations.DiscordRichPresence.Current.SetCurrentGame();
+
             RequestSaveNoticeEvent?.Invoke(this, EventArgs.Empty);
         }
     }

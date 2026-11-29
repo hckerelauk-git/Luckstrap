@@ -11,8 +11,7 @@ using System.Windows.Threading;
 namespace Bloxstrap.UI.Elements.Controls
 {
     /// <summary>
-    /// 滚轮平滑滚动。WPF 默认一次滚三行，设置页的行高一百多像素，一下就跳几百像素，看着发飘。
-    /// 这里换成固定步长加 110ms 插值，滚动距离稳定，也不会一次翻过去半页。
+    /// 滚轮平滑滚动。固定步长加 110ms 插值。
     /// </summary>
     public static class SmoothScroll
     {

@@ -21,7 +21,7 @@
                 .Take(max)
                 .ToList();
 
-            // 只有 placeId 的老记录先换成 universeId，不然下面拿不到名字
+            // 老记录先补 universeId
             await RobloxPlaceResolver.ResolveAsync(latest);
 
             var missing = latest
