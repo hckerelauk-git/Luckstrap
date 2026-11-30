@@ -754,7 +754,7 @@
     <value>启用游戏跟踪</value>
   </data>
   <data name="Menu.Integrations.RequiresActivityTracking" xml:space="preserve">
-    <value>此功能需要启用 “启用游戏跟踪” 选项；并且 Discord 桌面应用程序也需要安装到你的电脑上并运行。[了解更多]({0})</value>
+    <value>需要安装并运行 Discord 桌面客户端。游戏内状态还需要启用游戏跟踪。[了解更多]({0})。</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
     <value>在 Discord 资料上显示正在玩的游戏。[不起作用？]({0})</value>
