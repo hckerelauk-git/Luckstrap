@@ -616,7 +616,14 @@ namespace Bloxstrap
                     autoclosePids.Add(pid);
             }
 
-            if (App.Settings.Prop.EnableActivityTracking || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any())
+            // 优先级和 Discord 状态都要 Watcher 才生效，不只看游戏跟踪
+            bool needsWatcher = App.Settings.Prop.EnableActivityTracking
+                || App.Settings.Prop.UseDiscordRichPresence
+                || App.Settings.Prop.ProcessPriority != ProcessPriorityOption.Normal
+                || App.LaunchSettings.TestModeFlag.Active
+                || autoclosePids.Any();
+
+            if (needsWatcher)
             {
                 using var ipl = new InterProcessLock("Watcher", TimeSpan.FromSeconds(5));
 

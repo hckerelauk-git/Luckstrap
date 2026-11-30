@@ -42,8 +42,23 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public int ProcessPriorityIndex
         {
-            get => (int)App.Settings.Prop.ProcessPriority;
-            set => App.Settings.Prop.ProcessPriority = (ProcessPriorityOption)value;
+            get
+            {
+                int index = (int)App.Settings.Prop.ProcessPriority;
+
+                // 配置文件里可能有旧版本或手改出来的非法值，越界就按正常处理
+                if (index < 0 || index >= ProcessPriorityOptions.Length)
+                    return (int)ProcessPriorityOption.Normal;
+
+                return index;
+            }
+            set
+            {
+                if (value < 0 || value >= ProcessPriorityOptions.Length)
+                    return;
+
+                App.Settings.Prop.ProcessPriority = (ProcessPriorityOption)value;
+            }
         }
 
         public bool ShouldExportConfig { get; set; } = true;

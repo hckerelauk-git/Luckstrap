@@ -41,6 +41,7 @@ namespace Bloxstrap.Integrations
         private string? _lastPayload;
 
         private bool _started;
+        private bool _disposed;
         private DateTime _lastStartAttempt = DateTime.MinValue;
 
         public bool IsRunning => _started;
@@ -64,7 +65,7 @@ namespace Bloxstrap.Integrations
         /// </summary>
         private void TryStart()
         {
-            if (_started || _cts.IsCancellationRequested)
+            if (_started || _disposed || _cts.IsCancellationRequested)
                 return;
 
             // 别每次推状态都试一遍，隔 30 秒再说
@@ -564,11 +565,17 @@ namespace Bloxstrap.Integrations
 
         public void Dispose()
         {
-            if (!_started)
+            // 端口被占过的话 _started 一直是 false，这里也要把 CTS 和监听器收掉
+            if (_disposed)
                 return;
 
-            _started = false;
-            App.Logger.WriteLine(LOG_IDENT, "Shutting down");
+            _disposed = true;
+
+            if (_started)
+            {
+                _started = false;
+                App.Logger.WriteLine(LOG_IDENT, "Shutting down");
+            }
 
             try
             {

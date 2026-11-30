@@ -60,10 +60,10 @@ namespace Bloxstrap
                         process.CloseMainWindow();
                     };
                 }
-
-                // 一律创建，开关在推状态时判断，设置里改完不用重开游戏
-                RichPresence = new(ActivityWatcher);
             }
+
+            // 状态和优先级不依赖游戏跟踪。ActivityWatcher 为空时只推主页状态
+            RichPresence = new(ActivityWatcher);
 
             _notifyIcon = new(this);
         }
@@ -160,6 +160,9 @@ namespace Bloxstrap
 
             _notifyIcon?.Dispose();
             RichPresence?.Dispose();
+
+            // 退出时把正在进行的一局写进历史
+            ActivityWatcher?.Dispose();
 
             GC.SuppressFinalize(this);
         }

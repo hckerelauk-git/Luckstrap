@@ -14,11 +14,14 @@ namespace Bloxstrap.Integrations
         // 设置里改完 Discord 相关开关，用它立刻重推一次状态
         public static DiscordRichPresence? Current { get; private set; }
 
-        // 启动器图标。Discord 客户端会把 https 直链转成 mp:external，不用在应用后台上传资源
-        private const string LauncherIconUrl = "https://raw.githubusercontent.com/hckerelauk-git/Luckstrap/main/Images/Luckstrap.png";
+        // 启动器图标。Discord 客户端会把 https 直链转成 mp:external，不用在应用后台上传资源。
+        // raw.githubusercontent.com 在国内经常连不上，用 jsdelivr 的镜像
+        private const string LauncherIconUrl = "https://cdn.jsdelivr.net/gh/hckerelauk-git/Luckstrap@main/Images/Luckstrap.png";
 
         private readonly DiscordRpcClient _rpcClient = new(DiscordApplicationId);
-        private readonly ActivityWatcher _activityWatcher;
+
+        // 关了游戏跟踪就没有 ActivityWatcher，这时只推主页状态
+        private readonly ActivityWatcher? _activityWatcher;
         private readonly Queue<Message> _messageQueue = new();
 
         // 网页版 Discord 的桥，只有设置里开了才存在
@@ -41,16 +44,22 @@ namespace Bloxstrap.Integrations
         // 客户端连不连 Discord 由「显示游戏活动」决定，关着就不建连接
         private bool _clientStarted;
 
-        public DiscordRichPresence(ActivityWatcher activityWatcher)
+        // 每次重新算状态递增。await 回来发现变了就放弃，避免旧的请求覆盖新状态
+        private int _presenceGeneration;
+
+        public DiscordRichPresence(ActivityWatcher? activityWatcher)
         {
             const string LOG_IDENT = "DiscordRichPresence";
 
             _activityWatcher = activityWatcher;
             Current = this;
 
-            _activityWatcher.OnGameJoin += (_, _) => Task.Run(() => SetCurrentGame());
-            _activityWatcher.OnGameLeave += (_, _) => Task.Run(() => SetCurrentGame());
-            _activityWatcher.OnRPCMessage += (_, message) => ProcessRPCMessage(message);
+            if (_activityWatcher is not null)
+            {
+                _activityWatcher.OnGameJoin += (_, _) => Task.Run(() => SetCurrentGame());
+                _activityWatcher.OnGameLeave += (_, _) => Task.Run(() => SetCurrentGame());
+                _activityWatcher.OnRPCMessage += (_, message) => ProcessRPCMessage(message);
+            }
 
             _rpcClient.OnReady += (_, e) =>
                 App.Logger.WriteLine(LOG_IDENT, $"Received ready from user {e.User} ({e.User.ID})");
@@ -96,9 +105,20 @@ namespace Bloxstrap.Integrations
             if (message.Command != "SetRichPresence" && message.Command != "SetLaunchData")
                 return;
 
+            // 没进游戏时收到的是上一个进程残留的消息，套到主页状态上会把详情改成游戏名
+            if (_activityWatcher?.InGame != true)
+                return;
+
             if (_currentPresence is null || _originalPresence is null)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Presence is not set, enqueuing message");
+
+                if (_messageQueue.Count >= 50)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Message queue is full, dropping the oldest one");
+                    _messageQueue.Dequeue();
+                }
+
                 _messageQueue.Enqueue(message);
                 return;
             }
@@ -128,77 +148,94 @@ namespace Bloxstrap.Integrations
         {
             Debug.Assert(smallImg != null || largeImg != null);
 
-            if (smallImg != null && largeImg != null)
+            try
             {
-                string?[] urls = await Thumbnails.GetThumbnailUrlsAsync(new List<ThumbnailRequest>
+                if (smallImg != null && largeImg != null)
                 {
-                    new ThumbnailRequest
+                    string?[] urls = await Thumbnails.GetThumbnailUrlsAsync(new List<ThumbnailRequest>
+                    {
+                        new ThumbnailRequest
+                        {
+                            TargetId = (ulong)smallImg,
+                            Type = "Asset",
+                            Size = "512x512",
+                            IsCircular = false
+                        },
+                        new ThumbnailRequest
+                        {
+                            TargetId = (ulong)largeImg,
+                            Type = "Asset",
+                            Size = "512x512",
+                            IsCircular = false
+                        }
+                    }, token);
+
+                    string? smallUrl = urls[0];
+                    string? largeUrl = urls[1];
+
+                    AddToThumbnailCache((ulong)smallImg, smallUrl);
+                    AddToThumbnailCache((ulong)largeImg, largeUrl);
+
+                    if (_currentPresence != null)
+                    {
+                        if (!String.IsNullOrEmpty(smallUrl))
+                            _currentPresence.Assets.SmallImageKey = smallUrl;
+
+                        if (!String.IsNullOrEmpty(largeUrl))
+                            _currentPresence.Assets.LargeImageKey = largeUrl;
+                    }
+                }
+                else if (smallImg != null)
+                {
+                    string? url = await Thumbnails.GetThumbnailUrlAsync(new ThumbnailRequest
                     {
                         TargetId = (ulong)smallImg,
                         Type = "Asset",
                         Size = "512x512",
                         IsCircular = false
-                    },
-                    new ThumbnailRequest
+                    }, token);
+
+                    AddToThumbnailCache((ulong)smallImg, url);
+
+                    if (_currentPresence != null && !String.IsNullOrEmpty(url))
+                        _currentPresence.Assets.SmallImageKey = url;
+                }
+                else if (largeImg != null)
+                {
+                    string? url = await Thumbnails.GetThumbnailUrlAsync(new ThumbnailRequest
                     {
                         TargetId = (ulong)largeImg,
                         Type = "Asset",
                         Size = "512x512",
                         IsCircular = false
-                    }
-                }, token);
+                    }, token);
 
-                string? smallUrl = urls[0];
-                string? largeUrl = urls[1];
+                    AddToThumbnailCache((ulong)largeImg, url);
 
-                AddToThumbnailCache((ulong)smallImg, smallUrl);
-                AddToThumbnailCache((ulong)largeImg, largeUrl);
-
-                if (_currentPresence != null)
-                {
-                    if (!String.IsNullOrEmpty(smallUrl))
-                        _currentPresence.Assets.SmallImageKey = smallUrl;
-
-                    if (!String.IsNullOrEmpty(largeUrl))
-                        _currentPresence.Assets.LargeImageKey = largeUrl;
+                    if (_currentPresence != null && !String.IsNullOrEmpty(url))
+                        _currentPresence.Assets.LargeImageKey = url;
                 }
+
+                if (implicitUpdate)
+                    UpdatePresence();
             }
-            else if (smallImg != null)
+            catch (OperationCanceledException)
             {
-                string? url = await Thumbnails.GetThumbnailUrlAsync(new ThumbnailRequest
-                {
-                    TargetId = (ulong)smallImg,
-                    Type = "Asset",
-                    Size = "512x512",
-                    IsCircular = false
-                }, token);
-
-                AddToThumbnailCache((ulong)smallImg, url);
-
-                if (_currentPresence != null && !String.IsNullOrEmpty(url))
-                    _currentPresence.Assets.SmallImageKey = url;
+                // 下一轮缩略图请求把它取消了，状态由新一轮负责
             }
-            else if (largeImg != null)
+            catch (Exception ex)
             {
-                string? url = await Thumbnails.GetThumbnailUrlAsync(new ThumbnailRequest
-                {
-                    TargetId = (ulong)largeImg,
-                    Type = "Asset",
-                    Size = "512x512",
-                    IsCircular = false
-                }, token);
-
-                AddToThumbnailCache((ulong)largeImg, url);
-
-                if (_currentPresence != null && !String.IsNullOrEmpty(url))
-                    _currentPresence.Assets.LargeImageKey = url;
+                App.Logger.WriteException("DiscordRichPresence::UpdatePresenceIcons", ex);
             }
+            finally
+            {
+                // 只清自己这一轮的标记。取消后立刻发的新请求不能被这里清掉
+                if (smallImg != null && _smallImgBeingFetched == smallImg)
+                    _smallImgBeingFetched = null;
 
-            _smallImgBeingFetched = null;
-            _largeImgBeingFetched = null;
-
-            if (implicitUpdate)
-                UpdatePresence();
+                if (largeImg != null && _largeImgBeingFetched == largeImg)
+                    _largeImgBeingFetched = null;
+            }
         }
 
         private void ProcessSetRichPresence(Message message, bool implicitUpdate)
@@ -344,7 +381,13 @@ namespace Bloxstrap.Integrations
             if (_smallImgBeingFetched != null || _largeImgBeingFetched != null)
             {
                 _fetchThumbnailsToken = new CancellationTokenSource();
-                Task.Run(() => UpdatePresenceIconsAsync(_smallImgBeingFetched, _largeImgBeingFetched, implicitUpdate, _fetchThumbnailsToken.Token));
+
+                // 闭包里不能读字段：Task 真正跑起来时可能已经被下一轮改掉了
+                ulong? smallImg = _smallImgBeingFetched;
+                ulong? largeImg = _largeImgBeingFetched;
+                CancellationToken token = _fetchThumbnailsToken.Token;
+
+                Task.Run(() => UpdatePresenceIconsAsync(smallImg, largeImg, implicitUpdate, token));
             }
         }
 
@@ -377,7 +420,7 @@ namespace Bloxstrap.Integrations
             if (creator is null || creator.Id <= 0)
                 return null;
 
-            if (_creatorIconCache.TryGetValue(creator.Id, out string? cached))
+            if (_creatorIconCache.TryGetValue(creator.Id, out string? cached) && !String.IsNullOrEmpty(cached))
                 return cached;
 
             string url = String.Equals(creator.Type, "Group", StringComparison.OrdinalIgnoreCase)
@@ -389,7 +432,9 @@ namespace Bloxstrap.Integrations
                 var response = await Http.GetJson<ApiArrayResponse<ThumbnailResponse>>(url);
                 string? imageUrl = response?.Data?.FirstOrDefault()?.ImageUrl;
 
-                _creatorIconCache[creator.Id] = imageUrl;
+                // 失败不写缓存，下次进游戏还能再试
+                if (!String.IsNullOrEmpty(imageUrl))
+                    _creatorIconCache[creator.Id] = imageUrl;
 
                 return imageUrl;
             }
@@ -403,7 +448,7 @@ namespace Bloxstrap.Integrations
         /// <summary>
         /// 没进游戏时的状态：大图启动器图标，小图当前登录账号的头像
         /// </summary>
-        private async Task SetLauncherPresenceAsync()
+        private async Task SetLauncherPresenceAsync(int generation)
         {
             const string LOG_IDENT = "DiscordRichPresence::SetLauncherPresence";
 
@@ -427,6 +472,10 @@ namespace Bloxstrap.Integrations
                 App.Logger.WriteException(LOG_IDENT, ex);
             }
 
+            // 取头像这段时间里可能已经进游戏了，那就让游戏状态接手
+            if (generation != _presenceGeneration || _activityWatcher?.InGame == true)
+                return;
+
             _currentPresence = new DiscordRPC.RichPresence
             {
                 Details = "In the Roblox app",
@@ -449,6 +498,9 @@ namespace Bloxstrap.Integrations
         {
             const string LOG_IDENT = "DiscordRichPresence::SetCurrentGame";
 
+            // 进游戏和退游戏会并发触发，只让最后一次算出来的结果生效
+            int generation = ++_presenceGeneration;
+
             // 关掉状态功能就不查游戏资料，也不推
             if (!App.Settings.Prop.UseDiscordRichPresence)
             {
@@ -459,18 +511,18 @@ namespace Bloxstrap.Integrations
                 return true;
             }
 
-            if (!_activityWatcher.InGame)
+            if (_activityWatcher?.InGame != true)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Not in game, showing launcher presence");
 
                 _messageQueue.Clear();
 
-                await SetLauncherPresenceAsync();
+                await SetLauncherPresenceAsync(generation);
 
                 return true;
             }
 
-            var activity = _activityWatcher.Data;
+            var activity = _activityWatcher!.Data;
             long placeId = activity.PlaceId;
 
             App.Logger.WriteLine(LOG_IDENT, $"Setting presence for Place ID {placeId}");
@@ -526,13 +578,13 @@ namespace Bloxstrap.Integrations
                 smallImageText = universeDetails.Data.Creator.Name;
             }
 
-            if (!_activityWatcher.InGame || placeId != activity.PlaceId)
+            if (generation != _presenceGeneration || _activityWatcher?.InGame != true || placeId != activity.PlaceId)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Aborting presence set because game activity has changed");
                 return false;
             }
 
-            string status = _activityWatcher.Data.ServerType switch
+            string status = activity.ServerType switch
             {
                 ServerType.Private => "In a private server",
                 ServerType.Reserved => "In a reserved server",
@@ -576,6 +628,10 @@ namespace Bloxstrap.Integrations
         public Button[] GetButtons()
         {
             var buttons = new List<Button>();
+
+            // 没有游戏跟踪就没有 PlaceId，按钮全跳过
+            if (_activityWatcher is null)
+                return buttons.ToArray();
 
             var data = _activityWatcher.Data;
 
