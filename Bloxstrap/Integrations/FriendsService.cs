@@ -65,44 +65,72 @@ namespace Bloxstrap.Integrations
         private const int ChunkSize = 50;
         private const int MaxPages = 5;
 
+        /// <summary>好友列表的候选路径，{0} 是 userId。按顺序试。</summary>
+        private static readonly string[] ListPaths =
+        {
+            "/v1/users/{0}/friends/find",
+            "/v1/users/{0}/friends"
+        };
+
         public static async Task<List<FriendEntry>> GetFriendsAsync(string cookie, long userId, CancellationToken token)
         {
             var friends = new List<FriendEntry>();
-            string? cursor = null;
+            string? lastError = null;
 
-            for (int page = 0; page < MaxPages; page++)
+            // 官方文档里 /friends 已经归到 Recommended Alternatives，属于要下线的那条；
+            // 现在网页和别家启动器走的是 /friends/find。两条都试一遍，谁先通就用谁
+            foreach (string path in ListPaths)
             {
-                string url = $"https://friends.roblox.com/v1/users/{userId}/friends?limit=100";
+                string? cursor = null;
+                bool reached = false;
 
-                if (!String.IsNullOrEmpty(cursor))
-                    url += "&cursor=" + Uri.EscapeDataString(cursor);
-
-                using var response = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, url), cookie, null, token);
-
-                string json = await response.Content.ReadAsStringAsync(token);
-
-                if (!response.IsSuccessStatusCode)
+                for (int page = 0; page < MaxPages; page++)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"friends HTTP {(int)response.StatusCode}：{Snippet(json)}");
-                    throw new InvalidHTTPResponseException($"HTTP {(int)response.StatusCode}");
+                    string url = $"https://friends.roblox.com{String.Format(path, userId)}?limit=100";
+
+                    if (!String.IsNullOrEmpty(cursor))
+                        url += "&cursor=" + Uri.EscapeDataString(cursor);
+
+                    using var response = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, url), cookie, null, token);
+
+                    string json = await response.Content.ReadAsStringAsync(token);
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        lastError = $"HTTP {(int)response.StatusCode}";
+                        App.Logger.WriteLine(LOG_IDENT, $"{path} 返回 HTTP {(int)response.StatusCode}：{Snippet(json)}");
+                        break;
+                    }
+
+                    var parsed = JsonSerializer.Deserialize<FriendListResponse>(json);
+
+                    // 结构对不上也当这条路径不通，交给下一条
+                    if (parsed?.Data is null)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"{path} 返回体里没有 data：{Snippet(json)}");
+                        break;
+                    }
+
+                    reached = true;
+
+                    friends.AddRange(parsed.Data);
+
+                    if (String.IsNullOrEmpty(parsed.NextPageCursor))
+                        break;
+
+                    cursor = parsed.NextPageCursor;
                 }
 
-                var parsed = JsonSerializer.Deserialize<FriendListResponse>(json);
+                if (reached)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Got {friends.Count} friends for {userId} from {path}");
+                    return friends;
+                }
 
-                if (parsed?.Data is null)
-                    break;
-
-                friends.AddRange(parsed.Data);
-
-                if (String.IsNullOrEmpty(parsed.NextPageCursor))
-                    break;
-
-                cursor = parsed.NextPageCursor;
+                friends.Clear();
             }
 
-            App.Logger.WriteLine(LOG_IDENT, $"Got {friends.Count} friends for {userId}");
-
-            return friends;
+            throw new InvalidHTTPResponseException(lastError ?? "好友列表接口都不可用");
         }
 
         public static async Task<Dictionary<long, FriendPresence>> GetPresenceAsync(string cookie, IReadOnlyCollection<long> userIds, CancellationToken token)

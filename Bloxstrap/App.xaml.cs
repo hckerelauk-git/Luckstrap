@@ -143,6 +143,11 @@ namespace Bloxstrap
                 {
                     AutomaticDecompression = DecompressionMethods.All,
 
+                    // 这里所有要登录态的请求都是自己往头上塞 Cookie。
+                    // 处理器默认开着 Cookie 容器，会把手工设的 Cookie 头换成容器里那份（空的），
+                    // 结果就是带着 cookie 发出去变成没带，接口一律 401/403
+                    UseCookies = false,
+
                     // 用系统默认协议版本时，客户端可能去试 TLS 1.3 或者 HTTP/2，
                     // 碰上中间设备不支持就是「Received an unexpected EOF or 0 bytes from the transport stream」。
                     // 这里把协议钉死在 TLS 1.2/1.3，请求走 HTTP/1.1，握手就不会再协商出奇怪的结果

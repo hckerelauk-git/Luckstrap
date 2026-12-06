@@ -1,13 +1,8 @@
-**New**
-
-- Games, servers, accounts and friends open in a separate window. The top four items in the settings sidebar open it.
-
 **Fixes**
 
-- Private servers are labelled private in recently played. The access code is read from any join log line, and older entries that carry an access code are treated as private.
-- The friends list stays usable when the presence service fails. The status column shows Unknown.
-- Friend list errors report the HTTP status.
-- Trailing periods removed from the new settings strings.
+- The friends list loads. It calls the friends endpoint Roblox currently uses and falls back to the older one.
+- Requests that need a login now send the account cookie.
+- Private servers are labelled private in recently played, including when the access code is logged after the join line.
 
 **Files**
 

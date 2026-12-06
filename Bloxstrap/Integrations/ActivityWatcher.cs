@@ -198,25 +198,24 @@
                 }
             }
 
+            // 私服判定放在状态机外面：accessCode 那条日志多数落在 join 之后，
+            // 那时候 Data.PlaceId 已经有值，下面「还没开始 join」的分支根本进不去，
+            // 私服就会被当成公开服务器存下来
+            if (!InGame && (entry.Contains(GameJoiningPrivateServerEntry) || entry.Contains("\"accessCode\":\"")))
+            {
+                Data.ServerType = ServerType.Private;
+
+                Match privateMatch = Regex.Match(entry, GameJoiningPrivateServerPattern);
+
+                // Groups.Count 永远等于分组数，不匹配时也是 2，只能看 Success
+                if (privateMatch.Success)
+                    Data.AccessCode = privateMatch.Groups[1].Value;
+            }
+
             if (!InGame && Data.PlaceId == 0)
             {
                 // We are not in a game, nor are in the process of joining one
                 
-                if (entry.Contains(GameJoiningPrivateServerEntry) || entry.Contains("\"accessCode\":\""))
-                {
-                    // 私服不只在 joinGamePostPrivateServer 这一条里出现，
-                    // accessCode 落在哪条日志上就按哪条算
-
-                    Data.ServerType = ServerType.Private;
-
-                    var match = Regex.Match(entry, GameJoiningPrivateServerPattern);
-
-                    if (match.Groups.Count == 2)
-                        Data.AccessCode = match.Groups[1].Value;
-                    else if (entry.Contains(GameJoiningPrivateServerEntry))
-                        App.Logger.WriteLine(LOG_IDENT, "Private server entry without an access code");
-                }
-
                 if (entry.Contains(GameJoiningEntry))
                 {
                     Match match = Regex.Match(entry, GameJoiningEntryPattern);
