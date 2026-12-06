@@ -1,6 +1,8 @@
 **New**
 
-- The friends list is grouped by status. Each group shows how many friends are in it.
+- The friends list shows friends as cards, several per row.
+- Friends are grouped by status: in game, online, offline.
+- The friends list sorts by status or by name.
 - Empty and failed states have a retry button. A failed load shows the reason.
 
 **Changes**
@@ -10,6 +12,7 @@
 
 **Fixes**
 
+- Online status falls back to the online friends list when the presence service fails.
 - The friends list loads. It calls the friends endpoint Roblox currently uses and falls back to the older one.
 - Requests that need a login now send the account cookie.
 - Private servers are labelled private in recently played, including when the access code is logged after the join line.

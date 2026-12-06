@@ -135,6 +135,58 @@ namespace Bloxstrap.Integrations
             throw new InvalidHTTPResponseException(lastError ?? "好友列表接口都不可用");
         }
 
+        /// <summary>
+        /// 只拿在线好友。presence 那条走不通时用它兜底：
+        /// 它和好友列表同一个域，列表能通这条一般也能通，至少能分出在线和离线。
+        /// 拿不到游戏名，所以这些人的状态只显示「在线」。
+        /// </summary>
+        public static async Task<Dictionary<long, FriendPresence>> GetOnlineFriendsAsync(string cookie, long userId, CancellationToken token)
+        {
+            var result = new Dictionary<long, FriendPresence>();
+            string? cursor = null;
+            bool reached = false;
+
+            for (int page = 0; page < MaxPages; page++)
+            {
+                string url = $"https://friends.roblox.com/v1/users/{userId}/friends/online?limit=100";
+
+                if (!String.IsNullOrEmpty(cursor))
+                    url += "&cursor=" + Uri.EscapeDataString(cursor);
+
+                using var response = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, url), cookie, null, token);
+
+                string json = await response.Content.ReadAsStringAsync(token);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"friends/online 返回 HTTP {(int)response.StatusCode}：{Snippet(json)}");
+                    break;
+                }
+
+                var parsed = JsonSerializer.Deserialize<FriendListResponse>(json);
+
+                if (parsed?.Data is null)
+                    break;
+
+                reached = true;
+
+                foreach (FriendEntry friend in parsed.Data)
+                    result[friend.Id] = new FriendPresence { UserId = friend.Id, PresenceType = 1 };
+
+                if (String.IsNullOrEmpty(parsed.NextPageCursor))
+                    break;
+
+                cursor = parsed.NextPageCursor;
+            }
+
+            if (!reached)
+                throw new InvalidHTTPResponseException("friends/online 不可用");
+
+            App.Logger.WriteLine(LOG_IDENT, $"Got {result.Count} online friends for {userId}");
+
+            return result;
+        }
+
         public static async Task<Dictionary<long, FriendPresence>> GetPresenceAsync(string cookie, IReadOnlyCollection<long> userIds, CancellationToken token)
         {
             var result = new Dictionary<long, FriendPresence>();

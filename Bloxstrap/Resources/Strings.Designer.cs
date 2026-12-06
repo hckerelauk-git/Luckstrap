@@ -4623,6 +4623,38 @@ namespace Bloxstrap.Resources {
             }
         }        
         /// <summary>
+        ///   Looks up a localized string similar to By status.
+        /// </summary>
+        public static string Friends_Sort_Status {
+            get {
+                return ResourceManager.GetString("Friends_Sort_Status", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Name A-Z.
+        /// </summary>
+        public static string Friends_Sort_NameAsc {
+            get {
+                return ResourceManager.GetString("Friends_Sort_NameAsc", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Name Z-A.
+        /// </summary>
+        public static string Friends_Sort_NameDesc {
+            get {
+                return ResourceManager.GetString("Friends_Sort_NameDesc", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Online status unavailable, showing online and offline only.
+        /// </summary>
+        public static string Friends_PresenceFailed {
+            get {
+                return ResourceManager.GetString("Friends_PresenceFailed", resourceCulture);
+            }
+        }        
+        /// <summary>
         ///   Looks up a localized string similar to Luckstrap Games.
         /// </summary>
         public static string Hub_Title {
