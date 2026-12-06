@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -9,6 +10,7 @@ using Bloxstrap.Integrations;
 
 // 同 FastFlagProfilesPage：不能 using Wpf.Ui.Controls，那边有个 MessageBox 会撞名
 using InfoBarSeverity = Wpf.Ui.Controls.InfoBarSeverity;
+using SymbolRegular = Wpf.Ui.Common.SymbolRegular;
 
 namespace Bloxstrap.UI.Elements.Settings.Pages
 {
@@ -18,6 +20,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private ImageSource? _avatar;
 
         public long UserId { get; set; }
+        public int Rank { get; set; }
+        public string Group { get; set; } = "";
         public string Title { get; set; } = "";
         public string Status { get; set; } = "";
         public string Initial { get; set; } = "?";
@@ -41,10 +45,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
     /// <summary>
     /// 好友列表。数据来自 friends / presence / thumbnails 三个接口，
     /// 加入按钮走 roblox:// 深链，和「最近玩过」的重进是同一条路。
+    /// 列表按状态分组，顺序是 游戏中 > Studio > 在线 > 离线。
     /// </summary>
     public partial class FriendsPage
     {
         private const string LOG_IDENT = "FriendsPage";
+
+        private const int UnknownRank = 4;
 
         private static readonly Brush InGameBrush = Frozen(Color.FromRgb(0x4C, 0xC5, 0x6A));
         private static readonly Brush OnlineBrush = Frozen(Color.FromRgb(0x3B, 0x9B, 0xFF));
@@ -62,7 +69,9 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             InitializeComponent();
 
-            FriendList.ItemsSource = _items;
+            var view = new ListCollectionView(_items);
+            view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(FriendItem.Group)));
+            FriendList.ItemsSource = view;
 
             _timer.Tick += async (_, _) => await ReloadAsync(true);
 
@@ -101,7 +110,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 {
                     _items.Clear();
                     CountText.Text = "";
-                    ShowEmpty(Strings.Friends_NotLoggedIn);
+                    SetState(Strings.Friends_NotLoggedIn, SymbolRegular.People24, false);
                     return;
                 }
 
@@ -120,7 +129,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 {
                     _items.Clear();
                     CountText.Text = "";
-                    ShowEmpty(Strings.Friends_LoadFailed);
+                    SetState(Strings.Friends_LoadFailed, SymbolRegular.Warning24, true);
                     return;
                 }
 
@@ -156,20 +165,27 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     : await FriendsService.GetHeadshotsAsync(ids, token);
 
                 var ordered = friends
-                    .OrderBy(x => Rank(presences.GetValueOrDefault(x.Id)))
-                    .ThenBy(x => x.Title, StringComparer.CurrentCultureIgnoreCase)
+                    .Select(x => (Friend: x, Presence: presences.GetValueOrDefault(x.Id)))
+                    .OrderBy(x => presenceLoaded ? Rank(x.Presence) : UnknownRank)
+                    .ThenBy(x => x.Friend.Title, StringComparer.CurrentCultureIgnoreCase)
                     .ToList();
+
+                var counts = ordered
+                    .GroupBy(x => presenceLoaded ? Rank(x.Presence) : UnknownRank)
+                    .ToDictionary(g => g.Key, g => g.Count());
 
                 var items = new List<FriendItem>();
 
-                foreach (FriendEntry friend in ordered)
+                foreach (var (friend, presence) in ordered)
                 {
-                    FriendPresence? presence = presences.GetValueOrDefault(friend.Id);
+                    int rank = presenceLoaded ? Rank(presence) : UnknownRank;
                     bool inGame = presence is { PresenceType: 2, PlaceId: > 0 };
 
                     items.Add(new FriendItem
                     {
                         UserId = friend.Id,
+                        Rank = rank,
+                        Group = GroupLabel(rank, counts[rank]),
                         Title = friend.Title,
                         Initial = InitialOf(friend.Title),
                         Status = BuildStatus(presence, presenceLoaded),
@@ -187,11 +203,11 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 if (items.Count == 0)
                 {
                     CountText.Text = "";
-                    ShowEmpty(Strings.Friends_Empty);
+                    SetState(Strings.Friends_Empty, SymbolRegular.People24, false);
                 }
                 else
                 {
-                    EmptyText.Visibility = Visibility.Collapsed;
+                    StatePanel.Visibility = Visibility.Collapsed;
                     CountText.Text = String.Format(Strings.Friends_Count, items.Count, items.Count(x => x.JoinVisibility == Visibility.Visible));
                 }
 
@@ -208,17 +224,30 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 App.Logger.WriteLine(LOG_IDENT, "Failed to load friends");
                 App.Logger.WriteException(LOG_IDENT, ex);
 
+                // 已经列出好友就别把列表清掉，原因挂在上面那条提示里
                 if (_items.Count == 0)
-                    ShowEmpty(Strings.Friends_LoadFailed);
+                {
+                    CountText.Text = "";
+                    SetState(String.Format(Strings.Friends_LoadFailed_Detail, Describe(ex)), SymbolRegular.Warning24, true);
+                }
 
                 if (!silent)
-                    Info(Strings.Friends_Title, String.Format(Strings.Friends_LoadFailed_Detail, ex.Message), InfoBarSeverity.Error);
+                    Info(Strings.Friends_Title, String.Format(Strings.Friends_LoadFailed_Detail, Describe(ex)), InfoBarSeverity.Error);
             }
             finally
             {
                 _loading = false;
             }
         }
+
+        /// <summary>给用户看的原因，能拿到状态码就带状态码。</summary>
+        private static string Describe(Exception ex) => ex switch
+        {
+            HttpRequestException { StatusCode: HttpStatusCode code } => $"HTTP {(int)code}",
+            InvalidHTTPResponseException => ex.Message,
+            TaskCanceledException => "timeout",
+            _ => ex.Message
+        };
 
         private static async Task LoadAvatarsAsync(List<FriendItem> items, Dictionary<long, string> headshots, CancellationToken token)
         {
@@ -278,6 +307,15 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             3 => 1,
             1 => 2,
             _ => 3
+        };
+
+        private static string GroupLabel(int rank, int count) => rank switch
+        {
+            0 => $"{Strings.Friends_Group_InGame} · {count}",
+            1 => $"{Strings.Friends_Group_Studio} · {count}",
+            2 => $"{Strings.Friends_Group_Online} · {count}",
+            3 => $"{Strings.Friends_Group_Offline} · {count}",
+            _ => $"{Strings.Friends_Group_Unknown} · {count}"
         };
 
         private static string BuildStatus(FriendPresence? presence, bool presenceLoaded)
@@ -348,10 +386,12 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             }
         }
 
-        private void ShowEmpty(string text)
+        private void SetState(string text, SymbolRegular icon, bool retry)
         {
-            EmptyText.Text = text;
-            EmptyText.Visibility = Visibility.Visible;
+            StateText.Text = text;
+            StateIcon.Symbol = icon;
+            StateRetry.Visibility = retry ? Visibility.Visible : Visibility.Collapsed;
+            StatePanel.Visibility = Visibility.Visible;
         }
 
         private void Info(string title, string message, InfoBarSeverity severity)

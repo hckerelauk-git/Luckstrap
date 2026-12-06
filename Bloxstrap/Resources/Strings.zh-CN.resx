@@ -1599,6 +1599,24 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
   <data name="Friends_Status_Unknown" xml:space="preserve">
     <value>未知</value>
   </data>
+  <data name="Friends_Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="Friends_Group_InGame" xml:space="preserve">
+    <value>游戏中</value>
+  </data>
+  <data name="Friends_Group_Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Friends_Group_Online" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="Friends_Group_Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="Friends_Group_Unknown" xml:space="preserve">
+    <value>状态未知</value>
+  </data>
   <data name="Hub_Title" xml:space="preserve">
     <value>Luckstrap 游戏</value>
   </data>

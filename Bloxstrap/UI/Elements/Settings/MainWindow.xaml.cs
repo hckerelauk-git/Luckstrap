@@ -43,12 +43,11 @@ namespace Bloxstrap.UI.Elements.Settings
             LoadState();
 
             // 右上角账号卡要读登录态再打网络请求，异步做，别卡窗口
-            Loaded += (_, _) =>
-            {
-                // 侧边栏第一组是打开游戏窗口的按钮，默认页自己选
-                RootNavigation.Navigate(typeof(IntegrationsPage));
-                LoadCurrentAccount();
-            };
+            Loaded += (_, _) => LoadCurrentAccount();
+
+            // 默认页放在窗口画出来之后再导航。
+            // 在 Loaded 里导航会和 Wpf.Ui 的切页动画抢时序，页面停在透明度 0，右边一片空白
+            ContentRendered += (_, _) => RootNavigation.Navigate(typeof(IntegrationsPage));
 
             // 切号后刷新
             Activated += (_, _) =>

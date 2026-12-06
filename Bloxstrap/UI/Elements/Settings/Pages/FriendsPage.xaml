@@ -6,7 +6,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       mc:Ignorable="d"
-      d:DesignHeight="600" d:DesignWidth="800"
+      d:DesignHeight="620" d:DesignWidth="820"
       Title="FriendsPage"
       Scrollable="True">
 
@@ -14,9 +14,9 @@
         <TextBlock Text="{x:Static resources:Strings.Friends_Title}" Style="{StaticResource PageTitle}" />
         <TextBlock Text="{x:Static resources:Strings.Friends_Help}" Style="{StaticResource PageDescription}" />
 
-        <ui:InfoBar x:Name="StatusBar" Severity="Informational" IsOpen="False" IsClosable="True" Margin="0,0,0,12" />
+        <ui:InfoBar x:Name="StatusBar" Severity="Informational" IsOpen="False" IsClosable="True" Margin="0,0,0,10" />
 
-        <Grid Margin="0,0,0,10">
+        <Grid Margin="0,0,0,4">
             <ui:Button Icon="ArrowClockwise24"
                        Content="{x:Static resources:Strings.Common_Refresh}"
                        Click="OnRefresh"
@@ -29,24 +29,48 @@
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
         </Grid>
 
-        <TextBlock x:Name="EmptyText"
-                   Margin="0,60,0,0"
-                   FontSize="13"
-                   HorizontalAlignment="Center"
-                   TextAlignment="Center"
-                   TextWrapping="Wrap"
-                   Visibility="Collapsed"
-                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+        <!-- 空列表和加载失败都走这一块，按钮直接重试 -->
+        <StackPanel x:Name="StatePanel" Visibility="Collapsed" Margin="0,56,0,0" HorizontalAlignment="Center">
+            <ui:SymbolIcon x:Name="StateIcon" Symbol="People24" FontSize="34" HorizontalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <TextBlock x:Name="StateText" Margin="0,12,0,0" MaxWidth="420"
+                       FontSize="13" TextAlignment="Center" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <ui:Button x:Name="StateRetry" Margin="0,16,0,0" HorizontalAlignment="Center"
+                       Content="{x:Static resources:Strings.Friends_Retry}"
+                       Icon="ArrowClockwise24" Click="OnRefresh" />
+        </StackPanel>
 
         <ItemsControl x:Name="FriendList">
+            <ItemsControl.GroupStyle>
+                <GroupStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"
+                                       Margin="2,14,0,6"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </ItemsControl.GroupStyle>
+
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Border Margin="0,0,0,6"
-                            Padding="10,8"
-                            CornerRadius="6"
-                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1">
+                    <Border Margin="0,0,0,4" Padding="12,10" CornerRadius="8" BorderThickness="1">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -54,10 +78,11 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <Grid Width="38" Height="38" VerticalAlignment="Center">
-                                <Border CornerRadius="19" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                            <!-- 头像没下来之前露出底下的首字母 -->
+                            <Grid Width="44" Height="44" VerticalAlignment="Center">
+                                <Border CornerRadius="22" Background="{DynamicResource ControlFillColorSecondaryBrush}">
                                     <TextBlock Text="{Binding Initial}"
-                                               FontSize="14"
+                                               FontSize="15"
                                                FontWeight="SemiBold"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
@@ -70,16 +95,16 @@
                                 </Ellipse>
                             </Grid>
 
-                            <StackPanel Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Center">
+                            <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding Title}"
-                                           FontSize="13"
+                                           FontSize="14"
                                            FontWeight="SemiBold"
                                            TextTrimming="CharacterEllipsis" />
-                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
                                     <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{Binding StatusBrush}" />
                                     <TextBlock Text="{Binding Status}"
                                                Margin="6,0,0,0"
-                                               FontSize="11"
+                                               FontSize="12"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                                 </StackPanel>
@@ -92,7 +117,7 @@
                                        Content="{x:Static resources:Strings.Friends_Join}"
                                        Icon="Play16"
                                        Appearance="Primary"
-                                       Padding="12,4"
+                                       Padding="14,5"
                                        FontSize="12"
                                        VerticalAlignment="Center" />
                         </Grid>

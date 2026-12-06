@@ -1,3 +1,13 @@
+**New**
+
+- The friends list is grouped by status. Each group shows how many friends are in it.
+- Empty and failed states have a retry button. A failed load shows the reason.
+
+**Changes**
+
+- The settings sidebar has one entry for games, servers, accounts and friends. It sits below the settings pages.
+- The default settings page opens after the window is drawn.
+
 **Fixes**
 
 - The friends list loads. It calls the friends endpoint Roblox currently uses and falls back to the older one.

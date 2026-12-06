@@ -65,11 +65,13 @@ namespace Bloxstrap.Integrations
         private const int ChunkSize = 50;
         private const int MaxPages = 5;
 
-        /// <summary>好友列表的候选路径，{0} 是 userId。按顺序试。</summary>
-        private static readonly string[] ListPaths =
+        /// <summary>好友列表的候选，{0} 是 userId。按顺序试，前一条不通就换下一条。</summary>
+        private static readonly (string Path, string Extra)[] ListPaths =
         {
-            "/v1/users/{0}/friends/find",
-            "/v1/users/{0}/friends"
+            ("/v1/users/{0}/friends/find", ""),
+            ("/v1/users/{0}/friends", ""),
+            ("/v1/users/{0}/friends/find", "&userSort=0"),
+            ("/v2/users/{0}/friends/find", "")
         };
 
         public static async Task<List<FriendEntry>> GetFriendsAsync(string cookie, long userId, CancellationToken token)
@@ -78,15 +80,15 @@ namespace Bloxstrap.Integrations
             string? lastError = null;
 
             // 官方文档里 /friends 已经归到 Recommended Alternatives，属于要下线的那条；
-            // 现在网页和别家启动器走的是 /friends/find。两条都试一遍，谁先通就用谁
-            foreach (string path in ListPaths)
+            // 现在网页和别家启动器走的是 /friends/find。候选全试一遍，谁先通就用谁
+            foreach (var (path, extra) in ListPaths)
             {
                 string? cursor = null;
                 bool reached = false;
 
                 for (int page = 0; page < MaxPages; page++)
                 {
-                    string url = $"https://friends.roblox.com{String.Format(path, userId)}?limit=100";
+                    string url = $"https://friends.roblox.com{String.Format(path, userId)}?limit=100{extra}";
 
                     if (!String.IsNullOrEmpty(cursor))
                         url += "&cursor=" + Uri.EscapeDataString(cursor);
@@ -98,7 +100,7 @@ namespace Bloxstrap.Integrations
                     if (!response.IsSuccessStatusCode)
                     {
                         lastError = $"HTTP {(int)response.StatusCode}";
-                        App.Logger.WriteLine(LOG_IDENT, $"{path} 返回 HTTP {(int)response.StatusCode}：{Snippet(json)}");
+                        App.Logger.WriteLine(LOG_IDENT, $"{url} 返回 HTTP {(int)response.StatusCode}：{Snippet(json)}");
                         break;
                     }
 
@@ -107,7 +109,7 @@ namespace Bloxstrap.Integrations
                     // 结构对不上也当这条路径不通，交给下一条
                     if (parsed?.Data is null)
                     {
-                        App.Logger.WriteLine(LOG_IDENT, $"{path} 返回体里没有 data：{Snippet(json)}");
+                        App.Logger.WriteLine(LOG_IDENT, $"{url} 返回体里没有 data：{Snippet(json)}");
                         break;
                     }
 

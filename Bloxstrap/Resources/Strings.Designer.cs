@@ -4575,6 +4575,54 @@ namespace Bloxstrap.Resources {
             }
         }        
         /// <summary>
+        ///   Looks up a localized string similar to Retry.
+        /// </summary>
+        public static string Friends_Retry {
+            get {
+                return ResourceManager.GetString("Friends_Retry", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to In game.
+        /// </summary>
+        public static string Friends_Group_InGame {
+            get {
+                return ResourceManager.GetString("Friends_Group_InGame", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to In Studio.
+        /// </summary>
+        public static string Friends_Group_Studio {
+            get {
+                return ResourceManager.GetString("Friends_Group_Studio", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Online.
+        /// </summary>
+        public static string Friends_Group_Online {
+            get {
+                return ResourceManager.GetString("Friends_Group_Online", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Offline.
+        /// </summary>
+        public static string Friends_Group_Offline {
+            get {
+                return ResourceManager.GetString("Friends_Group_Offline", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Status unavailable.
+        /// </summary>
+        public static string Friends_Group_Unknown {
+            get {
+                return ResourceManager.GetString("Friends_Group_Unknown", resourceCulture);
+            }
+        }        
+        /// <summary>
         ///   Looks up a localized string similar to Luckstrap Games.
         /// </summary>
         public static string Hub_Title {

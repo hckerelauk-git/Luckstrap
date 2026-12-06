@@ -100,13 +100,6 @@
 
             <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="-1">
                 <ui:NavigationFluent.Items>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" Icon="Play24" Tag="hub-games" Command="{Binding OpenHubGamesCommand, Mode=OneTime}" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" Icon="Globe24" Tag="hub-servers" Command="{Binding OpenHubServersCommand, Mode=OneTime}" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" Icon="PersonAccounts24" Tag="hub-accounts" Command="{Binding OpenHubAccountsCommand, Mode=OneTime}" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Friends}" Icon="People24" Tag="hub-friends" Command="{Binding OpenHubFriendsCommand, Mode=OneTime}" />
-
-                    <ui:NavigationSeparator Margin="10,6" />
-
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Behaviour_Title}" PageType="{x:Type pages:BehaviourPage}" Icon="PlaySettings20" Tag="bootstrapper" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="AppsAddIn28" Tag="mods" />
@@ -114,6 +107,9 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Profiles}" PageType="{x:Type pages:FastFlagProfilesPage}" Icon="Layer24" Tag="ffprofiles" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Tools}" PageType="{x:Type pages:ToolsHubPage}" Icon="WrenchScrewdriver20" Tag="tools" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Appearance_Title}" PageType="{x:Type pages:AppearancePage}" Icon="PaintBrush24" Tag="appearance" />
+
+                    <!-- 游戏 / 服务器 / 账号 / 好友 在同一个独立窗口里，这里只留一个入口 -->
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" Icon="Play24" Tag="hub-games" Command="{Binding OpenHubGamesCommand, Mode=OneTime}" />
 
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
                     <ui:NavigationItem Content="" PageType="{x:Type pages:FastFlagEditorWarningPage}" Tag="fastflageditorwarning" Visibility="Collapsed" x:Name="EditorWarningNavItem" />
