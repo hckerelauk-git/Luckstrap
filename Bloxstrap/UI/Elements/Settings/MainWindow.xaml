@@ -100,10 +100,10 @@
 
             <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="-1">
                 <ui:NavigationFluent.Items>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" Icon="Play24" Tag="hub-games" Command="{Binding OpenHubCommand, Mode=OneTime}" CommandParameter="games" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" Icon="Globe24" Tag="hub-servers" Command="{Binding OpenHubCommand, Mode=OneTime}" CommandParameter="servers" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" Icon="PersonAccounts24" Tag="hub-accounts" Command="{Binding OpenHubCommand, Mode=OneTime}" CommandParameter="accounts" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Friends}" Icon="People24" Tag="hub-friends" Command="{Binding OpenHubCommand, Mode=OneTime}" CommandParameter="friends" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" Icon="Play24" Tag="hub-games" Command="{Binding OpenHubGamesCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" Icon="Globe24" Tag="hub-servers" Command="{Binding OpenHubServersCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" Icon="PersonAccounts24" Tag="hub-accounts" Command="{Binding OpenHubAccountsCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Friends}" Icon="People24" Tag="hub-friends" Command="{Binding OpenHubFriendsCommand, Mode=OneTime}" />
 
                     <ui:NavigationSeparator Margin="10,6" />
 

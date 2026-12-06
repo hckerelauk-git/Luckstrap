@@ -9,7 +9,13 @@ namespace Bloxstrap.UI.ViewModels.Settings
     {
         public ICommand OpenAboutCommand => new RelayCommand(OpenAbout);
 
-        public ICommand OpenHubCommand => new RelayCommand(OpenHub);
+        public ICommand OpenHubGamesCommand => new RelayCommand(() => OpenHub("games"));
+
+        public ICommand OpenHubServersCommand => new RelayCommand(() => OpenHub("servers"));
+
+        public ICommand OpenHubAccountsCommand => new RelayCommand(() => OpenHub("accounts"));
+
+        public ICommand OpenHubFriendsCommand => new RelayCommand(() => OpenHub("friends"));
         
         public ICommand SaveSettingsCommand => new RelayCommand(SaveSettings);
         
@@ -38,8 +44,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         private void OpenAbout() => new MainWindow().ShowDialog();
 
-        private void OpenHub(object? parameter)
-            => Bloxstrap.UI.Elements.Settings.HubWindow.Open(parameter as string ?? "games");
+        private void OpenHub(string tag)
+            => Bloxstrap.UI.Elements.Settings.HubWindow.Open(tag);
 
         private void CloseWindow() => RequestCloseWindowEvent?.Invoke(this, EventArgs.Empty);
 
