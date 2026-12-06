@@ -1552,19 +1552,19 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
     <value>好友</value>
   </data>
   <data name="Friends_Help" xml:space="preserve">
-    <value>当前登录账号的好友。加入按钮通过 Luckstrap 启动游戏。</value>
+    <value>当前登录账号的好友。加入按钮通过 Luckstrap 启动游戏</value>
   </data>
   <data name="Friends_Loading" xml:space="preserve">
-    <value>加载中。</value>
+    <value>加载中</value>
   </data>
   <data name="Friends_Empty" xml:space="preserve">
-    <value>没有可显示的好友。</value>
+    <value>没有可显示的好友</value>
   </data>
   <data name="Friends_NotLoggedIn" xml:space="preserve">
-    <value>未登录。先在 Roblox 客户端或网页登录。</value>
+    <value>未在 Roblox 客户端或网页登录</value>
   </data>
   <data name="Friends_LoadFailed" xml:space="preserve">
-    <value>好友列表加载失败。</value>
+    <value>好友列表加载失败</value>
   </data>
   <data name="Friends_Count" xml:space="preserve">
     <value>{0} 位好友，{1} 人在游戏中</value>
@@ -1576,10 +1576,10 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
     <value>加入</value>
   </data>
   <data name="Friends_Joining" xml:space="preserve">
-    <value>正在为 {0} 启动游戏。</value>
+    <value>正在为 {0} 启动游戏</value>
   </data>
   <data name="Friends_JoinFailed" xml:space="preserve">
-    <value>启动游戏失败。</value>
+    <value>启动游戏失败</value>
   </data>
   <data name="Friends_Status_Offline" xml:space="preserve">
     <value>离线</value>
@@ -1593,11 +1593,20 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
   <data name="Friends_Status_Studio" xml:space="preserve">
     <value>在 Studio</value>
   </data>
+  <data name="Friends_LoadFailed_Detail" xml:space="preserve">
+    <value>好友列表加载失败：{0}</value>
+  </data>
+  <data name="Friends_Status_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Hub_Title" xml:space="preserve">
+    <value>Luckstrap 游戏</value>
+  </data>
   <data name="Accounts_SwitchInvalid_Title" xml:space="preserve">
     <value>无法切换</value>
   </data>
   <data name="Accounts_SwitchInvalid_Message" xml:space="preserve">
-    <value>这个账号保存的登录态读不出来，可能是在别的 Windows 用户下保存的，或者已经损坏。</value>
+    <value>这个账号保存的登录态读不出来，可能是在别的 Windows 用户下保存的，或者已经损坏</value>
   </data>
   <data name="Nav_Profiles" xml:space="preserve">
     <value>配置方案</value>

@@ -4559,6 +4559,30 @@ namespace Bloxstrap.Resources {
             }
         }        
         /// <summary>
+        ///   Looks up a localized string similar to Friends list failed: {0}.
+        /// </summary>
+        public static string Friends_LoadFailed_Detail {
+            get {
+                return ResourceManager.GetString("Friends_LoadFailed_Detail", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown.
+        /// </summary>
+        public static string Friends_Status_Unknown {
+            get {
+                return ResourceManager.GetString("Friends_Status_Unknown", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Luckstrap Games.
+        /// </summary>
+        public static string Hub_Title {
+            get {
+                return ResourceManager.GetString("Hub_Title", resourceCulture);
+            }
+        }        
+        /// <summary>
         ///   Looks up a localized string similar to Cannot switch.
         /// </summary>
         public static string Accounts_SwitchInvalid_Title {

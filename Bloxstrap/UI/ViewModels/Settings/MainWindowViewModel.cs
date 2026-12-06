@@ -8,6 +8,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
     public class MainWindowViewModel : NotifyPropertyChangedViewModel
     {
         public ICommand OpenAboutCommand => new RelayCommand(OpenAbout);
+
+        public ICommand OpenHubCommand => new RelayCommand(OpenHub);
         
         public ICommand SaveSettingsCommand => new RelayCommand(SaveSettings);
         
@@ -35,6 +37,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
         }
 
         private void OpenAbout() => new MainWindow().ShowDialog();
+
+        private void OpenHub(object? parameter)
+            => Bloxstrap.UI.Elements.Settings.HubWindow.Open(parameter as string ?? "games");
 
         private void CloseWindow() => RequestCloseWindowEvent?.Invoke(this, EventArgs.Empty);
 

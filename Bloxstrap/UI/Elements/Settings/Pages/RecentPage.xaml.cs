@@ -98,14 +98,20 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         /// <summary>卡片第二行：时间 + 服务器类型，一行放得下</summary>
         private static string BuildSubtitle(ActivityData entry)
         {
-            string type = entry.ServerType switch
+            ServerType type = entry.ServerType;
+
+            // 早期记录只存了 accessCode，类型还是默认的公开
+            if (type == ServerType.Public && !String.IsNullOrEmpty(entry.AccessCode))
+                type = ServerType.Private;
+
+            string typeText = type switch
             {
                 ServerType.Private => Strings.Dlg_124,
                 ServerType.Reserved => Strings.Dlg_125,
                 _ => Strings.Dlg_126
             };
 
-            return $"{entry.TimeJoined:MM-dd HH:mm} · {type}";
+            return $"{entry.TimeJoined:MM-dd HH:mm} · {typeText}";
         }
 
         /// <summary>卡片第三行：服务器 ID 和这局玩了多久</summary>

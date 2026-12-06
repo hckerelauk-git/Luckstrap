@@ -98,14 +98,17 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
+            <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="-1">
                 <ui:NavigationFluent.Items>
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" Icon="Play24" Tag="hub-games" Command="{Binding OpenHubCommand, Mode=OneTime}" CommandParameter="games" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" Icon="Globe24" Tag="hub-servers" Command="{Binding OpenHubCommand, Mode=OneTime}" CommandParameter="servers" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" Icon="PersonAccounts24" Tag="hub-accounts" Command="{Binding OpenHubCommand, Mode=OneTime}" CommandParameter="accounts" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Friends}" Icon="People24" Tag="hub-friends" Command="{Binding OpenHubCommand, Mode=OneTime}" CommandParameter="friends" />
+
+                    <ui:NavigationSeparator Margin="10,6" />
+
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Behaviour_Title}" PageType="{x:Type pages:BehaviourPage}" Icon="PlaySettings20" Tag="bootstrapper" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" PageType="{x:Type pages:GamesHubPage}" Icon="Play24" Tag="games" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" PageType="{x:Type pages:ServersHubPage}" Icon="Globe24" Tag="servers" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" PageType="{x:Type pages:AccountsPage}" Icon="PersonAccounts24" Tag="accounts" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Friends}" PageType="{x:Type pages:FriendsPage}" Icon="People24" Tag="friends" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="AppsAddIn28" Tag="mods" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Icon="Flag24" Tag="fastflags" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Profiles}" PageType="{x:Type pages:FastFlagProfilesPage}" Icon="Layer24" Tag="ffprofiles" />

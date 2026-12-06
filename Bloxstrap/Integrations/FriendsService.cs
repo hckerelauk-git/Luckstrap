@@ -72,20 +72,24 @@ namespace Bloxstrap.Integrations
 
             for (int page = 0; page < MaxPages; page++)
             {
-                string url = $"https://friends.roblox.com/v1/users/{userId}/friends?limit=100&sortOrder=Asc";
+                string url = $"https://friends.roblox.com/v1/users/{userId}/friends?limit=100";
 
                 if (!String.IsNullOrEmpty(cursor))
                     url += "&cursor=" + Uri.EscapeDataString(cursor);
 
                 using var response = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, url), cookie, null, token);
 
-                if (!response.IsSuccessStatusCode)
-                    throw new InvalidHTTPResponseException($"friends 接口返回 HTTP {(int)response.StatusCode}");
-
                 string json = await response.Content.ReadAsStringAsync(token);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"friends HTTP {(int)response.StatusCode}：{Snippet(json)}");
+                    throw new InvalidHTTPResponseException($"HTTP {(int)response.StatusCode}");
+                }
+
                 var parsed = JsonSerializer.Deserialize<FriendListResponse>(json);
 
-                if (parsed is null)
+                if (parsed?.Data is null)
                     break;
 
                 friends.AddRange(parsed.Data);
@@ -114,10 +118,14 @@ namespace Bloxstrap.Integrations
                     Content = new StringContent(body, Encoding.UTF8, "application/json")
                 }, cookie, token);
 
-                if (!response.IsSuccessStatusCode)
-                    throw new InvalidHTTPResponseException($"presence 接口返回 HTTP {(int)response.StatusCode}");
-
                 string json = await response.Content.ReadAsStringAsync(token);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"presence HTTP {(int)response.StatusCode}：{Snippet(json)}");
+                    throw new InvalidHTTPResponseException($"HTTP {(int)response.StatusCode}");
+                }
+
                 var parsed = JsonSerializer.Deserialize<PresenceResponse>(json);
 
                 if (parsed is null)
@@ -171,6 +179,8 @@ namespace Bloxstrap.Integrations
 
             return link;
         }
+
+        private static string Snippet(string text) => text.Length <= 200 ? text : text[..200];
 
         private static Task<HttpResponseMessage> SendWithCsrfAsync(Func<HttpRequestMessage> factory, string cookie, CancellationToken token)
             => SendWithCsrfAsync(factory, cookie, null, token);

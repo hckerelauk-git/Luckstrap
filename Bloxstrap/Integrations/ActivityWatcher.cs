@@ -202,24 +202,22 @@
             {
                 // We are not in a game, nor are in the process of joining one
                 
-                if (entry.Contains(GameJoiningPrivateServerEntry))
+                if (entry.Contains(GameJoiningPrivateServerEntry) || entry.Contains("\"accessCode\":\""))
                 {
-                    // we only expect to be joining a private server if we're not already in a game
-                
+                    // 私服不只在 joinGamePostPrivateServer 这一条里出现，
+                    // accessCode 落在哪条日志上就按哪条算
+
                     Data.ServerType = ServerType.Private;
 
                     var match = Regex.Match(entry, GameJoiningPrivateServerPattern);
 
-                    if (match.Groups.Count != 2)
-                    {
-                        App.Logger.WriteLine(LOG_IDENT, "Failed to assert format for game join private server entry");
-                        App.Logger.WriteLine(LOG_IDENT, entry);
-                        return;
-                    }
-
-                    Data.AccessCode = match.Groups[1].Value;
+                    if (match.Groups.Count == 2)
+                        Data.AccessCode = match.Groups[1].Value;
+                    else if (entry.Contains(GameJoiningPrivateServerEntry))
+                        App.Logger.WriteLine(LOG_IDENT, "Private server entry without an access code");
                 }
-                else if (entry.Contains(GameJoiningEntry))
+
+                if (entry.Contains(GameJoiningEntry))
                 {
                     Match match = Regex.Match(entry, GameJoiningEntryPattern);
 

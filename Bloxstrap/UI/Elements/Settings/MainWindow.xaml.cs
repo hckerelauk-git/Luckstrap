@@ -43,7 +43,12 @@ namespace Bloxstrap.UI.Elements.Settings
             LoadState();
 
             // 右上角账号卡要读登录态再打网络请求，异步做，别卡窗口
-            Loaded += (_, _) => LoadCurrentAccount();
+            Loaded += (_, _) =>
+            {
+                // 侧边栏第一组是打开游戏窗口的按钮，默认页自己选
+                RootNavigation.Navigate(typeof(IntegrationsPage));
+                LoadCurrentAccount();
+            };
 
             // 切号后刷新
             Activated += (_, _) =>
@@ -63,7 +68,7 @@ namespace Bloxstrap.UI.Elements.Settings
         private bool _reloadPending;
 
         private void AccountCard_Click(object sender, MouseButtonEventArgs e)
-            => RootNavigation.Navigate(typeof(AccountsPage));
+            => HubWindow.Open("accounts");
 
         /// <summary>换完号让账号卡立刻重读，不用等窗口重新激活</summary>
         public void RefreshAccount()

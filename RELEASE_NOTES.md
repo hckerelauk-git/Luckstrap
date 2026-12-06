@@ -1,11 +1,13 @@
 **New**
 
-- Friends page in the sidebar. Lists the friends of the signed-in account with avatar, online state and the game they are in. The join button starts that game through Luckstrap.
+- Games, servers, accounts and friends open in a separate window. The top four items in the settings sidebar open it.
 
 **Fixes**
 
-- The client's cached account is updated when an account is switched, so launching no longer fails with a username validation error.
-- Switching to a saved account whose login cannot be decrypted is refused.
+- Private servers are labelled private in recently played. The access code is read from any join log line, and older entries that carry an access code are treated as private.
+- The friends list stays usable when the presence service fails. The status column shows Unknown.
+- Friend list errors report the HTTP status.
+- Trailing periods removed from the new settings strings.
 
 **Files**
 

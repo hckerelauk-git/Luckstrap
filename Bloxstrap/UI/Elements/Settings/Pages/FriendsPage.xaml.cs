@@ -128,9 +128,28 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
                 List<long> ids = friends.Select(x => x.Id).ToList();
 
-                Dictionary<long, FriendPresence> presences = ids.Count == 0
-                    ? new Dictionary<long, FriendPresence>()
-                    : await FriendsService.GetPresenceAsync(cookie, ids, token);
+                // 状态接口单独兜一层：查不到状态也照样把好友列出来
+                bool presenceLoaded = true;
+                Dictionary<long, FriendPresence> presences;
+
+                try
+                {
+                    presences = ids.Count == 0
+                        ? new Dictionary<long, FriendPresence>()
+                        : await FriendsService.GetPresenceAsync(cookie, ids, token);
+                }
+                catch (OperationCanceledException)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Presence failed");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+
+                    presences = new Dictionary<long, FriendPresence>();
+                    presenceLoaded = false;
+                }
 
                 Dictionary<long, string> headshots = ids.Count == 0
                     ? new Dictionary<long, string>()
@@ -153,7 +172,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                         UserId = friend.Id,
                         Title = friend.Title,
                         Initial = InitialOf(friend.Title),
-                        Status = BuildStatus(presence),
+                        Status = BuildStatus(presence, presenceLoaded),
                         StatusBrush = StatusBrushFor(presence),
                         JoinVisibility = inGame ? Visibility.Visible : Visibility.Collapsed,
                         JoinLink = inGame ? FriendsService.BuildJoinLink(presence!) : null
@@ -193,7 +212,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     ShowEmpty(Strings.Friends_LoadFailed);
 
                 if (!silent)
-                    Info(Strings.Friends_Title, Strings.Friends_LoadFailed, InfoBarSeverity.Error);
+                    Info(Strings.Friends_Title, String.Format(Strings.Friends_LoadFailed_Detail, ex.Message), InfoBarSeverity.Error);
             }
             finally
             {
@@ -261,8 +280,11 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             _ => 3
         };
 
-        private static string BuildStatus(FriendPresence? presence)
+        private static string BuildStatus(FriendPresence? presence, bool presenceLoaded)
         {
+            if (!presenceLoaded)
+                return Strings.Friends_Status_Unknown;
+
             if (presence is null)
                 return Strings.Friends_Status_Offline;
 
