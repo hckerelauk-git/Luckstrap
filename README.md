@@ -13,6 +13,7 @@ A multi-purpose Roblox launcher based on [Bloxstrap](https://github.com/bloxstra
 ## Features
 
 - **Multiple accounts**: saved login states, switch without re-entering a password
+- **Friends**: friend list with online state and a join button
 - **Favourites**: store Place IDs, game links and private server codes
 - **Quick launch**: start from favourites or recently played
 - **Region filter**: filter servers by region, or list all of them

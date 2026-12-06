@@ -1535,6 +1535,60 @@ Defaulting to {1}.</value>
   <data name="Nav_Accounts" xml:space="preserve">
     <value>Accounts</value>
   </data>
+  <data name="Nav_Friends" xml:space="preserve">
+    <value>Friends</value>
+  </data>
+  <data name="Friends_Title" xml:space="preserve">
+    <value>Friends</value>
+  </data>
+  <data name="Friends_Help" xml:space="preserve">
+    <value>Friends of the account currently signed in. The join button starts the game through Luckstrap.</value>
+  </data>
+  <data name="Friends_Loading" xml:space="preserve">
+    <value>Loading.</value>
+  </data>
+  <data name="Friends_Empty" xml:space="preserve">
+    <value>No friends to show.</value>
+  </data>
+  <data name="Friends_NotLoggedIn" xml:space="preserve">
+    <value>Not signed in. Sign in through the Roblox app or website first.</value>
+  </data>
+  <data name="Friends_LoadFailed" xml:space="preserve">
+    <value>Could not load the friends list.</value>
+  </data>
+  <data name="Friends_Count" xml:space="preserve">
+    <value>{0} friends, {1} in game</value>
+  </data>
+  <data name="Friends_Join" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="Friends_JoinTitle" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="Friends_Joining" xml:space="preserve">
+    <value>Starting the game for {0}.</value>
+  </data>
+  <data name="Friends_JoinFailed" xml:space="preserve">
+    <value>Could not start the game.</value>
+  </data>
+  <data name="Friends_Status_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Friends_Status_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Friends_Status_InGame" xml:space="preserve">
+    <value>Playing {0}</value>
+  </data>
+  <data name="Friends_Status_Studio" xml:space="preserve">
+    <value>In Studio</value>
+  </data>
+  <data name="Accounts_SwitchInvalid_Title" xml:space="preserve">
+    <value>Cannot switch</value>
+  </data>
+  <data name="Accounts_SwitchInvalid_Message" xml:space="preserve">
+    <value>The saved login for this account cannot be read. It was saved under a different Windows user or is damaged.</value>
+  </data>
   <data name="Nav_Profiles" xml:space="preserve">
     <value>Profiles</value>
   </data>

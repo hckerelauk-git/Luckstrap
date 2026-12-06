@@ -1,0 +1,209 @@
+namespace Bloxstrap.Integrations
+{
+    /// <summary>好友列表里的一个人。</summary>
+    public class FriendEntry
+    {
+        [JsonPropertyName("id")]
+        public long Id { get; set; }
+
+        [JsonPropertyName("name")]
+        public string Name { get; set; } = "";
+
+        [JsonPropertyName("displayName")]
+        public string DisplayName { get; set; } = "";
+
+        public string Title => String.IsNullOrWhiteSpace(DisplayName) ? Name : DisplayName;
+    }
+
+    /// <summary>presence/users 返回的一条。PresenceType：0 离线、1 在线、2 游戏中、3 Studio。</summary>
+    public class FriendPresence
+    {
+        [JsonPropertyName("userId")]
+        public long UserId { get; set; }
+
+        [JsonPropertyName("userPresenceType")]
+        public int PresenceType { get; set; }
+
+        [JsonPropertyName("lastLocation")]
+        public string LastLocation { get; set; } = "";
+
+        [JsonPropertyName("placeId")]
+        public long PlaceId { get; set; }
+
+        [JsonPropertyName("rootPlaceId")]
+        public long RootPlaceId { get; set; }
+
+        [JsonPropertyName("gameId")]
+        public string? GameId { get; set; }
+
+        [JsonPropertyName("universeId")]
+        public long UniverseId { get; set; }
+    }
+
+    internal class FriendListResponse
+    {
+        [JsonPropertyName("data")]
+        public List<FriendEntry> Data { get; set; } = new();
+
+        [JsonPropertyName("nextPageCursor")]
+        public string? NextPageCursor { get; set; }
+    }
+
+    internal class PresenceResponse
+    {
+        [JsonPropertyName("userPresences")]
+        public List<FriendPresence> UserPresences { get; set; } = new();
+    }
+
+    /// <summary>
+    /// 好友列表、在线状态、头像。三个接口都走当前登录账号的 cookie。
+    /// presence 是 POST，Roblox 要求带 X-CSRF-TOKEN：先发一次拿 403 和 token，再带上重发。
+    /// </summary>
+    internal static class FriendsService
+    {
+        private const string LOG_IDENT = "FriendsService";
+        private const int ChunkSize = 50;
+        private const int MaxPages = 5;
+
+        public static async Task<List<FriendEntry>> GetFriendsAsync(string cookie, long userId, CancellationToken token)
+        {
+            var friends = new List<FriendEntry>();
+            string? cursor = null;
+
+            for (int page = 0; page < MaxPages; page++)
+            {
+                string url = $"https://friends.roblox.com/v1/users/{userId}/friends?limit=100&sortOrder=Asc";
+
+                if (!String.IsNullOrEmpty(cursor))
+                    url += "&cursor=" + Uri.EscapeDataString(cursor);
+
+                using var response = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, url), cookie, null, token);
+
+                if (!response.IsSuccessStatusCode)
+                    throw new InvalidHTTPResponseException($"friends 接口返回 HTTP {(int)response.StatusCode}");
+
+                string json = await response.Content.ReadAsStringAsync(token);
+                var parsed = JsonSerializer.Deserialize<FriendListResponse>(json);
+
+                if (parsed is null)
+                    break;
+
+                friends.AddRange(parsed.Data);
+
+                if (String.IsNullOrEmpty(parsed.NextPageCursor))
+                    break;
+
+                cursor = parsed.NextPageCursor;
+            }
+
+            App.Logger.WriteLine(LOG_IDENT, $"Got {friends.Count} friends for {userId}");
+
+            return friends;
+        }
+
+        public static async Task<Dictionary<long, FriendPresence>> GetPresenceAsync(string cookie, IReadOnlyCollection<long> userIds, CancellationToken token)
+        {
+            var result = new Dictionary<long, FriendPresence>();
+
+            foreach (long[] chunk in userIds.Chunk(ChunkSize))
+            {
+                string body = JsonSerializer.Serialize(new { userIds = chunk });
+
+                using var response = await SendWithCsrfAsync(() => new HttpRequestMessage(HttpMethod.Post, "https://presence.roblox.com/v1/presence/users")
+                {
+                    Content = new StringContent(body, Encoding.UTF8, "application/json")
+                }, cookie, token);
+
+                if (!response.IsSuccessStatusCode)
+                    throw new InvalidHTTPResponseException($"presence 接口返回 HTTP {(int)response.StatusCode}");
+
+                string json = await response.Content.ReadAsStringAsync(token);
+                var parsed = JsonSerializer.Deserialize<PresenceResponse>(json);
+
+                if (parsed is null)
+                    continue;
+
+                foreach (var presence in parsed.UserPresences)
+                    result[presence.UserId] = presence;
+            }
+
+            return result;
+        }
+
+        public static async Task<Dictionary<long, string>> GetHeadshotsAsync(IReadOnlyCollection<long> userIds, CancellationToken token)
+        {
+            var result = new Dictionary<long, string>();
+
+            foreach (long[] chunk in userIds.Chunk(ChunkSize))
+            {
+                string url = $"https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds={String.Join(',', chunk)}&size=150x150&format=Png&isCircular=true";
+
+                using var response = await App.HttpClient.GetAsync(url, token);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"头像接口返回 HTTP {(int)response.StatusCode}");
+                    continue;
+                }
+
+                string json = await response.Content.ReadAsStringAsync(token);
+                var parsed = JsonSerializer.Deserialize<ApiArrayResponse<ThumbnailResponse>>(json);
+
+                if (parsed?.Data is null)
+                    continue;
+
+                foreach (var item in parsed.Data)
+                {
+                    if (!String.IsNullOrEmpty(item.ImageUrl))
+                        result[item.TargetId] = item.ImageUrl;
+                }
+            }
+
+            return result;
+        }
+
+        public static string BuildJoinLink(FriendPresence presence)
+        {
+            string link = $"roblox://experiences/start?placeId={presence.PlaceId}";
+
+            if (!String.IsNullOrEmpty(presence.GameId))
+                link += "&gameInstanceId=" + presence.GameId;
+
+            return link;
+        }
+
+        private static Task<HttpResponseMessage> SendWithCsrfAsync(Func<HttpRequestMessage> factory, string cookie, CancellationToken token)
+            => SendWithCsrfAsync(factory, cookie, null, token);
+
+        private static async Task<HttpResponseMessage> SendWithCsrfAsync(Func<HttpRequestMessage> factory, string cookie, string? csrf, CancellationToken token)
+        {
+            var response = await SendAsync(factory, cookie, csrf, token);
+
+            if (response.StatusCode != HttpStatusCode.Forbidden ||
+                !response.Headers.TryGetValues("x-csrf-token", out var values))
+                return response;
+
+            string? fresh = values.FirstOrDefault();
+
+            response.Dispose();
+
+            if (String.IsNullOrEmpty(fresh))
+                return await SendAsync(factory, cookie, null, token);
+
+            return await SendAsync(factory, cookie, fresh, token);
+        }
+
+        private static async Task<HttpResponseMessage> SendAsync(Func<HttpRequestMessage> factory, string cookie, string? csrf, CancellationToken token)
+        {
+            using var request = factory();
+
+            request.Headers.TryAddWithoutValidation("User-Agent", "Roblox/WinInet");
+            request.Headers.TryAddWithoutValidation("Cookie", $".ROBLOSECURITY={cookie}");
+
+            if (!String.IsNullOrEmpty(csrf))
+                request.Headers.TryAddWithoutValidation("X-CSRF-TOKEN", csrf);
+
+            return await App.HttpClient.SendAsync(request, token);
+        }
+    }
+}

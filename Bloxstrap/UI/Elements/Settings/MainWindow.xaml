@@ -105,6 +105,7 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" PageType="{x:Type pages:GamesHubPage}" Icon="Play24" Tag="games" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" PageType="{x:Type pages:ServersHubPage}" Icon="Globe24" Tag="servers" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" PageType="{x:Type pages:AccountsPage}" Icon="PersonAccounts24" Tag="accounts" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Friends}" PageType="{x:Type pages:FriendsPage}" Icon="People24" Tag="friends" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="AppsAddIn28" Tag="mods" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Icon="Flag24" Tag="fastflags" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Profiles}" PageType="{x:Type pages:FastFlagProfilesPage}" Icon="Layer24" Tag="ffprofiles" />

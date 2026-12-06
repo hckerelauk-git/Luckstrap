@@ -2,6 +2,8 @@
 using System.Windows;
 using System.Windows.Controls;
 
+using Bloxstrap.Integrations;
+
 // 同 FastFlagProfilesPage：不能 using Wpf.Ui.Controls，那边有个 MessageBox 会撞名
 using InfoBarSeverity = Wpf.Ui.Controls.InfoBarSeverity;
 
@@ -152,6 +154,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 return;
             }
 
+            // 解不开的 blob 写进去等于把客户端登出，先验一下
+            if (RobloxCookies.ReadAuthCookie(item.Account.CookieBlob) is null)
+            {
+                Warn(Strings.Accounts_SwitchInvalid_Title, Strings.Accounts_SwitchInvalid_Message);
+                return;
+            }
+
             var confirm = MessageBox.Show(
                 String.Format(Strings.DlgF_SwitchConfirm, item.Title, Strings.Dlg_016),
                 Strings.Dlg_017,
@@ -165,6 +174,15 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 RobloxCookies.BackupOnce();
                 RobloxCookies.WriteBlob(item.Account.CookieBlob);
+
+                // 客户端缓存的账号名跟着换，不然下次启动两边对不上
+                CurrentAccount.SyncAppStorage(new AccountSnapshot
+                {
+                    UserId = item.Account.UserId,
+                    Name = item.Account.Name,
+                    DisplayName = item.Account.DisplayName
+                });
+
                 Reload(item.Account.CookieBlob);
 
                 // 右上角那张卡跟着换

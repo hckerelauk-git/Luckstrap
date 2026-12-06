@@ -480,6 +480,9 @@ namespace Bloxstrap
 
             SetStatus(Strings.Bootstrapper_Status_Starting);
 
+            // 切过号的话客户端缓存里还是上一个账号，启动前对一次
+            Integrations.CurrentAccount.SyncFromCookie();
+
             if (_launchMode == LaunchMode.Player)
             {
                 if (App.Settings.Prop.ForceRobloxLanguage)

@@ -1,0 +1,104 @@
+﻿<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.FriendsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="FriendsPage"
+      Scrollable="True">
+
+    <StackPanel Margin="0,0,14,14">
+        <TextBlock Text="{x:Static resources:Strings.Friends_Title}" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="{x:Static resources:Strings.Friends_Help}" Style="{StaticResource PageDescription}" />
+
+        <ui:InfoBar x:Name="StatusBar" Severity="Informational" IsOpen="False" IsClosable="True" Margin="0,0,0,12" />
+
+        <Grid Margin="0,0,0,10">
+            <ui:Button Icon="ArrowClockwise24"
+                       Content="{x:Static resources:Strings.Common_Refresh}"
+                       Click="OnRefresh"
+                       HorizontalAlignment="Left" />
+
+            <TextBlock x:Name="CountText"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+        </Grid>
+
+        <TextBlock x:Name="EmptyText"
+                   Margin="0,60,0,0"
+                   FontSize="13"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed"
+                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+
+        <ItemsControl x:Name="FriendList">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,0,0,6"
+                            Padding="10,8"
+                            CornerRadius="6"
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid Width="38" Height="38" VerticalAlignment="Center">
+                                <Border CornerRadius="19" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                    <TextBlock Text="{Binding Initial}"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                </Border>
+                                <Ellipse>
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="{Binding Avatar}" Stretch="UniformToFill" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
+
+                            <StackPanel Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Title}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{Binding StatusBrush}" />
+                                    <TextBlock Text="{Binding Status}"
+                                               Margin="6,0,0,0"
+                                               FontSize="11"
+                                               TextTrimming="CharacterEllipsis"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <ui:Button Grid.Column="2"
+                                       Tag="{Binding}"
+                                       Click="OnJoin"
+                                       Visibility="{Binding JoinVisibility}"
+                                       Content="{x:Static resources:Strings.Friends_Join}"
+                                       Icon="Play16"
+                                       Appearance="Primary"
+                                       Padding="12,4"
+                                       FontSize="12"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</ui:UiPage>

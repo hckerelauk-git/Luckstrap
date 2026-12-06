@@ -1,16 +1,11 @@
+**New**
+
+- Friends page in the sidebar. Lists the friends of the signed-in account with avatar, online state and the game they are in. The join button starts that game through Luckstrap.
+
 **Fixes**
 
-- Joining and leaving a game in quick succession no longer leaves the previous presence on screen.
-- Thumbnail updates continue after a failed request.
-- Cancelling a thumbnail fetch no longer raises an unhandled exception.
-- Launcher presence no longer replaces the in-game status when a game starts while the avatar is loading.
-- RPC messages from a previous session are ignored while no game is running.
-- Discord presence and process priority work with activity tracking disabled.
-- Creator icons are retried after a failed request.
-- The web bridge releases its port and token source when it could not start.
-- An out-of-range priority value no longer breaks the settings dropdown.
-- The launcher icon loads from the jsDelivr mirror.
-- Watcher saves the current session to history on exit.
+- The client's cached account is updated when an account is switched, so launching no longer fails with a username validation error.
+- Switching to a saved account whose login cannot be decrypted is refused.
 
 **Files**
 

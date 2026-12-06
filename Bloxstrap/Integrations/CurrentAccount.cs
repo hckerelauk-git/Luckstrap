@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace Bloxstrap.Integrations
 {
@@ -138,6 +139,96 @@ namespace Bloxstrap.Integrations
                 JsonValueKind.Number => value.ToString(),
                 _ => String.Empty
             };
+        }
+
+        /// <summary>
+        /// 把客户端缓存的账号信息改成当前 cookie 对应的账号。只读写本地文件，不走网络。
+        /// 客户端启动时会拿这份缓存和自己解出来的会话比对，两边不是同一个人就报验证失败。
+        /// </summary>
+        public static bool SyncAppStorage(AccountSnapshot account)
+        {
+            if (!account.IsValid)
+                return false;
+
+            try
+            {
+                if (!File.Exists(AppStoragePath))
+                    return false;
+
+                if (JsonNode.Parse(File.ReadAllText(AppStoragePath)) is not JsonObject root)
+                    return false;
+
+                // 文件里本来就没有账号字段的话不要自己加，只改已有的
+                if (!root.ContainsKey("Username"))
+                    return false;
+
+                if (String.Equals(ReadNodeString(root, "Username"), account.Name, StringComparison.OrdinalIgnoreCase))
+                    return false;
+
+                root["Username"] = account.Name;
+
+                if (!String.IsNullOrWhiteSpace(account.DisplayName))
+                    root["DisplayName"] = account.DisplayName;
+
+                // 原来存的是字符串就写字符串，是数字就写数字，不改它的类型
+                root["UserId"] = root["UserId"] is JsonValue existing && existing.GetValueKind() == JsonValueKind.Number
+                    ? JsonValue.Create(account.UserId)
+                    : JsonValue.Create(account.UserId.ToString());
+
+                string temp = AppStoragePath + ".luckstrap-tmp";
+
+                File.WriteAllText(temp, root.ToJsonString());
+
+                try
+                {
+                    File.Replace(temp, AppStoragePath, null, true);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    File.Move(temp, AppStoragePath, true);
+                }
+
+                App.Logger.WriteLine(LOG_IDENT, $"appStorage 已改成 {account.Name}（{account.UserId}）");
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"appStorage 同步失败：{ex.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>启动客户端前对一次账号，缓存和 cookie 不是同一个人就改缓存。</summary>
+        public static void SyncFromCookie()
+        {
+            try
+            {
+                string? blob = RobloxCookies.ReadBlob();
+
+                if (blob is null)
+                    return;
+
+                AccountSnapshot? account = ReadSaved(blob) ?? ReadLocal();
+
+                if (account is not null)
+                    SyncAppStorage(account);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"启动前同步失败：{ex.Message}");
+            }
+        }
+
+        private static string ReadNodeString(JsonObject root, string key)
+        {
+            if (!root.TryGetPropertyValue(key, out JsonNode? node) || node is null)
+                return String.Empty;
+
+            if (node is JsonValue value && value.TryGetValue(out string? text))
+                return text ?? String.Empty;
+
+            return node.ToString();
         }
     }
 }

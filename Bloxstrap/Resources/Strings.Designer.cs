@@ -4431,6 +4431,150 @@ namespace Bloxstrap.Resources {
             }
         }        
         /// <summary>
+        ///   Looks up a localized string similar to Friends.
+        /// </summary>
+        public static string Nav_Friends {
+            get {
+                return ResourceManager.GetString("Nav_Friends", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Friends.
+        /// </summary>
+        public static string Friends_Title {
+            get {
+                return ResourceManager.GetString("Friends_Title", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Friends of the account currently signed in..
+        /// </summary>
+        public static string Friends_Help {
+            get {
+                return ResourceManager.GetString("Friends_Help", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading..
+        /// </summary>
+        public static string Friends_Loading {
+            get {
+                return ResourceManager.GetString("Friends_Loading", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to No friends to show..
+        /// </summary>
+        public static string Friends_Empty {
+            get {
+                return ResourceManager.GetString("Friends_Empty", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Not signed in..
+        /// </summary>
+        public static string Friends_NotLoggedIn {
+            get {
+                return ResourceManager.GetString("Friends_NotLoggedIn", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not load the friends list..
+        /// </summary>
+        public static string Friends_LoadFailed {
+            get {
+                return ResourceManager.GetString("Friends_LoadFailed", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} friends, {1} in game.
+        /// </summary>
+        public static string Friends_Count {
+            get {
+                return ResourceManager.GetString("Friends_Count", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Join.
+        /// </summary>
+        public static string Friends_Join {
+            get {
+                return ResourceManager.GetString("Friends_Join", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Join.
+        /// </summary>
+        public static string Friends_JoinTitle {
+            get {
+                return ResourceManager.GetString("Friends_JoinTitle", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Starting the game for {0}..
+        /// </summary>
+        public static string Friends_Joining {
+            get {
+                return ResourceManager.GetString("Friends_Joining", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not start the game..
+        /// </summary>
+        public static string Friends_JoinFailed {
+            get {
+                return ResourceManager.GetString("Friends_JoinFailed", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Offline.
+        /// </summary>
+        public static string Friends_Status_Offline {
+            get {
+                return ResourceManager.GetString("Friends_Status_Offline", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Online.
+        /// </summary>
+        public static string Friends_Status_Online {
+            get {
+                return ResourceManager.GetString("Friends_Status_Online", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Playing {0}.
+        /// </summary>
+        public static string Friends_Status_InGame {
+            get {
+                return ResourceManager.GetString("Friends_Status_InGame", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to In Studio.
+        /// </summary>
+        public static string Friends_Status_Studio {
+            get {
+                return ResourceManager.GetString("Friends_Status_Studio", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot switch.
+        /// </summary>
+        public static string Accounts_SwitchInvalid_Title {
+            get {
+                return ResourceManager.GetString("Accounts_SwitchInvalid_Title", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to The saved login for this account cannot be read..
+        /// </summary>
+        public static string Accounts_SwitchInvalid_Message {
+            get {
+                return ResourceManager.GetString("Accounts_SwitchInvalid_Message", resourceCulture);
+            }
+        }        
+        /// <summary>
         ///   Looks up a localized string similar to Games.
         /// </summary>
         public static string Nav_Games {
