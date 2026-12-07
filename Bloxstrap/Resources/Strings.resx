@@ -1664,11 +1664,11 @@ Defaulting to {1}.</value>
   <data name="Theme_Violet" xml:space="preserve">
     <value>Violet</value>
   </data>
-  <data name="Theme_Sunset" xml:space="preserve">
-    <value>Sunset</value>
+  <data name="Theme_Amber" xml:space="preserve">
+    <value>Amber</value>
   </data>
-  <data name="Theme_Sakura" xml:space="preserve">
-    <value>Sakura</value>
+  <data name="Theme_Paper" xml:space="preserve">
+    <value>Paper</value>
   </data>
   <data name="Accounts_Help" xml:space="preserve">
     <value>Sign in to the game, then save the current account. A switch takes effect on the next launch. One account is signed in at a time.</value>

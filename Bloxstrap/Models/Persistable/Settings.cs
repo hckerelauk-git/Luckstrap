@@ -13,6 +13,9 @@ namespace Bloxstrap.Models.Persistable
 
         /// <summary>强调色，十六进制。空表示跟系统</summary>
         public string AccentColor { get; set; } = "";
+
+        /// <summary>UI/Style 下的配色文件名，空表示用默认的 Light/Dark</summary>
+        public string ThemeStyle { get; set; } = "";
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool DeveloperMode { get; set; } = false;
         public bool CheckForUpdates { get; set; } = true;

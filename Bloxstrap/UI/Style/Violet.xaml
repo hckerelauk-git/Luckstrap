@@ -1,0 +1,14 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="#16121F" />
+    <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#16121F" />
+    <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#1E1829" />
+    <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#281F38" />
+    <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#2E2442" />
+    <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#382C50" />
+    <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#33294A" />
+    <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#EDE6F7" />
+    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#A294BD" />
+    <SolidColorBrush x:Key="NewTextEditorBackground" Color="#16121F" />
+    <SolidColorBrush x:Key="NewTextEditorForeground" Color="#EDE6F7" />
+    <SolidColorBrush x:Key="NewTextEditorLink" Color="#A855F7" />
+</ResourceDictionary>

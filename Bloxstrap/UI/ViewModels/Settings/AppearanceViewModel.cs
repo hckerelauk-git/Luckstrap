@@ -66,19 +66,19 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ObservableCollection<ThemePreset> Themes { get; } = new()
         {
-            new ThemePreset { Name = Strings.Theme_System, Theme = Theme.Default, Accent = "" },
-            new ThemePreset { Name = Strings.Theme_Light, Theme = Theme.Light, Accent = "" },
-            new ThemePreset { Name = Strings.Theme_Dark, Theme = Theme.Dark, Accent = "" },
-            new ThemePreset { Name = Strings.Theme_Midnight, Theme = Theme.Dark, Accent = "#3B82F6" },
-            new ThemePreset { Name = Strings.Theme_Forest, Theme = Theme.Dark, Accent = "#22C55E" },
-            new ThemePreset { Name = Strings.Theme_Violet, Theme = Theme.Dark, Accent = "#A855F7" },
-            new ThemePreset { Name = Strings.Theme_Sunset, Theme = Theme.Light, Accent = "#F97316" },
-            new ThemePreset { Name = Strings.Theme_Sakura, Theme = Theme.Light, Accent = "#EC4899" }
+            new ThemePreset { Name = Strings.Theme_System, Theme = Theme.Default, Accent = "", Style = "" },
+            new ThemePreset { Name = Strings.Theme_Light, Theme = Theme.Light, Accent = "", Style = "" },
+            new ThemePreset { Name = Strings.Theme_Dark, Theme = Theme.Dark, Accent = "", Style = "" },
+            new ThemePreset { Name = Strings.Theme_Midnight, Theme = Theme.Dark, Accent = "#3B82F6", Style = "DeepBlue" },
+            new ThemePreset { Name = Strings.Theme_Forest, Theme = Theme.Dark, Accent = "#22C55E", Style = "Forest" },
+            new ThemePreset { Name = Strings.Theme_Violet, Theme = Theme.Dark, Accent = "#A855F7", Style = "Violet" },
+            new ThemePreset { Name = Strings.Theme_Amber, Theme = Theme.Dark, Accent = "#F97316", Style = "Amber" },
+            new ThemePreset { Name = Strings.Theme_Paper, Theme = Theme.Light, Accent = "#0078D4", Style = "Paper" }
         };
 
         public ThemePreset SelectedTheme
         {
-            get => Themes.FirstOrDefault(t => t.Matches(App.Settings.Prop.Theme, App.Settings.Prop.AccentColor)) ?? Themes[0];
+            get => Themes.FirstOrDefault(t => t.Matches(App.Settings.Prop.Theme, App.Settings.Prop.AccentColor, App.Settings.Prop.ThemeStyle)) ?? Themes[0];
             set
             {
                 if (value is null)
@@ -86,6 +86,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
                 App.Settings.Prop.Theme = value.Theme;
                 App.Settings.Prop.AccentColor = value.Accent;
+                App.Settings.Prop.ThemeStyle = value.Style;
 
                 ((MainWindow)Window.GetWindow(_page)!).ApplyTheme();
             }

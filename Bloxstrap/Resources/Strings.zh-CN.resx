@@ -1674,11 +1674,11 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
   <data name="Theme_Violet" xml:space="preserve">
     <value>紫罗兰</value>
   </data>
-  <data name="Theme_Sunset" xml:space="preserve">
-    <value>暖橙</value>
+  <data name="Theme_Amber" xml:space="preserve">
+    <value>暖褐</value>
   </data>
-  <data name="Theme_Sakura" xml:space="preserve">
-    <value>樱花</value>
+  <data name="Theme_Paper" xml:space="preserve">
+    <value>纸白</value>
   </data>
   <data name="Accounts_Help" xml:space="preserve">
     <value>在游戏内登录后存入当前账号。切换后下次启动生效。同一时间只登录一个账号</value>

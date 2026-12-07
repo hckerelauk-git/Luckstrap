@@ -11,7 +11,12 @@ namespace Bloxstrap.Models
 
         public string Accent { get; set; } = "";
 
-        public bool Matches(Theme theme, string accent)
-            => Theme == theme && String.Equals(Accent, accent, StringComparison.OrdinalIgnoreCase);
+        /// <summary>UI/Style 下的配色文件名，空表示用默认的 Light/Dark</summary>
+        public string Style { get; set; } = "";
+
+        public bool Matches(Theme theme, string accent, string style)
+            => Theme == theme
+            && String.Equals(Accent, accent, StringComparison.OrdinalIgnoreCase)
+            && String.Equals(Style, style, StringComparison.OrdinalIgnoreCase);
     }
 }

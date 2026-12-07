@@ -4799,19 +4799,19 @@ namespace Bloxstrap.Resources {
             }
         }        
         /// <summary>
-        ///   Looks up a localized string similar to Sunset.
+        ///   Looks up a localized string similar to Amber.
         /// </summary>
-        public static string Theme_Sunset {
+        public static string Theme_Amber {
             get {
-                return ResourceManager.GetString("Theme_Sunset", resourceCulture);
+                return ResourceManager.GetString("Theme_Amber", resourceCulture);
             }
         }        
         /// <summary>
-        ///   Looks up a localized string similar to Sakura.
+        ///   Looks up a localized string similar to Paper.
         /// </summary>
-        public static string Theme_Sakura {
+        public static string Theme_Paper {
             get {
-                return ResourceManager.GetString("Theme_Sakura", resourceCulture);
+                return ResourceManager.GetString("Theme_Paper", resourceCulture);
             }
         }        
         /// <summary>

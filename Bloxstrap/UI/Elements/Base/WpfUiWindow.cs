@@ -30,13 +30,31 @@ namespace Bloxstrap.UI.Elements.Base
                 _themeService.SetAccent(accent);
 
             // there doesn't seem to be a way to query the name for merged dictionaries
-            var dict = new ResourceDictionary { Source = new Uri($"pack://application:,,,/UI/Style/{Enum.GetName(App.Settings.Prop.Theme.GetFinal())}.xaml") };
-            Application.Current.Resources.MergedDictionaries[customThemeIndex] = dict;
+            // 预设主题有自己的配色文件，没有就用基础明暗那两份
+            string baseStyle = App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark ? "Dark" : "Light";
+            string styleName = String.IsNullOrEmpty(App.Settings.Prop.ThemeStyle) ? baseStyle : App.Settings.Prop.ThemeStyle;
+
+            Application.Current.Resources.MergedDictionaries[customThemeIndex] =
+                LoadStyle(styleName) ?? LoadStyle(baseStyle) ?? new ResourceDictionary();
 
 #if QA_BUILD
             this.BorderBrush = System.Windows.Media.Brushes.Red;
             this.BorderThickness = new Thickness(4);
 #endif
+        }
+
+        /// <summary>配置文件里的名字对不上时返回 null，交给调用方回退</summary>
+        private static ResourceDictionary? LoadStyle(string name)
+        {
+            try
+            {
+                return new ResourceDictionary { Source = new Uri($"pack://application:,,,/UI/Style/{name}.xaml") };
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine("WpfUiWindow::LoadStyle", $"{name}.xaml 加载失败：{ex.Message}");
+                return null;
+            }
         }
 
         protected override void OnSourceInitialized(EventArgs e)
