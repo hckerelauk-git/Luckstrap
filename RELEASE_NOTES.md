@@ -1,5 +1,7 @@
 **New**
 
+- Five more themes: Midnight, Forest, Violet, Sunset and Sakura. Each one sets an accent colour on top of light or dark.
+- An Experimental page in settings. Turning on the friends list adds a sidebar entry for it.
 - The friends list shows friends as cards, several per row.
 - Friends are grouped by status: in game, online, offline.
 - The friends list sorts by status or by name.
@@ -7,11 +9,14 @@
 
 **Changes**
 
-- The settings sidebar has one entry for games, servers, accounts and friends. It sits below the settings pages.
+- The sidebar has separate entries for games, servers and accounts.
+- The friends list is off by default and lives behind the Experimental page.
 - The default settings page opens after the window is drawn.
 
 **Fixes**
 
+- The games window opens on the games page.
+- The accounts page shows the current account.
 - Online status falls back to the online friends list when the presence service fails.
 - The friends list loads. It calls the friends endpoint Roblox currently uses and falls back to the older one.
 - Requests that need a login now send the account cookie.
