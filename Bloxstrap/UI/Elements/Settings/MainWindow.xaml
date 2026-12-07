@@ -102,6 +102,13 @@
                 <ui:NavigationFluent.Items>
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Behaviour_Title}" PageType="{x:Type pages:BehaviourPage}" Icon="PlaySettings20" Tag="bootstrapper" />
+
+                    <!-- 这四项在设置窗口里直接切页。好友是实验性功能，开关打开才显示 -->
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" PageType="{x:Type pages:GamesHubPage}" Icon="Play24" Tag="games" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" PageType="{x:Type pages:ServersHubPage}" Icon="Globe24" Tag="servers" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" PageType="{x:Type pages:AccountsPage}" Icon="PersonAccounts24" Tag="accounts" />
+                    <ui:NavigationItem x:Name="FriendsNavItem" Content="{x:Static resources:Strings.Nav_Friends}" PageType="{x:Type pages:FriendsPage}" Icon="People24" Tag="friends" Visibility="Collapsed" />
+
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="AppsAddIn28" Tag="mods" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Icon="Flag24" Tag="fastflags" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Profiles}" PageType="{x:Type pages:FastFlagProfilesPage}" Icon="Layer24" Tag="ffprofiles" />
@@ -109,13 +116,6 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Appearance_Title}" PageType="{x:Type pages:AppearancePage}" Icon="PaintBrush24" Tag="appearance" />
 
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Experimental}" PageType="{x:Type pages:ExperimentalPage}" Icon="Beaker24" Tag="experimental" />
-
-                    <!-- 游戏 / 服务器 / 账号切换 各自打开同一个独立窗口的不同页。
-                         好友是实验性功能，开关打开才显示 -->
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" Icon="Play24" Tag="hub-games" Command="{Binding OpenHubGamesCommand, Mode=OneTime}" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" Icon="Globe24" Tag="hub-servers" Command="{Binding OpenHubServersCommand, Mode=OneTime}" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" Icon="PersonAccounts24" Tag="hub-accounts" Command="{Binding OpenHubAccountsCommand, Mode=OneTime}" />
-                    <ui:NavigationItem x:Name="FriendsNavItem" Content="{x:Static resources:Strings.Nav_Friends}" Icon="People24" Tag="hub-friends" Command="{Binding OpenHubFriendsCommand, Mode=OneTime}" Visibility="Collapsed" />
 
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
                     <ui:NavigationItem Content="" PageType="{x:Type pages:FastFlagEditorWarningPage}" Tag="fastflageditorwarning" Visibility="Collapsed" x:Name="EditorWarningNavItem" />

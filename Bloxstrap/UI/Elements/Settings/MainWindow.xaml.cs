@@ -75,7 +75,7 @@ namespace Bloxstrap.UI.Elements.Settings
         private bool _reloadPending;
 
         private void AccountCard_Click(object sender, MouseButtonEventArgs e)
-            => HubWindow.Open("accounts");
+            => RootNavigation.Navigate(typeof(AccountsPage));
 
         /// <summary>换完号让账号卡立刻重读，不用等窗口重新激活</summary>
         public void RefreshAccount()
