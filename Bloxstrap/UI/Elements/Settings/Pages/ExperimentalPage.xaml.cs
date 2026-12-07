@@ -7,28 +7,31 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
     /// </summary>
     public partial class ExperimentalPage
     {
-        private bool _ready;
-
         public ExperimentalPage()
         {
             InitializeComponent();
-
-            // 先写值再放开事件，初始化那一次不算用户操作
-            FriendsToggle.IsChecked = App.Settings.Prop.ShowFriends;
-
-            _ready = true;
+            DataContext = this;
         }
 
-        private void OnFriendsChanged(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// OptionControl 的 Content 里不能写 x:Name，只能走绑定
+        /// </summary>
+        public bool? ShowFriends
         {
-            if (!_ready)
-                return;
+            get => App.Settings.Prop.ShowFriends;
+            set
+            {
+                bool next = value == true;
 
-            App.Settings.Prop.ShowFriends = FriendsToggle.IsChecked == true;
-            App.Settings.Save();
+                if (App.Settings.Prop.ShowFriends == next)
+                    return;
 
-            // 主窗口的侧边栏跟着变，不用重开设置窗口
-            (Window.GetWindow(this) as MainWindow)?.RefreshFriendNav();
+                App.Settings.Prop.ShowFriends = next;
+                App.Settings.Save();
+
+                // 主窗口的侧边栏跟着变，不用重开设置窗口
+                (Window.GetWindow(this) as MainWindow)?.RefreshFriendNav();
+            }
         }
     }
 }

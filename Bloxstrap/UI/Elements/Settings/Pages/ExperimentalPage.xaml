@@ -22,7 +22,7 @@
         <controls:OptionControl
             Header="{x:Static resources:Strings.Experimental_Friends_Title}"
             Description="{x:Static resources:Strings.Experimental_Friends_Description}">
-            <ui:ToggleSwitch x:Name="FriendsToggle" Checked="OnFriendsChanged" Unchecked="OnFriendsChanged" />
+            <ui:ToggleSwitch IsChecked="{Binding ShowFriends, Mode=TwoWay}" />
         </controls:OptionControl>
     </StackPanel>
 </ui:UiPage>
