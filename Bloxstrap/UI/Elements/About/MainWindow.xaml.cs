@@ -14,6 +14,9 @@ namespace Bloxstrap.UI.Elements.About
             InitializeComponent();
 
             App.Logger.WriteLine("MainWindow", "Initializing about window");
+
+            // 和设置窗口一样，等窗口画完再导航，不然页面停在透明度 0
+            ContentRendered += (_, _) => RootNavigation.Navigate(typeof(Pages.AboutPage));
         }
 
         #region INavigationWindow methods

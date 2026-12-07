@@ -118,7 +118,10 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public BootstrapperIcon Icon
         {
-            get => App.Settings.Prop.BootstrapperIcon;
+            // 经典款已经从下拉框里去掉，老配置里存着的值退回到默认图标
+            get => App.Settings.Prop.BootstrapperIcon == BootstrapperIcon.IconBloxstrapClassic
+                ? BootstrapperIcon.IconBloxstrap
+                : App.Settings.Prop.BootstrapperIcon;
             set => App.Settings.Prop.BootstrapperIcon = value; 
         }
 
