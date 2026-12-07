@@ -64,14 +64,29 @@ namespace Bloxstrap.UI.ViewModels.Settings
             PopulateCustomThemes();
         }
 
-        public IEnumerable<Theme> Themes { get; } = Enum.GetValues(typeof(Theme)).Cast<Theme>();
-
-        public Theme Theme
+        public ObservableCollection<ThemePreset> Themes { get; } = new()
         {
-            get => App.Settings.Prop.Theme;
+            new ThemePreset { Name = Strings.Theme_System, Theme = Theme.Default, Accent = "" },
+            new ThemePreset { Name = Strings.Theme_Light, Theme = Theme.Light, Accent = "" },
+            new ThemePreset { Name = Strings.Theme_Dark, Theme = Theme.Dark, Accent = "" },
+            new ThemePreset { Name = Strings.Theme_Midnight, Theme = Theme.Dark, Accent = "#3B82F6" },
+            new ThemePreset { Name = Strings.Theme_Forest, Theme = Theme.Dark, Accent = "#22C55E" },
+            new ThemePreset { Name = Strings.Theme_Violet, Theme = Theme.Dark, Accent = "#A855F7" },
+            new ThemePreset { Name = Strings.Theme_Sunset, Theme = Theme.Light, Accent = "#F97316" },
+            new ThemePreset { Name = Strings.Theme_Sakura, Theme = Theme.Light, Accent = "#EC4899" }
+        };
+
+        public ThemePreset SelectedTheme
+        {
+            get => Themes.FirstOrDefault(t => t.Matches(App.Settings.Prop.Theme, App.Settings.Prop.AccentColor)) ?? Themes[0];
             set
             {
-                App.Settings.Prop.Theme = value;
+                if (value is null)
+                    return;
+
+                App.Settings.Prop.Theme = value.Theme;
+                App.Settings.Prop.AccentColor = value.Accent;
+
                 ((MainWindow)Window.GetWindow(_page)!).ApplyTheme();
             }
         }

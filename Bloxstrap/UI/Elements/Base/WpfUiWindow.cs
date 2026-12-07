@@ -1,9 +1,11 @@
 ﻿using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 using Wpf.Ui.Mvvm.Contracts;
 using Wpf.Ui.Mvvm.Services;
+
 
 namespace Bloxstrap.UI.Elements.Base
 {
@@ -22,6 +24,10 @@ namespace Bloxstrap.UI.Elements.Base
 
             _themeService.SetTheme(App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark ? ThemeType.Dark : ThemeType.Light);
             _themeService.SetSystemAccent();
+
+            // 预设主题自带强调色，覆盖系统那份。空着就保持系统色
+            if (ThemeEx.TryParseAccent(App.Settings.Prop.AccentColor, out Color accent))
+                _themeService.SetAccent(accent);
 
             // there doesn't seem to be a way to query the name for merged dictionaries
             var dict = new ResourceDictionary { Source = new Uri($"pack://application:,,,/UI/Style/{Enum.GetName(App.Settings.Prop.Theme.GetFinal())}.xaml") };

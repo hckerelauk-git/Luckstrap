@@ -4719,6 +4719,102 @@ namespace Bloxstrap.Resources {
             }
         }        
         /// <summary>
+        ///   Looks up a localized string similar to Experimental.
+        /// </summary>
+        public static string Nav_Experimental {
+            get {
+                return ResourceManager.GetString("Nav_Experimental", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings that are not final and may change.
+        /// </summary>
+        public static string Experimental_Help {
+            get {
+                return ResourceManager.GetString("Experimental_Help", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Friends list.
+        /// </summary>
+        public static string Experimental_Friends_Title {
+            get {
+                return ResourceManager.GetString("Experimental_Friends_Title", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows a friends list in the sidebar.
+        /// </summary>
+        public static string Experimental_Friends_Description {
+            get {
+                return ResourceManager.GetString("Experimental_Friends_Description", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to System.
+        /// </summary>
+        public static string Theme_System {
+            get {
+                return ResourceManager.GetString("Theme_System", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string Theme_Light {
+            get {
+                return ResourceManager.GetString("Theme_Light", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Dark.
+        /// </summary>
+        public static string Theme_Dark {
+            get {
+                return ResourceManager.GetString("Theme_Dark", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Midnight.
+        /// </summary>
+        public static string Theme_Midnight {
+            get {
+                return ResourceManager.GetString("Theme_Midnight", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Forest.
+        /// </summary>
+        public static string Theme_Forest {
+            get {
+                return ResourceManager.GetString("Theme_Forest", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Violet.
+        /// </summary>
+        public static string Theme_Violet {
+            get {
+                return ResourceManager.GetString("Theme_Violet", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Sunset.
+        /// </summary>
+        public static string Theme_Sunset {
+            get {
+                return ResourceManager.GetString("Theme_Sunset", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Sakura.
+        /// </summary>
+        public static string Theme_Sakura {
+            get {
+                return ResourceManager.GetString("Theme_Sakura", resourceCulture);
+            }
+        }        
+        /// <summary>
         ///   Looks up a localized string similar to Copy results.
         /// </summary>
         public static string Network_Copy {

@@ -1634,6 +1634,42 @@ Defaulting to {1}.</value>
   <data name="Nav_Tools" xml:space="preserve">
     <value>Tools</value>
   </data>
+  <data name="Nav_Experimental" xml:space="preserve">
+    <value>Experimental</value>
+  </data>
+  <data name="Experimental_Help" xml:space="preserve">
+    <value>Settings that are not final and may change</value>
+  </data>
+  <data name="Experimental_Friends_Title" xml:space="preserve">
+    <value>Friends list</value>
+  </data>
+  <data name="Experimental_Friends_Description" xml:space="preserve">
+    <value>Shows a friends list in the sidebar</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Theme_Midnight" xml:space="preserve">
+    <value>Midnight</value>
+  </data>
+  <data name="Theme_Forest" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="Theme_Violet" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Theme_Sunset" xml:space="preserve">
+    <value>Sunset</value>
+  </data>
+  <data name="Theme_Sakura" xml:space="preserve">
+    <value>Sakura</value>
+  </data>
   <data name="Accounts_Help" xml:space="preserve">
     <value>Sign in to the game, then save the current account. A switch takes effect on the next launch. One account is signed in at a time.</value>
   </data>

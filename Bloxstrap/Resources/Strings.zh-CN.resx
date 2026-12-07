@@ -1644,6 +1644,42 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
   <data name="Nav_Tools" xml:space="preserve">
     <value>工具</value>
   </data>
+  <data name="Nav_Experimental" xml:space="preserve">
+    <value>实验性</value>
+  </data>
+  <data name="Experimental_Help" xml:space="preserve">
+    <value>还没定型的设置，随时可能改动</value>
+  </data>
+  <data name="Experimental_Friends_Title" xml:space="preserve">
+    <value>好友列表</value>
+  </data>
+  <data name="Experimental_Friends_Description" xml:space="preserve">
+    <value>在侧边栏显示好友列表</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Theme_Midnight" xml:space="preserve">
+    <value>深海蓝</value>
+  </data>
+  <data name="Theme_Forest" xml:space="preserve">
+    <value>森林</value>
+  </data>
+  <data name="Theme_Violet" xml:space="preserve">
+    <value>紫罗兰</value>
+  </data>
+  <data name="Theme_Sunset" xml:space="preserve">
+    <value>暖橙</value>
+  </data>
+  <data name="Theme_Sakura" xml:space="preserve">
+    <value>樱花</value>
+  </data>
   <data name="Accounts_Help" xml:space="preserve">
     <value>在游戏内登录后存入当前账号。切换后下次启动生效。同一时间只登录一个账号</value>
   </data>

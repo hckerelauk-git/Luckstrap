@@ -1,4 +1,5 @@
-﻿using System.Windows.Controls;
+﻿using System.Windows;
+using System.Windows.Controls;
 
 using Wpf.Ui.Controls.Interfaces;
 using Wpf.Ui.Mvvm.Contracts;
@@ -22,6 +23,9 @@ namespace Bloxstrap.UI.Elements.Settings
         public HubWindow()
         {
             InitializeComponent();
+
+            // 好友是实验性功能，开关没打开就不给入口
+            FriendsNavItem.Visibility = App.Settings.Prop.ShowFriends ? Visibility.Visible : Visibility.Collapsed;
 
             // 主窗口那边踩过一次：在 Loaded 里导航会和 Wpf.Ui 的切页动画抢时序，
             // 页面停在透明度 0，看起来就是右边一片空白。等内容画完再导航

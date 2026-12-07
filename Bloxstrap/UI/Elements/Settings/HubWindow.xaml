@@ -39,7 +39,7 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" PageType="{x:Type pages:GamesHubPage}" Icon="Play24" Tag="games" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" PageType="{x:Type pages:ServersHubPage}" Icon="Globe24" Tag="servers" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" PageType="{x:Type pages:AccountsPage}" Icon="PersonAccounts24" Tag="accounts" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Friends}" PageType="{x:Type pages:FriendsPage}" Icon="People24" Tag="friends" />
+                    <ui:NavigationItem x:Name="FriendsNavItem" Content="{x:Static resources:Strings.Nav_Friends}" PageType="{x:Type pages:FriendsPage}" Icon="People24" Tag="friends" Visibility="Collapsed" />
                 </ui:NavigationFluent.Items>
             </ui:NavigationFluent>
 

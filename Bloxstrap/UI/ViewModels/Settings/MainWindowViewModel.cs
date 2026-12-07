@@ -10,6 +10,12 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public ICommand OpenAboutCommand => new RelayCommand(OpenAbout);
 
         public ICommand OpenHubGamesCommand => new RelayCommand(() => OpenHub("games"));
+
+        public ICommand OpenHubServersCommand => new RelayCommand(() => OpenHub("servers"));
+
+        public ICommand OpenHubAccountsCommand => new RelayCommand(() => OpenHub("accounts"));
+
+        public ICommand OpenHubFriendsCommand => new RelayCommand(() => OpenHub("friends"));
         
         public ICommand SaveSettingsCommand => new RelayCommand(SaveSettings);
         

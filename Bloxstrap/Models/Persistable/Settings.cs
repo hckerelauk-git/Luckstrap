@@ -10,6 +10,9 @@ namespace Bloxstrap.Models.Persistable
         public string BootstrapperTitle { get; set; } = App.ProjectName;
         public string BootstrapperIconCustomLocation { get; set; } = "";
         public Theme Theme { get; set; } = Theme.Default;
+
+        /// <summary>强调色，十六进制。空表示跟系统</summary>
+        public string AccentColor { get; set; } = "";
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool DeveloperMode { get; set; } = false;
         public bool CheckForUpdates { get; set; } = true;
@@ -41,6 +44,11 @@ namespace Bloxstrap.Models.Persistable
         /// 默认开：这个功能的全部意义就是自动告诉你，默认关掉的话没人会去翻设置
         /// </summary>
         public bool ShowServerDetails { get; set; } = true;
+
+        /// <summary>
+        /// 侧边栏是否显示好友列表。实验性功能，默认关
+        /// </summary>
+        public bool ShowFriends { get; set; } = false;
         public ObservableCollection<CustomIntegration> CustomIntegrations { get; set; } = new();
 
         // mod preset configuration

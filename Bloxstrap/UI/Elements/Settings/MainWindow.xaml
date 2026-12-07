@@ -108,8 +108,14 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Tools}" PageType="{x:Type pages:ToolsHubPage}" Icon="WrenchScrewdriver20" Tag="tools" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Appearance_Title}" PageType="{x:Type pages:AppearancePage}" Icon="PaintBrush24" Tag="appearance" />
 
-                    <!-- 游戏 / 服务器 / 账号 / 好友 在同一个独立窗口里，这里只留一个入口 -->
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Experimental}" PageType="{x:Type pages:ExperimentalPage}" Icon="Beaker24" Tag="experimental" />
+
+                    <!-- 游戏 / 服务器 / 账号切换 各自打开同一个独立窗口的不同页。
+                         好友是实验性功能，开关打开才显示 -->
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" Icon="Play24" Tag="hub-games" Command="{Binding OpenHubGamesCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" Icon="Globe24" Tag="hub-servers" Command="{Binding OpenHubServersCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Accounts}" Icon="PersonAccounts24" Tag="hub-accounts" Command="{Binding OpenHubAccountsCommand, Mode=OneTime}" />
+                    <ui:NavigationItem x:Name="FriendsNavItem" Content="{x:Static resources:Strings.Nav_Friends}" Icon="People24" Tag="hub-friends" Command="{Binding OpenHubFriendsCommand, Mode=OneTime}" Visibility="Collapsed" />
 
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
                     <ui:NavigationItem Content="" PageType="{x:Type pages:FastFlagEditorWarningPage}" Tag="fastflageditorwarning" Visibility="Collapsed" x:Name="EditorWarningNavItem" />
