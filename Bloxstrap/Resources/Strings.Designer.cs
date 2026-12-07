@@ -4051,6 +4051,14 @@ namespace Bloxstrap.Resources {
             }
         }        
         /// <summary>
+        ///   Looks up a localized string similar to Signed in.
+        /// </summary>
+        public static string Accounts_CurrentLogin {
+            get {
+                return ResourceManager.GetString("Accounts_CurrentLogin", resourceCulture);
+            }
+        }        
+        /// <summary>
         ///   Looks up a localized string similar to Delete selected.
         /// </summary>
         public static string Accounts_DeleteSelected {

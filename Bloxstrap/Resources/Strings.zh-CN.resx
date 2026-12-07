@@ -1665,6 +1665,9 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
   <data name="Accounts_Current" xml:space="preserve">
     <value>当前</value>
   </data>
+  <data name="Accounts_CurrentLogin" xml:space="preserve">
+    <value>当前登录</value>
+  </data>
   <data name="Accounts_Empty" xml:space="preserve">
     <value>没有已保存的账号</value>
   </data>

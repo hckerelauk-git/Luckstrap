@@ -1655,6 +1655,9 @@ Defaulting to {1}.</value>
   <data name="Accounts_Current" xml:space="preserve">
     <value>Current</value>
   </data>
+  <data name="Accounts_CurrentLogin" xml:space="preserve">
+    <value>Signed in</value>
+  </data>
   <data name="Accounts_Empty" xml:space="preserve">
     <value>No saved accounts</value>
   </data>

@@ -17,11 +17,22 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private string _pendingTag = "games";
 
+        private bool _firstNavigated;
+
         public HubWindow()
         {
             InitializeComponent();
 
-            Loaded += (_, _) => NavigateTo(_pendingTag);
+            // 主窗口那边踩过一次：在 Loaded 里导航会和 Wpf.Ui 的切页动画抢时序，
+            // 页面停在透明度 0，看起来就是右边一片空白。等内容画完再导航
+            ContentRendered += (_, _) =>
+            {
+                if (_firstNavigated)
+                    return;
+
+                _firstNavigated = true;
+                NavigateTo(_pendingTag);
+            };
         }
 
         public static void Open(string tag)

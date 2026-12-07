@@ -32,7 +32,69 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             InitializeComponent();
             AccountList.ItemsSource = _items;
-            Loaded += (_, _) => Reload();
+            Loaded += (_, _) =>
+            {
+                Reload();
+                LoadCurrentAsync();
+            };
+        }
+
+        // ── 当前登录 ──────────────────────────────────────────────────
+
+        /// <summary>
+        /// 列表里只放存过的号，用户没保存过就是空的。这块单独显示现在登录的是谁。
+        /// 先读本地（换号后 Accounts.json 最准），再用接口校一次
+        /// </summary>
+        private async void LoadCurrentAsync()
+        {
+            try
+            {
+                string? blob = RobloxCookies.ReadBlob();
+                AccountSnapshot? account = CurrentAccount.ReadSaved(blob) ?? CurrentAccount.ReadLocal();
+
+                if (account is not null)
+                    ShowCurrent(account);
+
+                var (resolved, _) = await CurrentAccount.ResolveAsync(blob);
+
+                if (resolved is not null)
+                    ShowCurrent(resolved);
+
+                AccountSnapshot? final = resolved ?? account;
+
+                if (final is not null)
+                    await LoadCurrentAvatarAsync(final.UserId);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine("AccountsPage::LoadCurrent", ex.Message);
+            }
+        }
+
+        private void ShowCurrent(AccountSnapshot account)
+        {
+            CurrentName.Text = account.Title;
+            CurrentMeta.Text = String.IsNullOrWhiteSpace(account.Name) ? "" : "@" + account.Name;
+
+            CurrentInitial.Text = String.IsNullOrWhiteSpace(account.Title)
+                ? "?"
+                : account.Title.Substring(0, 1).ToUpperInvariant();
+
+            CurrentInitial.Visibility = Visibility.Visible;
+        }
+
+        private async Task LoadCurrentAvatarAsync(long userId)
+        {
+            if (userId <= 0)
+                return;
+
+            var image = await AvatarLoader.LoadAsync(userId);
+
+            if (image is null)
+                return;
+
+            CurrentAvatarBrush.ImageSource = image;
+            CurrentInitial.Visibility = Visibility.Collapsed;
         }
 
         // ── 列表 ──────────────────────────────────────────────────────
@@ -184,6 +246,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 });
 
                 Reload(item.Account.CookieBlob);
+                LoadCurrentAsync();
 
                 // 右上角那张卡跟着换
                 (Window.GetWindow(this) as Bloxstrap.UI.Elements.Settings.MainWindow)?.RefreshAccount();
@@ -319,7 +382,11 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             }
         }
 
-        private void OnRefresh(object sender, RoutedEventArgs e) => Reload();
+        private void OnRefresh(object sender, RoutedEventArgs e)
+        {
+            Reload();
+            LoadCurrentAsync();
+        }
 
         // ── 提示 ──────────────────────────────────────────────────────
 
