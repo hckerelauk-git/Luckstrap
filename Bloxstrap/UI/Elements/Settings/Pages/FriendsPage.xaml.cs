@@ -88,6 +88,9 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private CancellationTokenSource? _cts;
         private bool _loading;
 
+        // 连续失败次数，用来把轮询间隔从 60s 拉到 120s / 300s，成功或手动重试清零
+        private int _failStreak;
+
         public FriendsPage()
         {
             InitializeComponent();
@@ -229,6 +232,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 {
                     StatusBar.IsOpen = false;
                 }
+
+                SetPollInterval(true);
             }
             catch (OperationCanceledException)
             {
@@ -236,8 +241,15 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "Failed to load friends");
-                App.Logger.WriteException(LOG_IDENT, ex);
+                bool firstFailure = _failStreak == 0;
+                SetPollInterval(false);
+
+                // 静默轮询连续失败只在第一次记日志，避免刷屏
+                if (!silent || firstFailure)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Failed to load friends");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
 
                 // 已经列出好友就别把列表清掉，原因挂在上面那条提示里
                 if (_friends.Count == 0)
@@ -441,7 +453,28 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             return brush;
         }
 
-        private async void OnRefresh(object sender, RoutedEventArgs e) => await ReloadAsync(false);
+        /// <summary>成功或手动重试回到 60s；连续失败 120s 起、300s 封顶。</summary>
+        private void SetPollInterval(bool ok)
+        {
+            if (ok)
+            {
+                _failStreak = 0;
+                _timer.Interval = TimeSpan.FromSeconds(60);
+                return;
+            }
+
+            _failStreak++;
+
+            _timer.Interval = _failStreak == 1
+                ? TimeSpan.FromSeconds(120)
+                : TimeSpan.FromSeconds(300);
+        }
+
+        private async void OnRefresh(object sender, RoutedEventArgs e)
+        {
+            SetPollInterval(true);
+            await ReloadAsync(false);
+        }
 
         private void OnSortChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
