@@ -49,9 +49,9 @@ namespace Bloxstrap.Models.Persistable
         public bool ShowServerDetails { get; set; } = true;
 
         /// <summary>
-        /// 侧边栏是否显示好友列表。实验性功能，默认关
+        /// 侧边栏是否显示好友列表。默认开
         /// </summary>
-        public bool ShowFriends { get; set; } = false;
+        public bool ShowFriends { get; set; } = true;
         public ObservableCollection<CustomIntegration> CustomIntegrations { get; set; } = new();
 
         // mod preset configuration
