@@ -65,7 +65,7 @@ namespace Bloxstrap.UI.Elements.Settings
 
         // ── 右上角账号卡 ──────────────────────────────────────────────
 
-        /// <summary>实验性开关改了之后重设好友入口，不用重开设置窗口</summary>
+        /// <summary>好友开关改了之后重设好友入口，不用重开设置窗口</summary>
         public void RefreshFriendNav()
             => FriendsNavItem.Visibility = App.Settings.Prop.ShowFriends ? Visibility.Visible : Visibility.Collapsed;
 

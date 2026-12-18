@@ -24,7 +24,7 @@ namespace Bloxstrap.UI.Elements.Settings
         {
             InitializeComponent();
 
-            // 好友是实验性功能，开关没打开就不给入口
+            // 开关打开才显示好友入口
             FriendsNavItem.Visibility = App.Settings.Prop.ShowFriends ? Visibility.Visible : Visibility.Collapsed;
 
             // 主窗口那边踩过一次：在 Loaded 里导航会和 Wpf.Ui 的切页动画抢时序，

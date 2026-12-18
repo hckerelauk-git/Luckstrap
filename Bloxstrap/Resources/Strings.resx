@@ -526,6 +526,12 @@ Would you like to upgrade your currently installed version?</value>
   <data name="Menu.Behaviour.ProcessPriority.Title" xml:space="preserve">
     <value>Process priority</value>
   </data>
+  <data name="Menu.Behaviour.ShowFriends.Description" xml:space="preserve">
+    <value>Shows a friends list in the sidebar</value>
+  </data>
+  <data name="Menu.Behaviour.ShowFriends.Title" xml:space="preserve">
+    <value>Friends list</value>
+  </data>
   <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
     <value>Prevent against closures of your existing game from accidentally launching another one.</value>
   </data>
@@ -1633,18 +1639,6 @@ Defaulting to {1}.</value>
   </data>
   <data name="Nav_Tools" xml:space="preserve">
     <value>Tools</value>
-  </data>
-  <data name="Nav_Experimental" xml:space="preserve">
-    <value>Experimental</value>
-  </data>
-  <data name="Experimental_Help" xml:space="preserve">
-    <value>Settings that are not final and may change</value>
-  </data>
-  <data name="Experimental_Friends_Title" xml:space="preserve">
-    <value>Friends list</value>
-  </data>
-  <data name="Experimental_Friends_Description" xml:space="preserve">
-    <value>Shows a friends list in the sidebar</value>
   </data>
   <data name="Theme_System" xml:space="preserve">
     <value>System</value>

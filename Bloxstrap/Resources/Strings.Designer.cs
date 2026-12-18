@@ -2663,6 +2663,24 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Shows a friends list in the sidebar.
+        /// </summary>
+        public static string Menu_Behaviour_ShowFriends_Description {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ShowFriends.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Friends list.
+        /// </summary>
+        public static string Menu_Behaviour_ShowFriends_Title {
+            get {
+                return ResourceManager.GetString("Menu.Behaviour.ShowFriends.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Roblox in the background instead of waiting. Not recommended for slow networks. At least 3GB of free storage space is required for this feature to work..
         /// </summary>
         public static string Menu_Behaviour_BackgroundUpdates_Description {
@@ -4716,38 +4734,6 @@ namespace Bloxstrap.Resources {
         public static string Nav_Tools {
             get {
                 return ResourceManager.GetString("Nav_Tools", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to Experimental.
-        /// </summary>
-        public static string Nav_Experimental {
-            get {
-                return ResourceManager.GetString("Nav_Experimental", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to Settings that are not final and may change.
-        /// </summary>
-        public static string Experimental_Help {
-            get {
-                return ResourceManager.GetString("Experimental_Help", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to Friends list.
-        /// </summary>
-        public static string Experimental_Friends_Title {
-            get {
-                return ResourceManager.GetString("Experimental_Friends_Title", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to Shows a friends list in the sidebar.
-        /// </summary>
-        public static string Experimental_Friends_Description {
-            get {
-                return ResourceManager.GetString("Experimental_Friends_Description", resourceCulture);
             }
         }        
         /// <summary>

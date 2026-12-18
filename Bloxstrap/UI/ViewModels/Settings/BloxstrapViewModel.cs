@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Input;
+using Bloxstrap.UI.Elements.Settings;
 using CommunityToolkit.Mvvm.Input;
 using ICSharpCode.SharpZipLib.Zip;
 using Microsoft.Win32;
@@ -14,6 +15,27 @@ namespace Bloxstrap.UI.ViewModels.Settings
         {
             get => App.Settings.Prop.CheckForUpdates;
             set => App.Settings.Prop.CheckForUpdates = value;
+        }
+
+        public bool? ShowFriends
+        {
+            get => App.Settings.Prop.ShowFriends;
+            set
+            {
+                bool next = value == true;
+
+                if (App.Settings.Prop.ShowFriends == next)
+                    return;
+
+                App.Settings.Prop.ShowFriends = next;
+                App.Settings.Save();
+
+                foreach (Window window in Application.Current.Windows)
+                {
+                    if (window is MainWindow mw)
+                        mw.RefreshFriendNav();
+                }
+            }
         }
 
         public bool AnalyticsEnabled
