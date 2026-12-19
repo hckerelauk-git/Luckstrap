@@ -628,12 +628,6 @@ NO los uses para importar grandes "listas de flags" creadas por otras personas q
   <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
     <value>Límite de velocidad de fotogramas</value>
   </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Alternado con [atajos de teclado]({0}). Solo funciona si estás en el [grupo de Luckstrap]({1}).</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Habilitar la capacidad de ocultar GUIs</value>
-  </data>
   <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
     <value>El elegido se activará a la fuerza en todos los juegos. [Cuidado, puede causar problemas de iluminación]({0})</value>
   </data>
@@ -1193,7 +1187,7 @@ Elimine manualmente Luckstrap.exe de la ubicación de instalación o reinicie el
     <value>Una sola vez</value>
   </data>
   <data name="Menu.Bloxstrap.Description" xml:space="preserve">
-    <value>Configurar opciones relacionadas con el propio comportamiento de Luckstrap.</value>
+    <value>Gestiona actualizaciones, informes de errores y datos de diagnóstico.</value>
   </data>
   <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
     <value>Habilitar el envío de analíticas</value>
@@ -1800,5 +1794,65 @@ Revirtiendo al tema {1}.</value>
   </data>
   <data name="FFProfiles.Preset.CleanVisuals.Note" xml:space="preserve">
     <value>Desactiva los efectos de postprocesado. Las sombras y las texturas de alta calidad se mantienen.</value>
+  </data>
+  <data name="Menu.Bloxstrap.Updates.Section" xml:space="preserve">
+    <value>Actualizaciones</value>
+  </data>
+  <data name="Menu.Bloxstrap.Version.Title" xml:space="preserve">
+    <value>Versión actual</value>
+  </data>
+  <data name="Menu.Bloxstrap.Version.Description" xml:space="preserve">
+    <value>Versión {0} ({1})</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Title" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Description" xml:space="preserve">
+    <value>Busca una versión más reciente en GitHub. Las actualizaciones se instalan la próxima vez que inicies Roblox.</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Button" xml:space="preserve">
+    <value>Comprobar ahora</value>
+  </data>
+  <data name="Menu.Bloxstrap.Checking" xml:space="preserve">
+    <value>Buscando actualizaciones...</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpToDate" xml:space="preserve">
+    <value>Tienes la última versión.</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateAvailable" xml:space="preserve">
+    <value>La versión {0} está disponible. Se instalará la próxima vez que inicies Roblox.</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateAvailableManual" xml:space="preserve">
+    <value>La versión {0} está disponible. Activa las actualizaciones automáticas e inicia Roblox para instalarla.</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateCheckFailed" xml:space="preserve">
+    <value>No se pudieron buscar actualizaciones: {0}</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Section" xml:space="preserve">
+    <value>Informes de errores</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Title" xml:space="preserve">
+    <value>Guardar informes de errores</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Description" xml:space="preserve">
+    <value>Escribe un informe en este PC cuando algo falle. No se sube nada salvo que lo envíes tú.</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Open" xml:space="preserve">
+    <value>Abrir la carpeta de informes de errores</value>
+  </data>
+  <data name="Dialog.Exception.CopyReport" xml:space="preserve">
+    <value>Copiar informe</value>
+  </data>
+  <data name="Dialog.Exception.ReportSaved" xml:space="preserve">
+    <value>Informe de error guardado en {0}</value>
+  </data>
+  <data name="Menu.Search.Placeholder" xml:space="preserve">
+    <value>Buscar en los ajustes</value>
+  </data>
+  <data name="Menu.Search.NoResults" xml:space="preserve">
+    <value>No hay páginas que coincidan</value>
+  </data>
+  <data name="Menu.UnsavedIndicator" xml:space="preserve">
+    <value>Cambios sin guardar</value>
   </data>
 </root>

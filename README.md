@@ -23,7 +23,8 @@ A multi-purpose Roblox launcher based on [Bloxstrap](https://github.com/bloxstra
 - **FastFlags**: editor, presets, profiles, old client versions
 - **Mods**: death sound, mouse cursor, fonts, emoji
 - **Process priority**: sets the priority of the Roblox process
-- **Interface**: several launcher styles, follows the system language
+- **Crash reports**: exceptions are saved locally with secrets removed, and can be sent as a pre-filled GitHub issue
+- **Interface**: several launcher styles, searchable settings, follows the system language
 
 ## Install
 
@@ -67,13 +68,15 @@ Unsigned binaries get false positives. The source is in this repository.
 
 **Updates**
 
-Checked at launch, downloaded through GitHub mirrors.
+Checked at launch, downloaded through GitHub mirrors and verified against the release checksums. Settings → Luckstrap → Check for updates runs the check on demand.
 
 ## Building
 
 Requires the .NET 10 SDK.
 
 ```
+dotnet build Bloxstrap.sln -c Release
+dotnet test Bloxstrap.Tests/Bloxstrap.Tests.csproj -c Release
 dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained true -o publish
 ```
 

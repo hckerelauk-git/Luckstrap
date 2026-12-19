@@ -23,7 +23,8 @@
 - **FastFlags**：编辑器、预设、方案、旧版客户端
 - **模组**：死亡音效、鼠标指针、字体、表情
 - **进程优先级**：设置 Roblox 进程的优先级
-- **界面**：多种启动器风格，跟随系统语言
+- **崩溃报告**：异常现场保存在本地并自动脱敏，可一键带报告去 GitHub 开 issue
+- **界面**：多种启动器风格，设置页可搜索，跟随系统语言
 
 ## 安装
 
@@ -67,13 +68,15 @@
 
 **自动更新**
 
-启动时检查更新，通过 GitHub 镜像下载。
+启动时检查更新，通过 GitHub 镜像下载并按 release 里的校验和核对 SHA-256。设置 → Luckstrap → 检查更新 可以手动查一次。
 
 ## 编译
 
 需要 .NET 10 SDK。
 
 ```
+dotnet build Bloxstrap.sln -c Release
+dotnet test Bloxstrap.Tests/Bloxstrap.Tests.csproj -c Release
 dotnet publish Bloxstrap/Bloxstrap.csproj -c Release -r win-x64 --self-contained true -o publish
 ```
 

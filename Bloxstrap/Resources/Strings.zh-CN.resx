@@ -1233,7 +1233,7 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
     <value>单次捐赠者</value>
   </data>
   <data name="Menu.Bloxstrap.Description" xml:space="preserve">
-    <value>设置 Luckstrap 自身的行为</value>
+    <value>管理更新、崩溃报告和诊断数据</value>
   </data>
   <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
     <value>允许发送分析数据</value>
@@ -2727,5 +2727,65 @@ Luckstrap 只在外部修改，不往游戏里注入任何内容。封号一般�
   </data>
   <data name="Studio_ShortcutFailed" xml:space="preserve">
     <value>创建快捷方式失败</value>
+  </data>
+  <data name="Menu.Bloxstrap.Updates.Section" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Menu.Bloxstrap.Version.Title" xml:space="preserve">
+    <value>当前版本</value>
+  </data>
+  <data name="Menu.Bloxstrap.Version.Description" xml:space="preserve">
+    <value>版本 {0}（{1}）</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Title" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Description" xml:space="preserve">
+    <value>去 GitHub 查一下有没有新版本。找到后下次启动 Roblox 时自动安装</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Button" xml:space="preserve">
+    <value>立即检查</value>
+  </data>
+  <data name="Menu.Bloxstrap.Checking" xml:space="preserve">
+    <value>正在检查更新…</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpToDate" xml:space="preserve">
+    <value>已经是最新版本</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateAvailable" xml:space="preserve">
+    <value>发现新版本 {0}，下次启动 Roblox 时会自动安装</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateAvailableManual" xml:space="preserve">
+    <value>发现新版本 {0}。打开自动更新后启动 Roblox 即可安装</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateCheckFailed" xml:space="preserve">
+    <value>检查更新失败：{0}</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Section" xml:space="preserve">
+    <value>崩溃报告</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Title" xml:space="preserve">
+    <value>保存崩溃报告</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Description" xml:space="preserve">
+    <value>出异常时在本机写一份报告。不会自动上传，发不发由你决定</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Open" xml:space="preserve">
+    <value>打开崩溃报告目录</value>
+  </data>
+  <data name="Dialog.Exception.CopyReport" xml:space="preserve">
+    <value>复制报告</value>
+  </data>
+  <data name="Dialog.Exception.ReportSaved" xml:space="preserve">
+    <value>崩溃报告已保存到 {0}</value>
+  </data>
+  <data name="Menu.Search.Placeholder" xml:space="preserve">
+    <value>搜索设置</value>
+  </data>
+  <data name="Menu.Search.NoResults" xml:space="preserve">
+    <value>没有匹配的页面</value>
+  </data>
+  <data name="Menu.UnsavedIndicator" xml:space="preserve">
+    <value>有未保存的更改</value>
   </data>
 </root>

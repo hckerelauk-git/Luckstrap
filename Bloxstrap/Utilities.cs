@@ -61,15 +61,29 @@ namespace Bloxstrap
 
         public static Version GetVersionFromString(string version)
         {
-            if (version.StartsWith('v'))
+            if (version.StartsWith('v') || version.StartsWith('V'))
                 version = version[1..];
 
             int idx = version.IndexOf('+'); // commit info
             if (idx != -1)
                 version = version[..idx];
 
-            return new Version(version);
+            // 预发布后缀（-beta.1 之类）截掉按基础版本算。上游没有发预发布版的流程，
+            // 留着只是防止 tag 里出现连字符时 new Version() 直接抛异常把更新检查打断
+            int dash = version.IndexOf('-');
+            if (dash != -1)
+                version = version[..dash];
+
+            return NormalizeVersion(new Version(version));
         }
+
+        /// <summary>
+        /// 统一补成 4 段版本号。3 段的 "3.5.0" 和 4 段的 "3.5.0.0" 语义上是同一个版本，
+        /// 但 Version.CompareTo 会把缺省的 Revision 当成 -1，得出 3.5.0 &lt; 3.5.0.0，
+        /// 自更新会因此把同一个版本当成新版本再「更新」一次
+        /// </summary>
+        public static Version NormalizeVersion(Version version)
+            => new(version.Major, version.Minor, Math.Max(version.Build, 0), Math.Max(version.Revision, 0));
 
         /// <summary>
         /// 

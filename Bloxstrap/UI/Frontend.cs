@@ -27,23 +27,24 @@ namespace Bloxstrap.UI
             if (crash)
                 topLine = Strings.Dialog_PlayerError_Crash;
 
+            // 帮助链接指向 Luckstrap 自己的 wiki。之前用的是上游仓库，那边没有我们的页面
             string info = String.Format(
                 Strings.Dialog_PlayerError_HelpInformation,
-                $"https://github.com/{App.UpstreamRepository}/wiki/Roblox-crashes-or-does-not-launch",
-                $"https://github.com/{App.UpstreamRepository}/wiki/Switching-between-Roblox-and-Bloxstrap"
+                $"{App.ProjectHelpLink}/Roblox-crashes-or-does-not-launch",
+                $"{App.ProjectHelpLink}/Switching-between-Roblox-and-Bloxstrap"
             );
 
             ShowMessageBox($"{topLine}\n\n{info}", MessageBoxImage.Error);
         }
 
-        public static void ShowExceptionDialog(Exception exception)
+        public static void ShowExceptionDialog(Exception exception, Integrations.CrashReport? report = null, string? reportPath = null)
         {
             if (App.LaunchSettings.QuietFlag.Active)
                 return;
 
             Application.Current.Dispatcher.Invoke(() =>
             {
-                new ExceptionDialog(exception).ShowDialog();
+                new ExceptionDialog(exception, report, reportPath).ShowDialog();
             });
         }
 

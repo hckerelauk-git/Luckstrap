@@ -7158,5 +7158,165 @@ namespace Bloxstrap.Resources {
                 return ResourceManager.GetString("Studio_ShortcutFailed", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Updates
+        /// </summary>
+        public static string Menu_Bloxstrap_Updates_Section {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.Updates.Section", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Current version
+        /// </summary>
+        public static string Menu_Bloxstrap_Version_Title {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.Version.Title", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} ({1})
+        /// </summary>
+        public static string Menu_Bloxstrap_Version_Description {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.Version.Description", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Check for updates
+        /// </summary>
+        public static string Menu_Bloxstrap_CheckNow_Title {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.CheckNow.Title", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Look for a newer release on GitHub. Updates install the next time Roblox starts.
+        /// </summary>
+        public static string Menu_Bloxstrap_CheckNow_Description {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.CheckNow.Description", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Check now
+        /// </summary>
+        public static string Menu_Bloxstrap_CheckNow_Button {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.CheckNow.Button", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Checking for updates...
+        /// </summary>
+        public static string Menu_Bloxstrap_Checking {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.Checking", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to You are on the latest version.
+        /// </summary>
+        public static string Menu_Bloxstrap_UpToDate {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.UpToDate", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} is available. It will be installed the next time Roblox starts.
+        /// </summary>
+        public static string Menu_Bloxstrap_UpdateAvailable {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.UpdateAvailable", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} is available. Turn on automatic updates, then start Roblox to install it.
+        /// </summary>
+        public static string Menu_Bloxstrap_UpdateAvailableManual {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.UpdateAvailableManual", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Could not check for updates: {0}
+        /// </summary>
+        public static string Menu_Bloxstrap_UpdateCheckFailed {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.UpdateCheckFailed", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Crash reports
+        /// </summary>
+        public static string Menu_Bloxstrap_CrashReports_Section {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.CrashReports.Section", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Save crash reports
+        /// </summary>
+        public static string Menu_Bloxstrap_CrashReports_Title {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.CrashReports.Title", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Write a report to this PC when something goes wrong. Nothing is uploaded unless you send it yourself.
+        /// </summary>
+        public static string Menu_Bloxstrap_CrashReports_Description {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.CrashReports.Description", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Open crash reports folder
+        /// </summary>
+        public static string Menu_Bloxstrap_CrashReports_Open {
+            get {
+                return ResourceManager.GetString("Menu.Bloxstrap.CrashReports.Open", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Copy report
+        /// </summary>
+        public static string Dialog_Exception_CopyReport {
+            get {
+                return ResourceManager.GetString("Dialog.Exception.CopyReport", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Crash report saved to {0}
+        /// </summary>
+        public static string Dialog_Exception_ReportSaved {
+            get {
+                return ResourceManager.GetString("Dialog.Exception.ReportSaved", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Search settings
+        /// </summary>
+        public static string Menu_Search_Placeholder {
+            get {
+                return ResourceManager.GetString("Menu.Search.Placeholder", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to No matching pages
+        /// </summary>
+        public static string Menu_Search_NoResults {
+            get {
+                return ResourceManager.GetString("Menu.Search.NoResults", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Unsaved changes
+        /// </summary>
+        public static string Menu_UnsavedIndicator {
+            get {
+                return ResourceManager.GetString("Menu.UnsavedIndicator", resourceCulture);
+            }
+        }
     }
 }

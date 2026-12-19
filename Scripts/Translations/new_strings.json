@@ -1,0 +1,22 @@
+{
+  "Menu.Bloxstrap.Updates.Section": ["Updates", "更新"],
+  "Menu.Bloxstrap.Version.Title": ["Current version", "当前版本"],
+  "Menu.Bloxstrap.Version.Description": ["Version {0} ({1})", "版本 {0}（{1}）"],
+  "Menu.Bloxstrap.CheckNow.Title": ["Check for updates", "检查更新"],
+  "Menu.Bloxstrap.CheckNow.Description": ["Look for a newer release on GitHub. Updates install the next time Roblox starts.", "去 GitHub 查一下有没有新版本。找到后下次启动 Roblox 时自动安装"],
+  "Menu.Bloxstrap.CheckNow.Button": ["Check now", "立即检查"],
+  "Menu.Bloxstrap.Checking": ["Checking for updates...", "正在检查更新…"],
+  "Menu.Bloxstrap.UpToDate": ["You are on the latest version.", "已经是最新版本"],
+  "Menu.Bloxstrap.UpdateAvailable": ["Version {0} is available. It will be installed the next time Roblox starts.", "发现新版本 {0}，下次启动 Roblox 时会自动安装"],
+  "Menu.Bloxstrap.UpdateAvailableManual": ["Version {0} is available. Turn on automatic updates, then start Roblox to install it.", "发现新版本 {0}。打开自动更新后启动 Roblox 即可安装"],
+  "Menu.Bloxstrap.UpdateCheckFailed": ["Could not check for updates: {0}", "检查更新失败：{0}"],
+  "Menu.Bloxstrap.CrashReports.Section": ["Crash reports", "崩溃报告"],
+  "Menu.Bloxstrap.CrashReports.Title": ["Save crash reports", "保存崩溃报告"],
+  "Menu.Bloxstrap.CrashReports.Description": ["Write a report to this PC when something goes wrong. Nothing is uploaded unless you send it yourself.", "出异常时在本机写一份报告。不会自动上传，发不发由你决定"],
+  "Menu.Bloxstrap.CrashReports.Open": ["Open crash reports folder", "打开崩溃报告目录"],
+  "Dialog.Exception.CopyReport": ["Copy report", "复制报告"],
+  "Dialog.Exception.ReportSaved": ["Crash report saved to {0}", "崩溃报告已保存到 {0}"],
+  "Menu.Search.Placeholder": ["Search settings", "搜索设置"],
+  "Menu.Search.NoResults": ["No matching pages", "没有匹配的页面"],
+  "Menu.UnsavedIndicator": ["Unsaved changes", "有未保存的更改"]
+}

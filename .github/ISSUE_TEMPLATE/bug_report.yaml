@@ -5,19 +5,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        > [!IMPORTANT]
-        > Do NOT open an issue if you're getting an error saying "`The given key 'redist.zip' was not present in the dictionary.`", or if you're getting stuck on "Configuring Roblox...".
-        > This problem has been fixed in the latest version of Bloxstrap. You either have auto-updates disabled or are using someone's custom build of an old version.
-        > Download the latest version [here](https://github.com/pizzaboxer/bloxstrap/releases/latest).
-        ### **Preliminary instructions**
-        - Before opening an issue, please [check the Wiki first](https://github.com/pizzaboxer/bloxstrap/wiki/) to see if your problem has been addressed there.
-          - If it isn't, please confirm which pages that you read that were relevant to your issue.
-          - Your issue ***will*** be closed without warning if there's a Wiki page addressing your problem.
-        - If your problem is with Roblox itself (i.e. it crashes or doesn't launch), [check to see if it happens without Bloxstrap](https://github.com/pizzaboxer/bloxstrap/wiki/Roblox-crashes-or-does-not-launch). 
-          - Please only open an issue if your problem happens only with Bloxstrap, and state clearly that this is the case, as anything else is out of my control.
-        - If you are getting a Bloxstrap Exception error, please attach a copy of the provided log file. There is a button on the dialog that locates it for you.
-        - Also, please ensure you are using the [latest version of Bloxstrap](https://github.com/pizzaboxer/bloxstrap/releases/latest). Your report will be null and void if you are not.
-        - If more clarification on the issue is needed, and you don't respond after a month, then your issue will be closed as stale.
+        ### **Before you open an issue**
+        - Please [check the Wiki first](https://github.com/hckerelauk-git/Luckstrap/wiki/) to see if your problem has already been addressed there.
+        - If your problem is with Roblox itself (it crashes or does not launch), [check whether it also happens without Luckstrap](https://github.com/hckerelauk-git/Luckstrap/wiki/Roblox-crashes-or-does-not-launch). Only open an issue here if the problem happens only with Luckstrap.
+        - If you got a Luckstrap exception dialog, the dialog has a "Report exception" button that fills in this form, including the crash report. The report is saved under `%LOCALAPPDATA%\Luckstrap\Logs\Crashes`; cookies and tokens are already removed from it.
+        - Please make sure you are on the [latest version](https://github.com/hckerelauk-git/Luckstrap/releases/latest).
+        - If more information is needed and you do not respond within a month, the issue may be closed as stale.
   - type: checkboxes
     id: terms
     attributes:
@@ -25,40 +18,38 @@ body:
       options:
         - label: I have read the preliminary instructions, and I am certain that my problem has not already been addressed.
           required: true
-        - label: I have thoroughly looked through the available Wiki articles and could not find a solution to my problem.
+        - label: I have looked through the Wiki and could not find a solution to my problem.
           required: true
-        - label: I am using the latest version of Bloxstrap.
+        - label: I am using the latest version of Luckstrap.
           required: true
-        - label: I did not answer truthfully to all the above checkboxes.
   - type: input
     id: version
     attributes:
-      label: Bloxstrap Version
-      description: "What version of Bloxstrap are you using? Find it in the 'About' section of the Settings"
-      placeholder: "v1.0.0"
+      label: Luckstrap Version
+      description: "Which version of Luckstrap are you using? Find it in Settings → Luckstrap → Check for updates, or in the About page."
+      placeholder: "3.6.0"
     validations:
       required: true
   - type: textarea
     id: what-happened
     attributes:
       label: What problem did you encounter?
-      description: Provide a comprehensive description of the problem you're facing. Don't forget to attach any additional resources you may have, such as log files and screenshots.
+      description: Describe what happened. Attach screenshots or the crash report (from `%LOCALAPPDATA%\Luckstrap\Logs\Crashes`) if you have them.
     validations:
       required: true
   - type: textarea
     id: repro-steps
     attributes:
       label: How do you reproduce the problem?
-      description: Include the steps to reproduce the problem from start to finish. Include details such as FastFlags you added and settings you changed.
+      description: Steps to reproduce from start to finish, including FastFlags and settings you changed.
       placeholder: |
         1. Go to '...'
         2. Click on '...'
-        3. Scroll down to '...'
-        4. See error
+        3. See error
   - type: textarea
     id: log
     attributes:
-      label: Bloxstrap Log
-      description: If you're getting a Bloxstrap Exception error, upload your log file here. Otherwise, just leave it empty.
+      label: Log or crash report
+      description: Paste the crash report here, or the newest file from `%LOCALAPPDATA%\Luckstrap\Logs`. Cookies and tokens are already removed from crash reports.
       value: "N/A"
       render: text

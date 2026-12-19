@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Input;
+using Bloxstrap.Integrations;
 using Bloxstrap.UI.Elements.Settings;
 using CommunityToolkit.Mvvm.Input;
 using ICSharpCode.SharpZipLib.Zip;
@@ -9,12 +10,144 @@ namespace Bloxstrap.UI.ViewModels.Settings
 {
     public class BloxstrapViewModel : NotifyPropertyChangedViewModel
     {
+        private readonly AsyncRelayCommand _checkNowCommand;
+        private readonly RelayCommand _openCrashFolderCommand;
+
+        public BloxstrapViewModel()
+        {
+            _checkNowCommand = new AsyncRelayCommand(CheckForUpdatesNow, () => !IsCheckingUpdates);
+            _openCrashFolderCommand = new RelayCommand(OpenCrashFolder);
+
+            // 初始状态显示当前版本，点了「立即检查」之后变成检查结果
+            UpdateStatusText = String.Format(Strings.Menu_Bloxstrap_Version_Description, App.Version, App.Variant);
+        }
+
         public WebEnvironment[] WebEnvironments => Enum.GetValues<WebEnvironment>();
 
         public bool UpdateCheckingEnabled
         {
             get => App.Settings.Prop.CheckForUpdates;
-            set => App.Settings.Prop.CheckForUpdates = value;
+            set
+            {
+                if (App.Settings.Prop.CheckForUpdates == value)
+                    return;
+
+                App.Settings.Prop.CheckForUpdates = value;
+                OnPropertyChanged(nameof(UpdateCheckingEnabled));
+            }
+        }
+
+        // ── 手动检查更新 ──────────────────────────────────────────────
+
+        public ICommand CheckNowCommand => _checkNowCommand;
+
+        private string _updateStatusText = "";
+        public string UpdateStatusText
+        {
+            get => _updateStatusText;
+            private set
+            {
+                _updateStatusText = value;
+                OnPropertyChanged(nameof(UpdateStatusText));
+            }
+        }
+
+        private bool _isCheckingUpdates;
+        public bool IsCheckingUpdates
+        {
+            get => _isCheckingUpdates;
+            private set
+            {
+                _isCheckingUpdates = value;
+                OnPropertyChanged(nameof(IsCheckingUpdates));
+                _checkNowCommand.NotifyCanExecuteChanged();
+            }
+        }
+
+        /// <summary>
+        /// 只查不装：真正下载安装还是走下次启动时 Bootstrapper 的那条自动更新链路，
+        /// 免得在设置窗口里跑到一半被用户关掉留下半截安装
+        /// </summary>
+        private async Task CheckForUpdatesNow()
+        {
+            const string LOG_IDENT = "BloxstrapViewModel::CheckForUpdatesNow";
+
+            if (IsCheckingUpdates)
+                return;
+
+            IsCheckingUpdates = true;
+            UpdateStatusText = Strings.Menu_Bloxstrap_Checking;
+
+            try
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Checking for updates manually");
+
+                GithubRelease? release = await App.GetLatestRelease();
+
+                if (release is null)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "No release source reachable");
+                    UpdateStatusText = String.Format(Strings.Dialog_Connectivity_UnableToConnect, "GitHub");
+                    return;
+                }
+
+                if (Utilities.CompareVersions(App.Version, release.TagName) != VersionComparison.LessThan)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Up to date ({App.Version} vs {release.TagName})");
+                    UpdateStatusText = Strings.Menu_Bloxstrap_UpToDate;
+                    return;
+                }
+
+                App.Logger.WriteLine(LOG_IDENT, $"Update available: {release.TagName}");
+
+                UpdateStatusText = App.Settings.Prop.CheckForUpdates
+                    ? String.Format(Strings.Menu_Bloxstrap_UpdateAvailable, release.TagName)
+                    : String.Format(Strings.Menu_Bloxstrap_UpdateAvailableManual, release.TagName);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Update check failed");
+                App.Logger.WriteException(LOG_IDENT, ex);
+                UpdateStatusText = String.Format(Strings.Menu_Bloxstrap_UpdateCheckFailed, ex.Message);
+            }
+            finally
+            {
+                IsCheckingUpdates = false;
+            }
+        }
+
+        // ── 崩溃报告 ──────────────────────────────────────────────────
+
+        public bool SaveCrashReports
+        {
+            get => App.Settings.Prop.SaveCrashReports;
+            set
+            {
+                if (App.Settings.Prop.SaveCrashReports == value)
+                    return;
+
+                App.Settings.Prop.SaveCrashReports = value;
+                OnPropertyChanged(nameof(SaveCrashReports));
+            }
+        }
+
+        public ICommand OpenCrashFolderCommand => _openCrashFolderCommand;
+
+        private static void OpenCrashFolder()
+        {
+            const string LOG_IDENT = "BloxstrapViewModel::OpenCrashFolder";
+
+            try
+            {
+                string directory = CrashReporter.GetReportDirectory();
+                Directory.CreateDirectory(directory);
+                Utilities.ShellExecute(directory);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Failed to open crash report folder");
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
         }
 
         public bool? ShowFriends
@@ -129,7 +262,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
             zipStream.Finish();
             memStream.Position = 0;
 
-            using var outputStream = File.OpenWrite(dialog.FileName);
+            // File.OpenWrite 不会截断已有文件：覆盖同名旧包时新内容比旧内容短，尾部会残留旧数据，zip 直接损坏
+            using var outputStream = File.Create(dialog.FileName);
             memStream.CopyTo(outputStream);
 
             Process.Start("explorer.exe", $"/select,\"{dialog.FileName}\"");

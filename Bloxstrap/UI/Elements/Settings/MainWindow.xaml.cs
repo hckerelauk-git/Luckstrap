@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
 using Wpf.Ui.Controls.Interfaces;
 using Wpf.Ui.Mvvm.Contracts;
@@ -20,15 +21,30 @@ namespace Bloxstrap.UI.Elements.Settings
     {
         private Models.Persistable.WindowState _state => App.State.Prop.SettingsWindow;
 
+        // ── 设置页外壳（搜索 / 脏状态 / 快捷键）的状态 ────────────────
+
+        /// <summary>打开窗口时的设置快照，用来判断有没有未保存的更改</summary>
+        private string _savedSnapshot = "";
+
+        private readonly DispatcherTimer _dirtyTimer = new() { Interval = TimeSpan.FromMilliseconds(800) };
+
+        private readonly List<Wpf.Ui.Controls.NavigationItem> _navItems = new();
+
+        private readonly Dictionary<Wpf.Ui.Controls.NavigationItem, Visibility> _defaultNavVisibility = new();
+
         public MainWindow(bool showAlreadyRunningWarning)
         {
             var viewModel = new MainWindowViewModel();
 
-            viewModel.RequestSaveNoticeEvent += (_, _) => SettingsSavedSnackbar.Show();
+            viewModel.RequestSaveNoticeEvent += (_, _) =>
+            {
+                SettingsSavedSnackbar.Show();
+                MarkSaved();
+            };
             viewModel.RequestCloseWindowEvent += (_, _) => Close();
 
             DataContext = viewModel;
-            
+
             InitializeComponent();
 
             App.Logger.WriteLine("MainWindow", "Initializing settings window");
@@ -41,6 +57,23 @@ namespace Bloxstrap.UI.Elements.Settings
                 ShowAlreadyRunningSnackbar();
 
             LoadState();
+
+            // 收集导航项和默认可见性，搜索过滤完之后要能还原回去
+            foreach (var item in RootNavigation.Items.Concat(RootNavigation.Footer).OfType<Wpf.Ui.Controls.NavigationItem>())
+            {
+                _navItems.Add(item);
+                _defaultNavVisibility[item] = item.Visibility;
+            }
+
+            // 设置是直接改 App.Settings.Prop 的，没有变更通知。这里记一份序列化快照，
+            // 定时比一下就知道有没有改过 —— Save 按钮和关闭提示都靠它
+            _savedSnapshot = CaptureSettingsSnapshot();
+            RefreshDirtyState();
+
+            _dirtyTimer.Tick += (_, _) => RefreshDirtyState();
+            _dirtyTimer.Start();
+
+            PreviewKeyDown += MainWindow_PreviewKeyDown;
 
             // 右上角账号卡要读登录态再打网络请求，异步做，别卡窗口
             Loaded += (_, _) =>
@@ -63,11 +96,163 @@ namespace Bloxstrap.UI.Elements.Settings
             };
         }
 
+        // ── 未保存状态 ────────────────────────────────────────────────
+
+        /// <summary>
+        /// 当前所有「点了保存才会落盘」的东西：设置、状态、FastFlags、待执行任务数
+        /// </summary>
+        private static string CaptureSettingsSnapshot()
+        {
+            try
+            {
+                var state = new
+                {
+                    Settings = App.Settings.Prop,
+                    State = App.State.Prop,
+                    FastFlags = App.FastFlags.Prop,
+                    PendingTasks = App.PendingSettingTasks.Count
+                };
+
+                return JsonSerializer.Serialize(state);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine("MainWindow::CaptureSettingsSnapshot", $"Failed to capture snapshot: {ex.Message}");
+                return "";
+            }
+        }
+
+        private bool _isDirty;
+
+        private void RefreshDirtyState()
+        {
+            string current = CaptureSettingsSnapshot();
+            bool dirty = current != _savedSnapshot;
+
+            _isDirty = dirty;
+
+            UnsavedIndicator.Visibility = dirty ? Visibility.Visible : Visibility.Collapsed;
+
+            // 没改动的时候 Save 按钮是灰的；改了才亮起来。窗口刚打开时靠这里把按钮置灰
+            SaveButton.IsEnabled = dirty;
+        }
+
+        /// <summary>保存成功后调用：重新记快照，把脏状态清掉</summary>
+        private void MarkSaved()
+        {
+            _savedSnapshot = CaptureSettingsSnapshot();
+            RefreshDirtyState();
+        }
+
+        // ── 导航搜索 ──────────────────────────────────────────────────
+
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+            => ApplySearch(SearchBox.Text);
+
+        private void SearchBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                SearchBox.Text = "";
+                e.Handled = true;
+                return;
+            }
+
+            if (e.Key != Key.Enter || String.IsNullOrWhiteSpace(SearchBox.Text))
+                return;
+
+            // 回车跳到第一个命中的页面
+            var first = _navItems.FirstOrDefault(x =>
+                x.Visibility == Visibility.Visible && x.PageType is not null && x != FriendsNavItem);
+
+            if (first?.PageType is not null)
+            {
+                RootNavigation.Navigate(first.PageType);
+                e.Handled = true;
+            }
+        }
+
+        private static bool NavItemMatches(Wpf.Ui.Controls.NavigationItem item, string query)
+        {
+            string title = item.Content?.ToString() ?? "";
+
+            if (title.Contains(query, StringComparison.CurrentCultureIgnoreCase))
+                return true;
+
+            if ((item.PageTag ?? "").Contains(query, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            return (item.PageType?.Name ?? "").Contains(query, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void ApplySearch(string? text)
+        {
+            string query = (text ?? "").Trim();
+            bool searching = query.Length > 0;
+            int visibleCount = 0;
+
+            foreach (var item in _navItems)
+            {
+                bool visible;
+
+                if (item == FriendsNavItem)
+                {
+                    // 好友入口本来就跟着 ShowFriends 开关走，搜索只在它本来就该显示时起作用
+                    bool allowed = App.Settings.Prop.ShowFriends;
+                    visible = allowed && (!searching || NavItemMatches(item, query));
+                }
+                else if (!searching)
+                {
+                    visible = _defaultNavVisibility.TryGetValue(item, out Visibility def) && def == Visibility.Visible;
+                }
+                else
+                {
+                    visible = NavItemMatches(item, query);
+                }
+
+                item.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+
+                if (visible)
+                    visibleCount++;
+            }
+
+            SearchNoResults.Visibility = searching && visibleCount == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void MainWindow_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.F)
+            {
+                SearchBox.Focus();
+                SearchBox.SelectAll();
+                e.Handled = true;
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.S)
+            {
+                // 先把焦点挪走，让还停在输入框里、靠失焦提交的绑定先写回设置
+                SaveButton.Focus();
+
+                if (SaveButton.IsEnabled && SaveButton.Command?.CanExecute(null) == true)
+                    SaveButton.Command.Execute(null);
+
+                e.Handled = true;
+            }
+        }
+
         // ── 右上角账号卡 ──────────────────────────────────────────────
 
         /// <summary>好友开关改了之后重设好友入口，不用重开设置窗口</summary>
         public void RefreshFriendNav()
-            => FriendsNavItem.Visibility = App.Settings.Prop.ShowFriends ? Visibility.Visible : Visibility.Collapsed;
+        {
+            bool show = App.Settings.Prop.ShowFriends;
+            // 记下开关本身的意图，搜索过滤完之后按这个还原
+            _defaultNavVisibility[FriendsNavItem] = show ? Visibility.Visible : Visibility.Collapsed;
+
+            if (String.IsNullOrWhiteSpace(SearchBox.Text))
+                FriendsNavItem.Visibility = _defaultNavVisibility[FriendsNavItem];
+            else
+                ApplySearch(SearchBox.Text);
+        }
 
         private string? _shownBlob;
         private long _avatarUserId;
@@ -273,19 +458,24 @@ namespace Bloxstrap.UI.Elements.Settings
 
         public void LoadState()
         {
-            if (_state.Left > SystemParameters.VirtualScreenWidth)
-                _state.Left = 0;
-
-            if (_state.Top > SystemParameters.VirtualScreenHeight)
-                _state.Top = 0;
-
             if (_state.Width > 0)
                 this.Width = _state.Width;
 
             if (_state.Height > 0)
                 this.Height = _state.Height;
 
-            if (_state.Left > 0 && _state.Top > 0)
+            // 副屏在主屏左边或上边时坐标是负的，所以不能再要求 Left/Top > 0，
+            // 改成检查上次的位置是不是还落在当前虚拟桌面范围内
+            double left = SystemParameters.VirtualScreenLeft;
+            double top = SystemParameters.VirtualScreenTop;
+            double right = left + SystemParameters.VirtualScreenWidth;
+            double bottom = top + SystemParameters.VirtualScreenHeight;
+
+            bool hasSavedPosition = _state.Left != 0 || _state.Top != 0;
+            bool onScreen = _state.Left >= left && _state.Top >= top
+                && _state.Left < right - 100 && _state.Top < bottom - 100;
+
+            if (hasSavedPosition && onScreen)
             {
                 this.WindowStartupLocation = WindowStartupLocation.Manual;
                 this.Left = _state.Left;
@@ -317,14 +507,23 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void WpfUiWindow_Closing(object sender, CancelEventArgs e)
         {
-            if (App.FastFlags.Changed || App.PendingSettingTasks.Any())
+            // 关之前再比一次，别等定时器那 800ms 的间隔
+            RefreshDirtyState();
+
+            if (_isDirty)
             {
                 var result = Frontend.ShowMessageBox(Strings.Menu_UnsavedChanges, MessageBoxImage.Warning, MessageBoxButton.YesNo);
 
                 if (result != MessageBoxResult.Yes)
+                {
+                    // 取消关闭时窗口状态也不该动，等真正关的时候再存
                     e.Cancel = true;
+                    return;
+                }
             }
-            
+
+            _dirtyTimer.Stop();
+
             _state.Width = this.Width;
             _state.Height = this.Height;
 

@@ -635,12 +635,6 @@
   <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
     <value>フレームレート上限</value>
   </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[ショートカットキー]({0})で切り替えることができます。[Luckstrapグループ]({1})に参加している場合のみ有効です。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUIを非表示にする機能を有効にする</value>
-  </data>
   <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
     <value>すべてのゲームで強制的に設定されます。[照明の描画に問題が発生する可能性があります。]({0})</value>
   </data>
@@ -1206,7 +1200,7 @@ Robloxが[正規のランチャー]({1})で動作するか確認してくださ�
     <value>一回払い</value>
   </data>
   <data name="Menu.Bloxstrap.Description" xml:space="preserve">
-    <value>Luckstrapの動作に関する設定を変更できます。</value>
+    <value>アップデート、クラッシュレポート、診断データを管理します。</value>
   </data>
   <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
     <value>使用状況と診断情報を送信</value>
@@ -1877,5 +1871,65 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   </data>
   <data name="FFProfiles.Preset.CleanVisuals.Note" xml:space="preserve">
     <value>ポストエフェクトを無効にします。影と高精細テクスチャはそのままです。</value>
+  </data>
+  <data name="Menu.Bloxstrap.Updates.Section" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="Menu.Bloxstrap.Version.Title" xml:space="preserve">
+    <value>現在のバージョン</value>
+  </data>
+  <data name="Menu.Bloxstrap.Version.Description" xml:space="preserve">
+    <value>バージョン {0}（{1}）</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Title" xml:space="preserve">
+    <value>アップデートを確認</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Description" xml:space="preserve">
+    <value>GitHub で新しいリリースを確認します。見つかったアップデートは次回 Roblox の起動時にインストールされます。</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Button" xml:space="preserve">
+    <value>今すぐ確認</value>
+  </data>
+  <data name="Menu.Bloxstrap.Checking" xml:space="preserve">
+    <value>アップデートを確認しています…</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpToDate" xml:space="preserve">
+    <value>最新バージョンです。</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateAvailable" xml:space="preserve">
+    <value>バージョン {0} が利用可能です。次回 Roblox を起動したときにインストールされます。</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateAvailableManual" xml:space="preserve">
+    <value>バージョン {0} が利用可能です。自動アップデートをオンにして Roblox を起動するとインストールされます。</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateCheckFailed" xml:space="preserve">
+    <value>アップデートを確認できませんでした: {0}</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Section" xml:space="preserve">
+    <value>クラッシュレポート</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Title" xml:space="preserve">
+    <value>クラッシュレポートを保存</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Description" xml:space="preserve">
+    <value>問題が発生したときにこの PC へレポートを書き出します。自分で送信しない限り、何もアップロードされません。</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Open" xml:space="preserve">
+    <value>クラッシュレポートのフォルダーを開く</value>
+  </data>
+  <data name="Dialog.Exception.CopyReport" xml:space="preserve">
+    <value>レポートをコピー</value>
+  </data>
+  <data name="Dialog.Exception.ReportSaved" xml:space="preserve">
+    <value>クラッシュレポートを {0} に保存しました</value>
+  </data>
+  <data name="Menu.Search.Placeholder" xml:space="preserve">
+    <value>設定を検索</value>
+  </data>
+  <data name="Menu.Search.NoResults" xml:space="preserve">
+    <value>一致するページはありません</value>
+  </data>
+  <data name="Menu.UnsavedIndicator" xml:space="preserve">
+    <value>未保存の変更</value>
   </data>
 </root>

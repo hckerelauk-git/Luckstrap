@@ -84,17 +84,9 @@ namespace Bloxstrap
         public static string Variant = GetVariant();
 
         /// <summary>
-        /// 自更新要下载的 release 产物名。
-        /// lite-folder 是多文件发布，没法靠复制单个 exe 更新，
-        /// 所以并到 lite 那份单文件上，更新完就变成单文件
+        /// 自更新要下载的 release 产物名，按构建时写进程序集的发行形态选
         /// </summary>
-        public static string UpdateAssetName => Variant switch
-        {
-            "full" => "Luckstrap-full.exe",
-            "lite" => "Luckstrap-lite.exe",
-            "lite-folder" => "Luckstrap-lite.exe",
-            _ => "Luckstrap.exe"
-        };
+        public static string UpdateAssetName => Integrations.UpdateService.GetAssetName(Variant);
 
         private static string GetVariant()
         {
@@ -245,6 +237,32 @@ namespace Bloxstrap
             FinalizeExceptionHandling(ex.GetBaseException(), false);
         }
 
+        /// <summary>
+        /// 把异常写成一份本地崩溃报告，返回报告和保存路径。设置里关掉了就返回 (null, null)。
+        /// 这里本身就在异常处理流程里，任何情况下都不往外抛
+        /// </summary>
+        private static (Integrations.CrashReport? Report, string? Path) CaptureCrashReport(Exception ex, string source)
+        {
+            try
+            {
+                if (!Settings.Prop.SaveCrashReports)
+                    return (null, null);
+
+                var report = Integrations.CrashReporter.Capture(ex, source, Logger.History, Version, Variant);
+                string? path = Integrations.CrashReporter.Write(report);
+
+                Logger.WriteLine("App::CaptureCrashReport", path is null
+                    ? "Failed to save crash report"
+                    : $"Crash report saved to {path}");
+
+                return (report, path);
+            }
+            catch
+            {
+                return (null, null);
+            }
+        }
+
         public static void FinalizeExceptionHandling(Exception ex, bool log = true)
         {
             if (log)
@@ -254,6 +272,8 @@ namespace Bloxstrap
                 return;
 
             _showingExceptionDialog = true;
+
+            var (report, reportPath) = CaptureCrashReport(ex, "Fatal");
 
             SendLog();
 
@@ -265,7 +285,7 @@ namespace Bloxstrap
                 Bootstrapper.Dialog.TaskbarProgressState = TaskbarItemProgressState.Error;
             }
 
-            Frontend.ShowExceptionDialog(ex);
+            Frontend.ShowExceptionDialog(ex, report, reportPath);
 
             Terminate(ErrorCode.ERROR_INSTALL_FAILURE);
         }
@@ -302,12 +322,12 @@ namespace Bloxstrap
                     // 先看最终落在哪个地址。releases/latest 正常会 302 到 /releases/tag/vX.Y.Z，
                     // 镜像代理也是这个行为。比抠页面内容靠谱：release 页面是前端渲染的，
                     // 而且 gh-proxy 现在对页面地址直接返回它自己的落地页，里面根本没有 tag
-                    string? tag = ExtractTagFromUri(response.RequestMessage?.RequestUri);
+                    string? tag = Integrations.UpdateService.ExtractTagFromUri(response.RequestMessage?.RequestUri);
 
                     if (tag is null)
                     {
                         string html = await response.Content.ReadAsStringAsync(sourceTimeout.Token);
-                        tag = ExtractLatestReleaseTag(html);
+                        tag = Integrations.UpdateService.ExtractLatestReleaseTag(html);
                     }
 
                     if (tag is null)
@@ -330,7 +350,7 @@ namespace Bloxstrap
                             new()
                             {
                                 Name = UpdateAssetName,
-                                BrowserDownloadUrl = $"https://github.com/{UpdateRepository}/releases/download/{tag}/{UpdateAssetName}"
+                                BrowserDownloadUrl = Integrations.UpdateService.BuildDownloadUrl(UpdateRepository, tag, UpdateAssetName)
                             }
                         }
                     };
@@ -344,28 +364,6 @@ namespace Bloxstrap
 
             Logger.WriteLine(LOG_IDENT, "No release source reachable");
             return null;
-        }
-
-        /// <summary>
-        /// 从 release 页面 HTML 里抠最新 tag。GitHub 的 tag 链接格式很固定，第一个就是最新的
-        /// </summary>
-        private static string? ExtractLatestReleaseTag(string html)
-        {
-            Match match = Regex.Match(html, @"/releases/tag/(v?\d[\w.\-]*)");
-            return match.Success ? match.Groups[1].Value : null;
-        }
-
-        /// <summary>
-        /// 从跳转后的最终地址里取 tag。releases/latest 会 302 到 releases/tag/vX.Y.Z，
-        /// 所以地址本身就带着版本号，不用管页面长什么样
-        /// </summary>
-        private static string? ExtractTagFromUri(Uri? uri)
-        {
-            if (uri is null)
-                return null;
-
-            Match match = Regex.Match(uri.AbsoluteUri, @"/releases/tag/(v?\d[\w.\-]*)");
-            return match.Success ? match.Groups[1].Value : null;
         }
 
         // 上游的统计服务架在 bloxstraplabs.com 上，我们没自己的收集端。
@@ -397,9 +395,11 @@ namespace Bloxstrap
             }
         }
 
+        private bool _showedCrashNotice = false;
+
         /// <summary>
-        /// UI 线程上没接住的异常。记下来然后吃掉，别让用户看到窗口直接消失。
-        /// App.xaml 里的 DispatcherUnhandledException 指向这个方法
+        /// UI 线程上没接住的异常。记日志、写崩溃报告，第一次弹一个对话框告诉用户发生了什么，
+        /// 然后吃掉异常，别让窗口直接消失。App.xaml 里的 DispatcherUnhandledException 指向这个方法
         /// </summary>
         private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
@@ -409,6 +409,15 @@ namespace Bloxstrap
             {
                 Logger.WriteLine(LOG_IDENT, "Unhandled exception on the UI thread");
                 Logger.WriteException(LOG_IDENT, e.Exception);
+
+                var (report, reportPath) = CaptureCrashReport(e.Exception, "UI thread");
+
+                // 一次会话只弹一次。连环异常（比如某个页面每次布局都炸）弹一堆窗口就没法用了
+                if (!_showedCrashNotice)
+                {
+                    _showedCrashNotice = true;
+                    Frontend.ShowExceptionDialog(e.Exception, report, reportPath);
+                }
             }
             catch
             {
@@ -419,7 +428,7 @@ namespace Bloxstrap
         }
 
         /// <summary>
-        /// 后台 Task 抛了没人 await 的异常。不影响主流程，记一笔就行
+        /// 后台 Task 抛了没人 await 的异常。不影响主流程，记一笔、留份报告就行
         /// </summary>
         private void OnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
         {
@@ -428,12 +437,34 @@ namespace Bloxstrap
             try
             {
                 Logger.WriteException(LOG_IDENT, e.Exception);
+                CaptureCrashReport(e.Exception.GetBaseException(), "Background task");
             }
             catch
             {
             }
 
             e.SetObserved();
+        }
+
+        /// <summary>
+        /// 非 UI 线程上没人接的异常，CLR 马上要终止进程。来不及弹窗，只把报告写下来
+        /// </summary>
+        private void OnDomainUnhandledException(object sender, UnhandledExceptionEventArgs e)
+        {
+            const string LOG_IDENT = "App::DomainUnhandledException";
+
+            try
+            {
+                Exception ex = e.ExceptionObject as Exception
+                    ?? new Exception(e.ExceptionObject?.ToString() ?? "Unknown exception");
+
+                Logger.WriteException(LOG_IDENT, ex);
+                CaptureCrashReport(ex, "Unhandled");
+                Logger.Dispose();
+            }
+            catch
+            {
+            }
         }
 
         protected override void OnStartup(StartupEventArgs e)
@@ -448,8 +479,9 @@ namespace Bloxstrap
             base.OnStartup(e);
 
             // 全局兜底。UI 线程那一份挂在 App.xaml 的 DispatcherUnhandledException 上，
-            // 这里只补后台 Task 的这一路
+            // 这里补后台 Task 和 CLR 致命异常这两路
             TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+            AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
 
             Logger.WriteLine(LOG_IDENT, $"Starting {ProjectName} v{Version}");
 
