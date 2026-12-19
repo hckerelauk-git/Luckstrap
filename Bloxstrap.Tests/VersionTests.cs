@@ -1,5 +1,3 @@
-using Bloxstrap.Enums;
-
 using Xunit;
 
 namespace Bloxstrap.Tests;
@@ -26,18 +24,19 @@ public class VersionTests
         Assert.ThrowsAny<Exception>(() => Utilities.GetVersionFromString("not-a-version"));
     }
 
+    // 参数用 int 而不是内部的 VersionComparison 枚举，免得公开的测试方法带上不可访问的类型
     [Theory]
-    [InlineData("3.5.0", "3.5.0.0", VersionComparison.Equal)]
-    [InlineData("3.5.0.0", "3.5.0", VersionComparison.Equal)]
-    [InlineData("3.5", "3.5.0.0", VersionComparison.Equal)]
-    [InlineData("3.4.3", "v3.5.0", VersionComparison.LessThan)]
-    [InlineData("v3.5.0", "3.4.3", VersionComparison.GreaterThan)]
-    [InlineData("3.10.0", "3.9.9", VersionComparison.GreaterThan)]
-    [InlineData("3.5.0", "3.5.1", VersionComparison.LessThan)]
-    [InlineData("3.6.0", "3.6.0.0", VersionComparison.Equal)]
-    public void CompareVersions_TreatsMissingPartsAsZero(string left, string right, VersionComparison expected)
+    [InlineData("3.5.0", "3.5.0.0", 0)]
+    [InlineData("3.5.0.0", "3.5.0", 0)]
+    [InlineData("3.5", "3.5.0.0", 0)]
+    [InlineData("3.4.3", "v3.5.0", -1)]
+    [InlineData("v3.5.0", "3.4.3", 1)]
+    [InlineData("3.10.0", "3.9.9", 1)]
+    [InlineData("3.5.0", "3.5.1", -1)]
+    [InlineData("3.6.0", "3.6.0.0", 0)]
+    public void CompareVersions_TreatsMissingPartsAsZero(string left, string right, int expected)
     {
-        Assert.Equal(expected, Utilities.CompareVersions(left, right));
+        Assert.Equal(expected, (int)Utilities.CompareVersions(left, right));
     }
 
     [Theory]
