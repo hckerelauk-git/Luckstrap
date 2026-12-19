@@ -83,9 +83,10 @@ namespace Bloxstrap.Integrations
         private static readonly Regex HeaderLineRegex = new(
             @"(?im)^(\s*(?:Cookie|Set-Cookie|Authorization|Proxy-Authorization)\s*:\s*).+$", RegexOptions.Compiled);
 
-        // 常见键值对形式的凭据：password=xxx、"token": "xxx"、ticket=xxx
+        // 常见键值对形式的凭据：password=xxx、password: xxx、"token": "xxx"、ticket=xxx。
+        // 第二组是可选的后引号（JSON 里 key 和冒号之间隔着一个 "），第三组是分隔符加可选的前引号
         private static readonly Regex KeyValueSecretRegex = new(
-            @"(?i)\b(password|passwd|pwd|token|access_token|refresh_token|secret|sessionId|ticket)\b(\s*[:=]\s*""?)[^\s&"",;]+",
+            @"(?i)\b(password|passwd|pwd|token|access_token|refresh_token|secret|sessionId|ticket)\b(""?)(\s*[:=]\s*""?)[^\s&"",;]+",
             RegexOptions.Compiled);
 
         /// <summary>
@@ -99,7 +100,7 @@ namespace Bloxstrap.Integrations
 
             string result = CookieValueRegex.Replace(text, "$1" + Redacted);
             result = HeaderLineRegex.Replace(result, "$1" + Redacted);
-            result = KeyValueSecretRegex.Replace(result, "$1$2" + Redacted);
+            result = KeyValueSecretRegex.Replace(result, "$1$2$3" + Redacted);
             return result;
         }
 

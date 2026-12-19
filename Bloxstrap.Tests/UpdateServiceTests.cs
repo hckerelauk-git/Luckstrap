@@ -138,9 +138,11 @@ public class UpdateServiceTests : IDisposable
     public void ComputeSha256_MatchesKnownHash()
     {
         string path = Path.Combine(_tempDir, "sample.bin");
-        File.WriteAllText(path, "luckstrap", Encoding.UTF8);
+        // 注意别用 File.WriteAllText(..., Encoding.UTF8)：那个会写 BOM，哈希对不上
+        byte[] content = Encoding.UTF8.GetBytes("luckstrap");
+        File.WriteAllBytes(path, content);
 
-        string expected = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("luckstrap"))).ToLowerInvariant();
+        string expected = Convert.ToHexString(SHA256.HashData(content)).ToLowerInvariant();
 
         Assert.Equal(expected, UpdateService.ComputeSha256(path));
     }
