@@ -20,6 +20,7 @@ using System.Windows.Shell;
 using Microsoft.Win32;
 
 using Bloxstrap.AppData;
+using Bloxstrap.Integrations;
 using Bloxstrap.RobloxInterfaces;
 using Bloxstrap.UI.Elements.Bootstrapper.Base;
 
@@ -770,17 +771,32 @@ namespace Bloxstrap
 
                 Directory.CreateDirectory(Paths.TempUpdates);
 
-                App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
+                // release 里带了 SHA256SUMS.txt 就按哈希校验，没有（老版本）就只校验体积
+                string? expectedHash = await TryGetExpectedHashAsync(releaseInfo.TagName, asset.Name);
 
-                if (!File.Exists(downloadLocation))
+                if (UpdateService.IsUsableUpdateFile(downloadLocation, expectedHash))
                 {
+                    App.Logger.WriteLine(LOG_IDENT, $"Reusing verified download {downloadLocation}");
+                }
+                else
+                {
+                    if (File.Exists(downloadLocation))
+                    {
+                        // 上次下了一半或者被改坏的缓存，不能接着用，删了重下
+                        App.Logger.WriteLine(LOG_IDENT, "Cached update file failed verification, downloading again");
+                        try { File.Delete(downloadLocation); } catch { }
+                    }
+
+                    App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
+
                     // 更新包几十 MB，国内直连基本下不动。先走镜像，全挂了再回退直连
-                    var sources = new List<string>(App.GithubDownloadMirrors) { "" };
+                    var urls = UpdateService.BuildDownloadUrls(App.GithubDownloadMirrors, asset.BrowserDownloadUrl);
                     bool downloaded = false;
 
-                    foreach (string prefix in sources)
+                    foreach (string url in urls)
                     {
-                        string source = String.IsNullOrEmpty(prefix) ? "direct" : prefix;
+                        string source = UpdateService.GetSourceName(url, asset.BrowserDownloadUrl);
+                        string tempLocation = downloadLocation + ".part";
 
                         try
                         {
@@ -790,16 +806,14 @@ namespace Bloxstrap
                             using var connectTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
 
                             using var response = await App.HttpClient.GetAsync(
-                                prefix + asset.BrowserDownloadUrl,
+                                url,
                                 HttpCompletionOption.ResponseHeadersRead,
                                 connectTimeout.Token);
 
                             response.EnsureSuccessStatusCode();
 
-                            // 先写 .part，确认大小对了再改名。
+                            // 先写 .part，确认大小和哈希都对了再改名。
                             // 镜像有时候会返回 200 的错误页，直接当 exe 存下来会启动失败
-                            string tempLocation = downloadLocation + ".part";
-
                             await using (var fileStream = new FileStream(tempLocation, FileMode.Create, FileAccess.Write))
                                 await response.Content.CopyToAsync(fileStream);
 
@@ -807,25 +821,36 @@ namespace Bloxstrap
 
                             // 错误页撑死几百 KB。这里不能卡太高：
                             // lite 那份更新包只有 12MB 左右，留太小的余量以后会被误判
-                            if (size < 3 * 1024 * 1024)
+                            if (size < UpdateService.MinimumUpdateSize)
                                 throw new InvalidHTTPResponseException($"Downloaded file is only {size} bytes, likely an error page");
+
+                            if (expectedHash is not null && !UpdateService.VerifyChecksum(tempLocation, expectedHash))
+                                throw new InvalidHTTPResponseException("Downloaded file failed SHA-256 verification");
 
                             File.Move(tempLocation, downloadLocation, true);
 
                             downloaded = true;
-                            App.Logger.WriteLine(LOG_IDENT, $"Downloaded {size} bytes via {source}");
+                            App.Logger.WriteLine(LOG_IDENT, $"Downloaded {size} bytes via {source}" +
+                                (expectedHash is null ? " (no checksum available)" : ", checksum ok"));
                             break;
                         }
                         catch (Exception ex)
                         {
                             App.Logger.WriteLine(LOG_IDENT, $"{source} failed, trying next");
                             App.Logger.WriteException(LOG_IDENT, ex);
+
+                            try { if (File.Exists(tempLocation)) File.Delete(tempLocation); } catch { }
                         }
                     }
 
                     if (!downloaded)
                         throw new InvalidHTTPResponseException("Failed to download the update from any source");
                 }
+
+                // 新包已经就位，把以前版本的旧包和残留的 .part 清掉
+                int cleaned = UpdateService.CleanupStaleDownloads(Paths.TempUpdates, Path.GetFileName(downloadLocation));
+                if (cleaned > 0)
+                    App.Logger.WriteLine(LOG_IDENT, $"Cleaned up {cleaned} stale update file(s)");
 #endif
 
                 App.Logger.WriteLine(LOG_IDENT, $"Starting {version}...");
@@ -875,6 +900,53 @@ namespace Bloxstrap
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// 取 release 的 SHA256SUMS.txt，挑出当前产物对应的哈希。
+        /// 拿不到（老版本 release 没这个文件，或者镜像全挂了）返回 null，调用方退回体积校验
+        /// </summary>
+        private static async Task<string?> TryGetExpectedHashAsync(string tag, string assetName)
+        {
+            const string LOG_IDENT = "Bootstrapper::TryGetExpectedHash";
+
+            string checksumUrl = UpdateService.BuildDownloadUrl(App.UpdateRepository, tag, UpdateService.ChecksumAssetName);
+
+            foreach (string url in UpdateService.BuildDownloadUrls(App.GithubDownloadMirrors, checksumUrl))
+            {
+                string source = UpdateService.GetSourceName(url, checksumUrl);
+
+                try
+                {
+                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+                    using var response = await App.HttpClient.GetAsync(url, timeout.Token);
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"{source} returned {(int)response.StatusCode} for checksums");
+                        continue;
+                    }
+
+                    string text = await response.Content.ReadAsStringAsync(timeout.Token);
+                    string? hash = UpdateService.FindChecksum(UpdateService.ParseChecksums(text), assetName);
+
+                    if (hash is not null)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"Got checksum for {assetName} via {source}");
+                        return hash;
+                    }
+
+                    App.Logger.WriteLine(LOG_IDENT, $"{source} returned checksums without {assetName}");
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"{source} failed");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+
+            App.Logger.WriteLine(LOG_IDENT, "No checksum available, falling back to size check");
+            return null;
         }
         #endregion
 

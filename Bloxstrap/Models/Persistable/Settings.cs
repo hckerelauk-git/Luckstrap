@@ -20,6 +20,12 @@ namespace Bloxstrap.Models.Persistable
         public bool DeveloperMode { get; set; } = false;
         public bool CheckForUpdates { get; set; } = true;
         public bool ConfirmLaunches { get; set; } = false;
+
+        /// <summary>
+        /// 出异常时把现场写成一份本地崩溃报告（Logs/Crashes）。只落盘，不上传；
+        /// 用户可以在崩溃对话框里自己决定要不要发到 GitHub
+        /// </summary>
+        public bool SaveCrashReports { get; set; } = true;
         public string Locale { get; set; } = "nil";
         public bool ForceRobloxLanguage { get; set; } = false;
         public bool UseFastFlagManager { get; set; } = true;

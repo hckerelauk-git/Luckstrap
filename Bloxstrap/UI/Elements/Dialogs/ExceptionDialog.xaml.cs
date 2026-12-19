@@ -1,10 +1,12 @@
 ﻿using System.Media;
-using System.Web;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Threading;
 
 using Windows.Win32;
 using Windows.Win32.Foundation;
+
+using Bloxstrap.Integrations;
 
 namespace Bloxstrap.UI.Elements.Dialogs
 {
@@ -18,7 +20,9 @@ namespace Bloxstrap.UI.Elements.Dialogs
     {
         const int MAX_GITHUB_URL_LENGTH = 8192;
 
-        public ExceptionDialog(Exception exception)
+        private readonly string _payload;
+
+        public ExceptionDialog(Exception exception, CrashReport? report = null, string? reportPath = null)
         {
             InitializeComponent();
             AddException(exception);
@@ -29,19 +33,16 @@ namespace Bloxstrap.UI.Elements.Dialogs
             string repoUrl = $"https://github.com/{App.ProjectRepository}";
             string wikiUrl = $"{repoUrl}/wiki";
 
-            string title = HttpUtility.UrlEncode($"[BUG] {exception.GetType()}: {exception.Message}");
-            string log = HttpUtility.UrlEncode(App.Logger.AsDocument);
+            // 有崩溃报告就带报告（已经脱敏、截过日志尾巴），没有就退回完整日志
+            _payload = report?.ToText() ?? App.Logger.AsDocument;
 
-            string issueUrl = $"{repoUrl}/issues/new?template=bug_report.yaml&title={title}&log={log}";
-
-            if (issueUrl.Length > MAX_GITHUB_URL_LENGTH)
-            {
-                // url is way too long for github. remove the log parameter.
-                issueUrl = $"{repoUrl}/issues/new?template=bug_report.yaml&title={title}";
-
-                if (issueUrl.Length > MAX_GITHUB_URL_LENGTH)
-                    issueUrl = $"{repoUrl}/issues/new?template=bug_report.yaml"; // bruh
-            }
+            string title = report?.Title ?? $"[BUG] {exception.GetType()}: {exception.Message}";
+            string issueUrl = CrashReporter.BuildIssueUrl(
+                App.ProjectRepository,
+                title,
+                _payload,
+                App.Version,
+                maxLength: MAX_GITHUB_URL_LENGTH);
 
             string helpMessage = String.Format(Strings.Dialog_Exception_Info_2, wikiUrl, issueUrl);
 
@@ -51,7 +52,35 @@ namespace Bloxstrap.UI.Elements.Dialogs
             HelpMessageMDTextBlock.MarkdownText = helpMessage;
             VersionText.Text = String.Format(Strings.Dialog_Exception_Version, App.Version);
 
+            if (!String.IsNullOrEmpty(reportPath))
+            {
+                CrashReportPathText.Text = String.Format(Strings.Dialog_Exception_ReportSaved, reportPath);
+                CrashReportPathText.Visibility = Visibility.Visible;
+            }
+
             ReportExceptionButton.Click += (_, _) => Utilities.ShellExecute(issueUrl);
+
+            CopyReportButton.Click += delegate
+            {
+                try
+                {
+                    Clipboard.SetDataObject(_payload);
+                    CopyReportButton.Content = Strings.Dlg_119;
+                }
+                catch
+                {
+                    CopyReportButton.Content = Strings.Dlg_121;
+                }
+
+                // 过两秒把按钮文字还原，让用户知道还能再点
+                var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+                timer.Tick += (_, _) =>
+                {
+                    timer.Stop();
+                    CopyReportButton.Content = Strings.Dialog_Exception_CopyReport;
+                };
+                timer.Start();
+            };
 
             LocateLogFileButton.Click += delegate
             {

@@ -13,7 +13,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 先跑单元测试。挂了就不打包不发版，别把坏版本推给自动更新
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+
+      - name: Run tests
+        run: dotnet test Bloxstrap.Tests/Bloxstrap.Tests.csproj -c Release --logger "console;verbosity=normal"
+
   build:
+    needs: test
     runs-on: windows-latest
     permissions:
       contents: write
@@ -27,6 +46,8 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
+          cache: true
+          cache-dependency-path: '**/*.csproj'
 
       # 版本号只在 csproj 里维护一份，这里读出来给 release 用
       - name: Read version
@@ -190,6 +211,20 @@ jobs:
           # 压缩交给 zip。解压出来是 exe 加一堆 dll，双击 exe 就能用
           Compress-Archive -Path 'publish/lite-folder/*' -DestinationPath $liteZip -Force
 
+          # 校验和清单。客户端自动更新下载完更新包会拿它对 SHA-256，镜像返回错误页也能当场发现
+          $sumLines = @()
+          foreach ($f in @('Luckstrap-full.exe', 'Luckstrap-lite.exe', $fullZip, $liteZip)) {
+            $hash = (Get-FileHash -Algorithm SHA256 -Path $f).Hash.ToLowerInvariant()
+            $sumLines += "$hash  $f"
+          }
+
+          # 旧客户端自动更新拉的是不带后缀的 Luckstrap.exe，内容就是 full-compressed 那份
+          $defaultHash = (Get-FileHash -Algorithm SHA256 -Path 'publish/full-compressed/Luckstrap.exe').Hash.ToLowerInvariant()
+          $sumLines += "$defaultHash  Luckstrap.exe"
+
+          Set-Content -Path 'SHA256SUMS.txt' -Value $sumLines -Encoding ascii
+          Get-Content 'SHA256SUMS.txt'
+
           Get-ChildItem 'Luckstrap-*' | ForEach-Object {
             Write-Host ("{0}  {1:N0} 字节" -f $_.Name, $_.Length)
           }
@@ -201,6 +236,7 @@ jobs:
             Luckstrap-full.exe
             Luckstrap-lite.exe
             Luckstrap-v*-win-x64-*.zip
+            SHA256SUMS.txt
           if-no-files-found: error
 
       # 客户端检查更新打的是 releases/latest，所以仓库里必须真的有 release
@@ -222,12 +258,12 @@ jobs:
             (Resolve-Path 'Luckstrap-lite.exe').Path
           )
           $zips = Get-ChildItem 'Luckstrap-v*-win-x64-*.zip' | ForEach-Object { $_.FullName }
-          $files = @($default) + $bare + $zips
+          $files = @($default) + $bare + $zips + @((Resolve-Path 'SHA256SUMS.txt').Path)
 
           $null = gh release view $tag --repo $repo 2>&1
           if ($LASTEXITCODE -eq 0) {
             # 以前构建留下的旧名字产物不会被 --clobber 覆盖，会一直堆在 release 页上
-            $expected = @('Luckstrap.exe', 'Luckstrap-full.exe', 'Luckstrap-lite.exe') +
+            $expected = @('Luckstrap.exe', 'Luckstrap-full.exe', 'Luckstrap-lite.exe', 'SHA256SUMS.txt') +
                         ($zips | ForEach-Object { Split-Path $_ -Leaf })
             $existing = gh release view $tag --repo $repo --json assets -q '.assets[].name' 2>$null
 

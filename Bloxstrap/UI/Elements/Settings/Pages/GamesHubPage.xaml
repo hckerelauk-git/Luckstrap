@@ -14,31 +14,7 @@
     <TabControl Margin="0,0,14,14" Background="Transparent" BorderThickness="0" BorderBrush="Transparent"
                 controls:TabSwitchAnimation.IsEnabled="True">
         <TabControl.Resources>
-            <Style TargetType="TabItem">
-                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="TabItem">
-                            <Border x:Name="Bd" CornerRadius="6" Padding="14,6" Margin="0,0,6,0" Background="Transparent">
-                                <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsSelected" Value="True">
-                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
-                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-                                </Trigger>
-                                <MultiTrigger>
-                                    <MultiTrigger.Conditions>
-                                        <Condition Property="IsMouseOver" Value="True" />
-                                        <Condition Property="IsSelected" Value="False" />
-                                    </MultiTrigger.Conditions>
-                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
-                                </MultiTrigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
+            <Style TargetType="TabItem" BasedOn="{StaticResource HubTabItemStyle}" />
         </TabControl.Resources>
 
         <TabItem Header="{x:Static resources:Strings.Hub_Games_QuickLaunch}">
