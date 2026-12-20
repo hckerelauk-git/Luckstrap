@@ -1,3 +1,11 @@
+**v3.6.1 fixes**
+
+- Friends list names are back. Roblox now returns only friend ids from `/friends` (name and displayName come back as empty strings), so names are fetched in bulk from `users.roblox.com` right after the list loads.
+- Friend presence no longer fails when someone is offline: `placeId`, `rootPlaceId` and `universeId` are nullable now, so the presence request stops throwing on `null` and the in-game / online / offline grouping, status text and Join button work again.
+- The `/friends/online` fallback understands the new nested `userPresence` response (with place id and instance id), and `/friends/find` is requested without the unsupported `limit` parameter that returned HTTP 400.
+
+**v3.6.0**
+
 **New**
 
 - Settings → Luckstrap is split into sections: Updates, Crash reports, Behaviour and Diagnostics.

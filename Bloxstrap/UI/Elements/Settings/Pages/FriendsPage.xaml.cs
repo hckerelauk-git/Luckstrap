@@ -413,7 +413,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private FriendItem MakeItem(FriendEntry friend)
         {
             FriendPresence? presence = _presences.GetValueOrDefault(friend.Id);
-            bool inGame = presence is { PresenceType: 2, PlaceId: > 0 };
+            bool inGame = presence is { PresenceType: 2 } && presence.PlaceId > 0;
 
             return new FriendItem
             {
