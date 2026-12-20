@@ -16,7 +16,20 @@ namespace Bloxstrap.UI.ViewModels.Settings
 {
     public class ModsViewModel : NotifyPropertyChangedViewModel
     {
-        private void OpenModsFolder() => Process.Start("explorer.exe", Paths.Modifications);
+        private void OpenModsFolder()
+        {
+            try
+            {
+                // 新装的机器还没生成模组目录，先建出来再打开，不然资源管理器会落到别的目录
+                Directory.CreateDirectory(Paths.Modifications);
+                Process.Start("explorer.exe", Paths.Modifications);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine("ModsViewModel::OpenModsFolder", "Failed to open mods folder");
+                App.Logger.WriteException("ModsViewModel::OpenModsFolder", ex);
+            }
+        }
 
         private readonly Dictionary<string, byte[]> FontHeaders = new()
         {

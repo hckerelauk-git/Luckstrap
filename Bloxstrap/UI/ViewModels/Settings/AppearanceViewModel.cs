@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 using CommunityToolkit.Mvvm.Input;
 using ICSharpCode.SharpZipLib.Zip;
@@ -66,14 +67,53 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ObservableCollection<ThemePreset> Themes { get; } = new()
         {
-            new ThemePreset { Name = Strings.Theme_System, Theme = Theme.Default, Accent = "", Style = "" },
-            new ThemePreset { Name = Strings.Theme_Light, Theme = Theme.Light, Accent = "", Style = "" },
-            new ThemePreset { Name = Strings.Theme_Dark, Theme = Theme.Dark, Accent = "", Style = "" },
-            new ThemePreset { Name = Strings.Theme_Midnight, Theme = Theme.Dark, Accent = "#3B82F6", Style = "DeepBlue" },
-            new ThemePreset { Name = Strings.Theme_Forest, Theme = Theme.Dark, Accent = "#22C55E", Style = "Forest" },
-            new ThemePreset { Name = Strings.Theme_Violet, Theme = Theme.Dark, Accent = "#A855F7", Style = "Violet" },
-            new ThemePreset { Name = Strings.Theme_Amber, Theme = Theme.Dark, Accent = "#F97316", Style = "Amber" },
-            new ThemePreset { Name = Strings.Theme_Paper, Theme = Theme.Light, Accent = "#0078D4", Style = "Paper" }
+            Preset(Strings.Theme_System, Theme.Default, "", "", SystemPreviewBackground(), "#E4E4E4", "#4CC2FF", "#8A8A8A"),
+            Preset(Strings.Theme_Light, Theme.Light, "", "", null, "#E5E5E5", "#0078D4", "#3D3D3D", "#F3F3F3"),
+            Preset(Strings.Theme_Dark, Theme.Dark, "", "", null, "#2E2E2E", "#60CDFF", "#E8E8E8", "#202020"),
+            Preset(Strings.Theme_Midnight, Theme.Dark, "#3B82F6", "DeepBlue", null, "#233246", "#3B82F6", "#E6EDF7", "#0E1726"),
+            Preset(Strings.Theme_Forest, Theme.Dark, "#22C55E", "Forest", null, "#233A2C", "#22C55E", "#E3F0E7", "#0F1A14"),
+            Preset(Strings.Theme_Violet, Theme.Dark, "#A855F7", "Violet", null, "#33294A", "#A855F7", "#EDE6F7", "#16121F"),
+            Preset(Strings.Theme_Amber, Theme.Dark, "#F97316", "Amber", null, "#3D3128", "#F97316", "#F5EAE0", "#1A1512"),
+            Preset(Strings.Theme_Paper, Theme.Light, "#0078D4", "Paper", null, "#E5E3E1", "#0078D4", "#1A1A1A", "#F3F2F1")
+        };
+
+        private static Brush FrozenColor(string hex)
+        {
+            var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+            brush.Freeze();
+            return brush;
+        }
+
+        /// <summary>「跟随系统」的预览：左亮右暗一刀切，表示明暗跟着系统走</summary>
+        private static Brush SystemPreviewBackground()
+        {
+            var brush = new LinearGradientBrush
+            {
+                StartPoint = new Point(0, 0),
+                EndPoint = new Point(1, 0),
+                GradientStops = new GradientStopCollection
+                {
+                    new GradientStop(Color.FromRgb(0xF3, 0xF3, 0xF3), 0.0),
+                    new GradientStop(Color.FromRgb(0xF3, 0xF3, 0xF3), 0.499),
+                    new GradientStop(Color.FromRgb(0x20, 0x20, 0x20), 0.501),
+                    new GradientStop(Color.FromRgb(0x20, 0x20, 0x20), 1.0)
+                }
+            };
+
+            brush.Freeze();
+            return brush;
+        }
+
+        private static ThemePreset Preset(string name, Theme theme, string accent, string style, Brush? background, string surface, string accentPreview, string text, string? backgroundHex = null) => new()
+        {
+            Name = name,
+            Theme = theme,
+            Accent = accent,
+            Style = style,
+            PreviewBackground = background ?? FrozenColor(backgroundHex!),
+            PreviewSurface = FrozenColor(surface),
+            PreviewAccent = FrozenColor(accentPreview),
+            PreviewText = FrozenColor(text)
         };
 
         public ThemePreset SelectedTheme
@@ -88,7 +128,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 App.Settings.Prop.AccentColor = value.Accent;
                 App.Settings.Prop.ThemeStyle = value.Style;
 
-                ((MainWindow)Window.GetWindow(_page)!).ApplyTheme();
+                // 设置页被单独拿出来预览时窗口可能还不存在，拿不到就跳过即时换肤
+                if (Window.GetWindow(_page) is MainWindow mainWindow)
+                    mainWindow.ApplyTheme();
             }
         }
 
@@ -271,6 +313,11 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             SelectedCustomThemeIndex = idx;
             OnPropertyChanged(nameof(SelectedCustomThemeIndex));
+
+            // 改名的如果是当前选中的主题，设置里存的还是旧名字，主题编辑器/导出/删除都会找错目录。
+            // 不能指望 ListBox 替换条目后自己再触发一次 SelectionChanged
+            SelectedCustomTheme = SelectedCustomThemeName;
+            OnPropertyChanged(nameof(SelectedCustomTheme));
         }
 
         private void EditCustomTheme()
@@ -297,28 +344,39 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             string themeDir = Path.Combine(Paths.CustomThemes, SelectedCustomTheme);
 
-            using var memStream = new MemoryStream();
-            using var zipStream = new ZipOutputStream(memStream);
-
-            foreach (var filePath in Directory.EnumerateFiles(themeDir, "*.*", SearchOption.AllDirectories))
+            try
             {
-                string relativePath = filePath[(themeDir.Length + 1)..];
+                using var memStream = new MemoryStream();
+                using var zipStream = new ZipOutputStream(memStream);
 
-                var entry = new ZipEntry(relativePath);
-                entry.DateTime = DateTime.Now;
+                foreach (var filePath in Directory.EnumerateFiles(themeDir, "*.*", SearchOption.AllDirectories))
+                {
+                    string relativePath = filePath[(themeDir.Length + 1)..];
 
-                zipStream.PutNextEntry(entry);
+                    var entry = new ZipEntry(relativePath);
+                    entry.DateTime = DateTime.Now;
 
-                using var fileStream = File.OpenRead(filePath);
-                fileStream.CopyTo(zipStream);
+                    zipStream.PutNextEntry(entry);
+
+                    using var fileStream = File.OpenRead(filePath);
+                    fileStream.CopyTo(zipStream);
+                }
+
+                zipStream.CloseEntry();
+                zipStream.Finish();
+                memStream.Position = 0;
+
+                // File.OpenWrite 不截断已有文件，覆盖同名旧包时尾部残留旧数据，zip 会坏
+                using var outputStream = File.Create(dialog.FileName);
+                memStream.CopyTo(outputStream);
             }
-
-            zipStream.CloseEntry();
-            zipStream.Finish();
-            memStream.Position = 0;
-
-            using var outputStream = File.OpenWrite(dialog.FileName);
-            memStream.CopyTo(outputStream);
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine("AppearanceViewModel::ExportCustomTheme", "Failed to export custom theme");
+                App.Logger.WriteException("AppearanceViewModel::ExportCustomTheme", ex);
+                Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+                return;
+            }
 
             Process.Start("explorer.exe", $"/select,\"{dialog.FileName}\"");
         }

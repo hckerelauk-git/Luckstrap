@@ -17,6 +17,10 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private readonly List<FileInfo> _files = new();
         private string _currentContent = "";
 
+        // 没有选中日志时显示在内容区的提示（目录不存在、没有日志文件、读失败）。
+        // 单独记着，搜索框打字触发 ApplyFilter 时不会被清成空白
+        private string _statusText = "";
+
         public LogsPage()
         {
             InitializeComponent();
@@ -28,11 +32,17 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             FileList.Items.Clear();
             _files.Clear();
 
+            // 刷新后列表换了，旧日志内容不能留着，不然「另存为」存的是上一份文件
+            _currentContent = "";
+            _statusText = "";
+            ContentBox.Text = "";
+
             try
             {
                 if (!Directory.Exists(Paths.Logs))
                 {
-                    ContentBox.Text = Strings.Dlg_099;
+                    _statusText = Strings.Dlg_099;
+                    ContentBox.Text = _statusText;
                     return;
                 }
 
@@ -46,11 +56,15 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 }
 
                 if (_files.Count == 0)
-                    ContentBox.Text = Strings.Dlg_100;
+                {
+                    _statusText = Strings.Dlg_100;
+                    ContentBox.Text = _statusText;
+                }
             }
             catch (Exception ex)
             {
-                ContentBox.Text = Strings.Dlg_101 + ex.Message;
+                _statusText = Strings.Dlg_101 + ex.Message;
+                ContentBox.Text = _statusText;
             }
         }
 
@@ -61,6 +75,9 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             int idx = FileList.SelectedIndex;
             if (idx < 0 || idx >= _files.Count)
                 return;
+
+            _currentContent = "";
+            _statusText = "";
 
             try
             {
@@ -86,7 +103,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             }
             catch (Exception ex)
             {
-                ContentBox.Text = Strings.Dlg_102 + ex.Message;
+                _statusText = Strings.Dlg_102 + ex.Message;
+                ContentBox.Text = _statusText;
             }
         }
 
@@ -96,7 +114,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             if (string.IsNullOrEmpty(_currentContent))
             {
-                ContentBox.Text = "";
+                // 还没选日志文件，保留状态提示，别被搜索框打字清掉
+                ContentBox.Text = _statusText;
                 return;
             }
 

@@ -43,10 +43,12 @@
             </ComboBox>
         </Grid>
 
-        <!-- 空列表和加载失败都走这一块，按钮直接重试 -->
+        <!-- 空列表和加载失败都走这一块，按钮直接重试；首次加载时这里转圈 -->
         <StackPanel x:Name="StatePanel" Visibility="Collapsed" Margin="0,56,0,0" HorizontalAlignment="Center">
             <ui:SymbolIcon x:Name="StateIcon" Symbol="People24" FontSize="34" HorizontalAlignment="Center"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <ui:ProgressRing x:Name="StateProgress" IsIndeterminate="True" Width="30" Height="30" HorizontalAlignment="Center"
+                             Visibility="Collapsed" />
             <TextBlock x:Name="StateText" Margin="0,12,0,0" MaxWidth="420"
                        FontSize="13" TextAlignment="Center" TextWrapping="Wrap"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
@@ -75,6 +77,16 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Width="232" Margin="0,0,8,8" Padding="12,10" CornerRadius="10" BorderThickness="1">
+                                        <!-- 卡片进场淡入：只用 Opacity，走合成层 -->
+                                        <Border.Triggers>
+                                            <EventTrigger RoutedEvent="Loaded">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.18" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </Border.Triggers>
                                         <Border.Style>
                                             <Style TargetType="Border">
                                                 <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />

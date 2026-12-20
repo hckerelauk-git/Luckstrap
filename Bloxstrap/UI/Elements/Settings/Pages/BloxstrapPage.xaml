@@ -35,9 +35,14 @@
         <controls:OptionControl
             Header="{x:Static resources:Strings.Menu_Bloxstrap_CheckNow_Title}"
             Description="{Binding UpdateStatusText}">
-            <ui:Button Content="{x:Static resources:Strings.Menu_Bloxstrap_CheckNow_Button}"
-                       Icon="ArrowSync24"
-                       Command="{Binding CheckNowCommand, Mode=OneWay}" />
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- 检查期间按钮旁边转个小圈，光靠文字变化不够明显 -->
+                <ui:ProgressRing IsIndeterminate="True" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"
+                                 Visibility="{Binding IsCheckingUpdates, Converter={StaticResource BooleanToVisibility}}" />
+                <ui:Button Content="{x:Static resources:Strings.Menu_Bloxstrap_CheckNow_Button}"
+                           Icon="ArrowSync24"
+                           Command="{Binding CheckNowCommand, Mode=OneWay}" />
+            </StackPanel>
         </controls:OptionControl>
 
         <!-- ── 崩溃报告 ─────────────────────────────────────────── -->

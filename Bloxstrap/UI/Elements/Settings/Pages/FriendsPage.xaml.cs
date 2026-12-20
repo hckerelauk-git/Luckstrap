@@ -88,6 +88,10 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private CancellationTokenSource? _cts;
         private bool _loading;
 
+        // 上一轮还没结束时又有人要刷新（手动点刷新、定时器到点），记下来等这轮完了补一次
+        private bool _reloadPending;
+        private bool _pendingSilent = true;
+
         // 连续失败次数，用来把轮询间隔从 60s 拉到 120s / 300s，成功或手动重试清零
         private int _failStreak;
 
@@ -113,9 +117,16 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private async Task ReloadAsync(bool silent)
         {
             if (_loading)
+            {
+                // 不直接 return，不然用户在加载途中点「刷新」会被吞掉
+                _reloadPending = true;
+                _pendingSilent &= silent;
                 return;
+            }
 
             _loading = true;
+            _reloadPending = false;
+            _pendingSilent = true;
 
             _cts?.Cancel();
             _cts?.Dispose();
@@ -138,7 +149,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 }
 
                 if (!silent)
+                {
                     Info(Strings.Friends_Title, Strings.Friends_Loading, InfoBarSeverity.Informational);
+
+                    // 第一次打开还没有任何卡片时给个转圈，别让页面空着
+                    if (_friends.Count == 0)
+                        SetLoading();
+                }
 
                 AccountSnapshot? account = CurrentAccount.ReadSaved(blob) ?? CurrentAccount.ReadLocal();
 
@@ -264,6 +281,15 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             finally
             {
                 _loading = false;
+
+                // 这一轮期间有人要刷新，补一次。页面已经切走（token 已取消）就不补了
+                if (_reloadPending && !token.IsCancellationRequested)
+                {
+                    bool silentNext = _pendingSilent;
+                    _reloadPending = false;
+                    _pendingSilent = true;
+                    await ReloadAsync(silentNext);
+                }
             }
         }
 
@@ -521,10 +547,21 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             }
         }
 
+        private void SetLoading()
+        {
+            StateText.Text = Strings.Friends_Loading;
+            StateIcon.Visibility = Visibility.Collapsed;
+            StateProgress.Visibility = Visibility.Visible;
+            StateRetry.Visibility = Visibility.Collapsed;
+            StatePanel.Visibility = Visibility.Visible;
+        }
+
         private void SetState(string text, SymbolRegular icon, bool retry)
         {
             StateText.Text = text;
             StateIcon.Symbol = icon;
+            StateIcon.Visibility = Visibility.Visible;
+            StateProgress.Visibility = Visibility.Collapsed;
             StateRetry.Visibility = retry ? Visibility.Visible : Visibility.Collapsed;
             StatePanel.Visibility = Visibility.Visible;
         }

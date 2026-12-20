@@ -73,6 +73,14 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
         private void ShowCurrent(AccountSnapshot account)
         {
+            // 换了人先把旧头像清掉，不然椭圆里还挂着上一个号的头像，新头像下来之前一直显示错的人
+            if (_currentUserId != account.UserId)
+            {
+                _currentUserId = account.UserId;
+                _avatarUserId = 0;
+                CurrentAvatarBrush.ImageSource = null;
+            }
+
             CurrentName.Text = account.Title;
             CurrentMeta.Text = String.IsNullOrWhiteSpace(account.Name) ? "" : "@" + account.Name;
 
@@ -83,9 +91,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             CurrentInitial.Visibility = Visibility.Visible;
         }
 
+        // 当前显示的账号，以及已经贴上头像的那个 userId
+        private long _currentUserId;
+        private long _avatarUserId;
+
         private async Task LoadCurrentAvatarAsync(long userId)
         {
-            if (userId <= 0)
+            if (userId <= 0 || userId == _avatarUserId)
                 return;
 
             var image = await AvatarLoader.LoadAsync(userId);
@@ -93,8 +105,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             if (image is null)
                 return;
 
+            // 等头像的这段时间里可能已经切到别的号了，迟到的图别往上盖
+            if (_currentUserId != userId)
+                return;
+
             CurrentAvatarBrush.ImageSource = image;
             CurrentInitial.Visibility = Visibility.Collapsed;
+            _avatarUserId = userId;
         }
 
         // ── 列表 ──────────────────────────────────────────────────────
