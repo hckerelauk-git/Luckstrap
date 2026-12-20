@@ -1932,4 +1932,863 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   <data name="Menu.UnsavedIndicator" xml:space="preserve">
     <value>未保存の変更</value>
   </data>
+  <data name="Menu.Behaviour.ProcessPriority.AboveNormal" xml:space="preserve">
+    <value>通常より上</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.BelowNormal" xml:space="preserve">
+    <value>通常より下</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Description" xml:space="preserve">
+    <value>Roblox プロセスの優先度を設定します。</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Idle" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Normal" xml:space="preserve">
+    <value>通常</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Title" xml:space="preserve">
+    <value>プロセスの優先度</value>
+  </data>
+  <data name="Menu.Behaviour.ShowFriends.Description" xml:space="preserve">
+    <value>サイドバーにフレンドリストを表示します</value>
+  </data>
+  <data name="Menu.Behaviour.ShowFriends.Title" xml:space="preserve">
+    <value>フレンドリスト</value>
+  </data>
+  <data name="Menu.Integrations.BrowserLaunch.Description" xml:space="preserve">
+    <value>オンにしている間、ブラウザの Play ボタンは Luckstrap を経由して起動するため、FastFlags と Mod が適用されます。オフにすると Roblox 標準の起動に戻ります。</value>
+  </data>
+  <data name="Menu.Integrations.BrowserLaunch.Title" xml:space="preserve">
+    <value>ブラウザからの起動リンクを処理する</value>
+  </data>
+  <data name="Nav_Friends" xml:space="preserve">
+    <value>フレンド</value>
+  </data>
+  <data name="Friends_Title" xml:space="preserve">
+    <value>フレンド</value>
+  </data>
+  <data name="Friends_Help" xml:space="preserve">
+    <value>現在ログイン中のアカウントのフレンドです。参加ボタンは Luckstrap 経由でゲームを起動します。</value>
+  </data>
+  <data name="Friends_Loading" xml:space="preserve">
+    <value>読み込み中</value>
+  </data>
+  <data name="Friends_Empty" xml:space="preserve">
+    <value>表示できるフレンドがいません</value>
+  </data>
+  <data name="Friends_NotLoggedIn" xml:space="preserve">
+    <value>Roblox アプリまたは Web サイトでログインしていません</value>
+  </data>
+  <data name="Friends_LoadFailed" xml:space="preserve">
+    <value>フレンドリストを読み込めませんでした</value>
+  </data>
+  <data name="Friends_Count" xml:space="preserve">
+    <value>フレンド {0} 人、ゲーム内 {1} 人</value>
+  </data>
+  <data name="Friends_Join" xml:space="preserve">
+    <value>参加</value>
+  </data>
+  <data name="Friends_JoinTitle" xml:space="preserve">
+    <value>参加</value>
+  </data>
+  <data name="Friends_Joining" xml:space="preserve">
+    <value>{0} さんのゲームを起動中</value>
+  </data>
+  <data name="Friends_JoinFailed" xml:space="preserve">
+    <value>ゲームを起動できませんでした</value>
+  </data>
+  <data name="Friends_Status_Offline" xml:space="preserve">
+    <value>オフライン</value>
+  </data>
+  <data name="Friends_Status_Online" xml:space="preserve">
+    <value>オンライン</value>
+  </data>
+  <data name="Friends_Status_InGame" xml:space="preserve">
+    <value>{0} をプレイ中</value>
+  </data>
+  <data name="Friends_Status_Studio" xml:space="preserve">
+    <value>Studio で作業中</value>
+  </data>
+  <data name="Friends_LoadFailed_Detail" xml:space="preserve">
+    <value>フレンドリストの取得に失敗: {0}</value>
+  </data>
+  <data name="Friends_Status_Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="Friends_Retry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="Friends_Group_InGame" xml:space="preserve">
+    <value>ゲーム中</value>
+  </data>
+  <data name="Friends_Group_Studio" xml:space="preserve">
+    <value>Studio で作業中</value>
+  </data>
+  <data name="Friends_Group_Online" xml:space="preserve">
+    <value>オンライン</value>
+  </data>
+  <data name="Friends_Group_Offline" xml:space="preserve">
+    <value>オフライン</value>
+  </data>
+  <data name="Friends_Group_Unknown" xml:space="preserve">
+    <value>ステータス取得不可</value>
+  </data>
+  <data name="Friends_Sort_Status" xml:space="preserve">
+    <value>ステータス順</value>
+  </data>
+  <data name="Friends_Sort_NameAsc" xml:space="preserve">
+    <value>名前 A-Z</value>
+  </data>
+  <data name="Friends_Sort_NameDesc" xml:space="preserve">
+    <value>名前 Z-A</value>
+  </data>
+  <data name="Friends_PresenceFailed" xml:space="preserve">
+    <value>オンライン状態を取得できないため、オンラインとオフラインのみ表示しています</value>
+  </data>
+  <data name="Hub_Title" xml:space="preserve">
+    <value>Luckstrap ゲーム</value>
+  </data>
+  <data name="Accounts_SwitchInvalid_Title" xml:space="preserve">
+    <value>切り替えできません</value>
+  </data>
+  <data name="Accounts_SwitchInvalid_Message" xml:space="preserve">
+    <value>このアカウントに保存されたログイン情報を読み込めません。別の Windows ユーザーで保存されたか、破損している可能性があります。</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Theme_Midnight" xml:space="preserve">
+    <value>ミッドナイト</value>
+  </data>
+  <data name="Theme_Forest" xml:space="preserve">
+    <value>フォレスト</value>
+  </data>
+  <data name="Theme_Violet" xml:space="preserve">
+    <value>バイオレット</value>
+  </data>
+  <data name="Theme_Amber" xml:space="preserve">
+    <value>アンバー</value>
+  </data>
+  <data name="Theme_Paper" xml:space="preserve">
+    <value>ペーパー</value>
+  </data>
+  <data name="Accounts_CurrentLogin" xml:space="preserve">
+    <value>ログイン中</value>
+  </data>
+  <data name="Dlg_001" xml:space="preserve">
+    <value>ログインしていません</value>
+  </data>
+  <data name="Dlg_002" xml:space="preserve">
+    <value>アカウントを切り替え</value>
+  </data>
+  <data name="Dlg_003" xml:space="preserve">
+    <value>アカウントを読み込めません</value>
+  </data>
+  <data name="Dlg_004" xml:space="preserve">
+    <value>保存: </value>
+  </data>
+  <data name="Dlg_005" xml:space="preserve">
+    <value>ログイン情報が見つかりません</value>
+  </data>
+  <data name="Dlg_006" xml:space="preserve">
+    <value>すでに保存されています</value>
+  </data>
+  <data name="Dlg_007" xml:space="preserve">
+    <value>現在ログイン中のアカウントはすでにリストにあります。</value>
+  </data>
+  <data name="Dlg_008" xml:space="preserve">
+    <value>アカウント情報を取得中...</value>
+  </data>
+  <data name="Dlg_009" xml:space="preserve">
+    <value>保存しましたが、アカウントを特定できませんでした</value>
+  </data>
+  <data name="Dlg_010" xml:space="preserve">
+    <value>アカウント情報を取得できませんでした。認証情報の有効期限が切れているか、ネットワークが利用できない可能性があります。一時的な名前で保存したので、後から名前を変更できます。</value>
+  </data>
+  <data name="Dlg_011" xml:space="preserve">
+    <value>保存しました</value>
+  </data>
+  <data name="Dlg_012" xml:space="preserve">
+    <value>先に1つ選択してください</value>
+  </data>
+  <data name="Dlg_013" xml:space="preserve">
+    <value>左のリストから切り替え先のアカウントを選択してください。</value>
+  </data>
+  <data name="Dlg_014" xml:space="preserve">
+    <value>Roblox がまだ実行中です</value>
+  </data>
+  <data name="Dlg_015" xml:space="preserve">
+    <value>アカウントを切り替える前に、Roblox を完全に終了してください。</value>
+  </data>
+  <data name="Dlg_016" xml:space="preserve">
+    <value>初回の切り替え時に、現在のログイン情報が RobloxCookies.dat.luckstrap-bak にバックアップされます。</value>
+  </data>
+  <data name="Dlg_017" xml:space="preserve">
+    <value>アカウントを切り替え</value>
+  </data>
+  <data name="Dlg_018" xml:space="preserve">
+    <value>切り替えました</value>
+  </data>
+  <data name="Dlg_019" xml:space="preserve">
+    <value>左のリストから上書きするアカウントを選択してください。</value>
+  </data>
+  <data name="Dlg_020" xml:space="preserve">
+    <value>現在利用できるログイン情報がありません。先にゲームに一度ログインしてください。</value>
+  </data>
+  <data name="Dlg_021" xml:space="preserve">
+    <value>上書きする必要がありません</value>
+  </data>
+  <data name="Dlg_022" xml:space="preserve">
+    <value>このアカウントに保存されている認証情報は、現在のログイン情報と同一です。</value>
+  </data>
+  <data name="Dlg_023" xml:space="preserve">
+    <value>上書きすると、この項目は現在ログイン中のアカウントに置き換わり、以前の認証情報は破棄されます。</value>
+  </data>
+  <data name="Dlg_024" xml:space="preserve">
+    <value>項目を上書き</value>
+  </data>
+  <data name="Dlg_025" xml:space="preserve">
+    <value>更新中...</value>
+  </data>
+  <data name="Dlg_026" xml:space="preserve">
+    <value>上書きしました</value>
+  </data>
+  <data name="Dlg_027" xml:space="preserve">
+    <value>左のリストから名前を変更するアカウントを選択してください。</value>
+  </data>
+  <data name="Dlg_028" xml:space="preserve">
+    <value>名前は空にできません</value>
+  </data>
+  <data name="Dlg_029" xml:space="preserve">
+    <value>先に名前を入力してください。</value>
+  </data>
+  <data name="Dlg_030" xml:space="preserve">
+    <value>名前を変更しました</value>
+  </data>
+  <data name="Dlg_031" xml:space="preserve">
+    <value>左のリストから削除するアカウントを選択してください。</value>
+  </data>
+  <data name="Dlg_032" xml:space="preserve">
+    <value>項目を削除</value>
+  </data>
+  <data name="Dlg_033" xml:space="preserve">
+    <value>削除しました</value>
+  </data>
+  <data name="Dlg_034" xml:space="preserve">
+    <value>項目をリストから削除しました。</value>
+  </data>
+  <data name="Dlg_035" xml:space="preserve">
+    <value>少々お待ちください</value>
+  </data>
+  <data name="Dlg_036" xml:space="preserve">
+    <value>問題が発生しました</value>
+  </data>
+  <data name="Dlg_037" xml:space="preserve">
+    <value>読み込めませんでした</value>
+  </data>
+  <data name="Dlg_038" xml:space="preserve">
+    <value>新しいプロファイル</value>
+  </data>
+  <data name="Dlg_039" xml:space="preserve">
+    <value>作成しました</value>
+  </data>
+  <data name="Dlg_040" xml:space="preserve">
+    <value>右側にフラグ名と値を入力し、「変更を保存」をクリックしてください。</value>
+  </data>
+  <data name="Dlg_041" xml:space="preserve">
+    <value>現在 FastFlags がありません</value>
+  </data>
+  <data name="Dlg_042" xml:space="preserve">
+    <value>ClientAppSettings.json が空です。先に FastFlags ページで設定してください。</value>
+  </data>
+  <data name="Dlg_043" xml:space="preserve">
+    <value>現在の ClientAppSettings.json から</value>
+  </data>
+  <data name="Dlg_044" xml:space="preserve">
+    <value>保存しました</value>
+  </data>
+  <data name="Dlg_045" xml:space="preserve">
+    <value>プロファイルが選択されていません</value>
+  </data>
+  <data name="Dlg_046" xml:space="preserve">
+    <value>先に左側のプロファイルをクリックしてください。</value>
+  </data>
+  <data name="Dlg_047" xml:space="preserve">
+    <value>先にプロファイル名を入力してください。</value>
+  </data>
+  <data name="Dlg_048" xml:space="preserve">
+    <value>その名前はすでに使われています</value>
+  </data>
+  <data name="Dlg_049" xml:space="preserve">
+    <value>保存しました</value>
+  </data>
+  <data name="Dlg_050" xml:space="preserve">
+    <value>プロファイルを削除</value>
+  </data>
+  <data name="Dlg_051" xml:space="preserve">
+    <value>プロファイルをリストから削除しました。</value>
+  </data>
+  <data name="Dlg_052" xml:space="preserve">
+    <value>行が選択されていません</value>
+  </data>
+  <data name="Dlg_053" xml:space="preserve">
+    <value>削除する行を選択してください。Ctrl キーを押しながら選択すると複数選べます。</value>
+  </data>
+  <data name="Dlg_054" xml:space="preserve">
+    <value>FastFlags ファイルを選択</value>
+  </data>
+  <data name="Dlg_055" xml:space="preserve">
+    <value>JSON ファイル (*.json)|*.json|すべてのファイル (*.*)|*.*</value>
+  </data>
+  <data name="Dlg_056" xml:space="preserve">
+    <value>読み込める内容がありません</value>
+  </data>
+  <data name="Dlg_057" xml:space="preserve">
+    <value>このファイルには FastFlags が見つかりませんでした。空か、対応していない形式の可能性があります。</value>
+  </data>
+  <data name="Dlg_058" xml:space="preserve">
+    <value>インポートしました</value>
+  </data>
+  <data name="Dlg_059" xml:space="preserve">
+    <value>このプロファイルは空です</value>
+  </data>
+  <data name="Dlg_060" xml:space="preserve">
+    <value>空のプロファイルをエクスポートしても意味がありません。先にフラグを追加してください。</value>
+  </data>
+  <data name="Dlg_061" xml:space="preserve">
+    <value>FastFlags をエクスポート</value>
+  </data>
+  <data name="Dlg_062" xml:space="preserve">
+    <value>JSON ファイル (*.json)|*.json</value>
+  </data>
+  <data name="Dlg_063" xml:space="preserve">
+    <value>エクスポートしました</value>
+  </data>
+  <data name="Dlg_064" xml:space="preserve">
+    <value>空のプロファイルを適用すると現在の FastFlags がすべて消去されるため、ブロックしました。</value>
+  </data>
+  <data name="Dlg_065" xml:space="preserve">
+    <value>反映するにはゲームを再起動してください。</value>
+  </data>
+  <data name="Dlg_066" xml:space="preserve">
+    <value>プロファイルを適用</value>
+  </data>
+  <data name="Dlg_067" xml:space="preserve">
+    <value>適用しました</value>
+  </data>
+  <data name="Dlg_068" xml:space="preserve">
+    <value>低スペック向け</value>
+  </data>
+  <data name="Dlg_069" xml:space="preserve">
+    <value>競技向け低遅延</value>
+  </data>
+  <data name="Dlg_070" xml:space="preserve">
+    <value>内蔵 GPU や古い PC 向けです。影とポストプロセスをオフにし、テクスチャを低に設定します。フレームレート上限は変更しません。</value>
+  </data>
+  <data name="Dlg_071" xml:space="preserve">
+    <value>バランス</value>
+  </data>
+  <data name="Dlg_072" xml:space="preserve">
+    <value>フレームレート上限のみを設定し、その他の画質設定は変更しません。</value>
+  </data>
+  <data name="Dlg_073" xml:space="preserve">
+    <value>高画質</value>
+  </data>
+  <data name="Dlg_074" xml:space="preserve">
+    <value>専用 GPU でのスクリーンショット向けです。影とテクスチャを最高に設定し、MSAA をオンにします。</value>
+  </data>
+  <data name="Dlg_075" xml:space="preserve">
+    <value>対戦向けです。高フレームレート、低画質、影オフ、隅に FPS カウンターを表示します。</value>
+  </data>
+  <data name="Dlg_076" xml:space="preserve">
+    <value>入力を認識できませんでした</value>
+  </data>
+  <data name="Dlg_077" xml:space="preserve">
+    <value>Place ID、または /games/&lt;number&gt; を含むリンクを入力してください。</value>
+  </data>
+  <data name="Dlg_078" xml:space="preserve">
+    <value>すでにお気に入りに追加されています</value>
+  </data>
+  <data name="Dlg_079" xml:space="preserve">
+    <value>ゲーム情報を取得中</value>
+  </data>
+  <data name="Dlg_080" xml:space="preserve">
+    <value>初回追加時は名前とアイコンを取得します。少々お待ちください。</value>
+  </data>
+  <data name="Dlg_081" xml:space="preserve">
+    <value>追加しましたが、ゲーム情報を取得できませんでした</value>
+  </data>
+  <data name="Dlg_082" xml:space="preserve">
+    <value>ネットワークの問題か、そのプレイスが存在しない可能性があります。起動には影響しません。</value>
+  </data>
+  <data name="Dlg_083" xml:space="preserve">
+    <value>お気に入りに追加しました</value>
+  </data>
+  <data name="Dlg_084" xml:space="preserve">
+    <value>追加できませんでした</value>
+  </data>
+  <data name="Dlg_085" xml:space="preserve">
+    <value>クライアントを起動しました</value>
+  </data>
+  <data name="Dlg_086" xml:space="preserve">
+    <value>起動できませんでした</value>
+  </data>
+  <data name="Dlg_087" xml:space="preserve">
+    <value>削除しました</value>
+  </data>
+  <data name="Dlg_088" xml:space="preserve">
+    <value>手動で入力</value>
+  </data>
+  <data name="Dlg_089" xml:space="preserve">
+    <value>場所が選択されていません</value>
+  </data>
+  <data name="Dlg_090" xml:space="preserve">
+    <value>デスクトップとスタートメニューの少なくとも一方にチェックを入れてください。</value>
+  </data>
+  <data name="Dlg_091" xml:space="preserve">
+    <value>作成できませんでした</value>
+  </data>
+  <data name="Dlg_092" xml:space="preserve">
+    <value>ショートカットを作成しました</value>
+  </data>
+  <data name="Dlg_093" xml:space="preserve">
+    <value>作成して起動しました</value>
+  </data>
+  <data name="Dlg_094" xml:space="preserve">
+    <value>ショートカットは作成しましたが、起動に失敗しました</value>
+  </data>
+  <data name="Dlg_095" xml:space="preserve">
+    <value>先にゲームを入力してください</value>
+  </data>
+  <data name="Dlg_096" xml:space="preserve">
+    <value>ショートカットを削除するには、どのゲームのものかを指定する必要があります。</value>
+  </data>
+  <data name="Dlg_097" xml:space="preserve">
+    <value>見つかりません</value>
+  </data>
+  <data name="Dlg_098" xml:space="preserve">
+    <value>削除しました</value>
+  </data>
+  <data name="Dlg_099" xml:space="preserve">
+    <value>ログフォルダはまだありません。先にクライアントを一度起動してください。</value>
+  </data>
+  <data name="Dlg_100" xml:space="preserve">
+    <value>このフォルダには .log ファイルがありません。</value>
+  </data>
+  <data name="Dlg_101" xml:space="preserve">
+    <value>ログフォルダを読み込めませんでした: </value>
+  </data>
+  <data name="Dlg_102" xml:space="preserve">
+    <value>ファイルを読み込めませんでした: </value>
+  </data>
+  <data name="Dlg_103" xml:space="preserve">
+    <value>フォルダを開けませんでした</value>
+  </data>
+  <data name="Dlg_104" xml:space="preserve">
+    <value>先にログファイルを選択してください。</value>
+  </data>
+  <data name="Dlg_105" xml:space="preserve">
+    <value>内容がありません</value>
+  </data>
+  <data name="Dlg_106" xml:space="preserve">
+    <value>ログ ファイル (*.log)|*.log|テキスト ファイル (*.txt)|*.txt</value>
+  </data>
+  <data name="Dlg_107" xml:space="preserve">
+    <value>保存できませんでした</value>
+  </data>
+  <data name="Dlg_108" xml:space="preserve">
+    <value>Roblox ウェブサイト</value>
+  </data>
+  <data name="Dlg_109" xml:space="preserve">
+    <value>クライアント デプロイ（メイン）</value>
+  </data>
+  <data name="Dlg_110" xml:space="preserve">
+    <value>クライアント デプロイ（予備）</value>
+  </data>
+  <data name="Dlg_111" xml:space="preserve">
+    <value>ゲーム情報</value>
+  </data>
+  <data name="Dlg_112" xml:space="preserve">
+    <value>ゲームサムネイル</value>
+  </data>
+  <data name="Dlg_113" xml:space="preserve">
+    <value>Place ID 検索</value>
+  </data>
+  <data name="Dlg_114" xml:space="preserve">
+    <value>ユーザー情報</value>
+  </data>
+  <data name="Dlg_115" xml:space="preserve">
+    <value>サーバーの場所</value>
+  </data>
+  <data name="Dlg_116" xml:space="preserve">
+    <value>テスト中</value>
+  </data>
+  <data name="Dlg_117" xml:space="preserve">
+    <value>接続中</value>
+  </data>
+  <data name="Dlg_118" xml:space="preserve">
+    <value>すべて成功</value>
+  </data>
+  <data name="Dlg_119" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="Dlg_120" xml:space="preserve">
+    <value>クリップボードにコピーしました。</value>
+  </data>
+  <data name="Dlg_121" xml:space="preserve">
+    <value>コピーできませんでした</value>
+  </data>
+  <data name="Dlg_122" xml:space="preserve">
+    <value>起動中です。ウィンドウが表示されるまで数秒かかる場合があります。</value>
+  </data>
+  <data name="Dlg_123" xml:space="preserve">
+    <value>開けませんでした</value>
+  </data>
+  <data name="Dlg_124" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Dlg_125" xml:space="preserve">
+    <value>予約済み</value>
+  </data>
+  <data name="Dlg_126" xml:space="preserve">
+    <value>パブリック</value>
+  </data>
+  <data name="Dlg_127" xml:space="preserve">
+    <value>消去すると元に戻せません。続けますか？</value>
+  </data>
+  <data name="Dlg_128" xml:space="preserve">
+    <value>最近プレイした履歴を消去</value>
+  </data>
+  <data name="Dlg_129" xml:space="preserve">
+    <value>地域リストを読み込めませんでした。「すべてのサーバー」から地域を選択できます。</value>
+  </data>
+  <data name="Dlg_130" xml:space="preserve">
+    <value>地域リストを取得できません</value>
+  </data>
+  <data name="Dlg_131" xml:space="preserve">
+    <value>データセンター一覧を取得できませんでした。「すべてのサーバー」で手動でサーバーを選択してください。</value>
+  </data>
+  <data name="Dlg_132" xml:space="preserve">
+    <value>Place ID を入力し、地域を選択してください。</value>
+  </data>
+  <data name="Dlg_133" xml:space="preserve">
+    <value>地域リストを読み込めませんでした。「すべてのサーバー」は引き続き利用できます。</value>
+  </data>
+  <data name="Dlg_134" xml:space="preserve">
+    <value>先に地域を選択してください</value>
+  </data>
+  <data name="Dlg_135" xml:space="preserve">
+    <value>上のドロップダウンから選択してください。</value>
+  </data>
+  <data name="Dlg_136" xml:space="preserve">
+    <value>検索中</value>
+  </data>
+  <data name="Dlg_137" xml:space="preserve">
+    <value>照会中</value>
+  </data>
+  <data name="Dlg_138" xml:space="preserve">
+    <value>先にサーバー一覧を取得し、その後1台ずつ地域を照会します。100 台でおよそ 10 秒かかります。</value>
+  </data>
+  <data name="Dlg_139" xml:space="preserve">
+    <value>サーバーが見つかりません</value>
+  </data>
+  <data name="Dlg_140" xml:space="preserve">
+    <value>このプレイスには公開サーバーがないか、API が利用できない可能性があります。</value>
+  </data>
+  <data name="Dlg_141" xml:space="preserve">
+    <value>サーバーが見つかりませんでした。</value>
+  </data>
+  <data name="Dlg_142" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="Dlg_143" xml:space="preserve">
+    <value>地域データを取得できませんでした。ログインしていないか、API が利用できない可能性があります。サーバーへの参加は可能です。</value>
+  </data>
+  <data name="Dlg_144" xml:space="preserve">
+    <value>照会に失敗しました</value>
+  </data>
+  <data name="Dlg_145" xml:space="preserve">
+    <value>スキャン中...</value>
+  </data>
+  <data name="Dlg_146" xml:space="preserve">
+    <value>使用中（Player + Studio）</value>
+  </data>
+  <data name="Dlg_147" xml:space="preserve">
+    <value>使用中（Player）</value>
+  </data>
+  <data name="Dlg_148" xml:space="preserve">
+    <value>使用中（Studio）</value>
+  </data>
+  <data name="Dlg_149" xml:space="preserve">
+    <value>バージョンパッケージが見つかりません</value>
+  </data>
+  <data name="Dlg_150" xml:space="preserve">
+    <value>何も選択されていません</value>
+  </data>
+  <data name="Dlg_151" xml:space="preserve">
+    <value>削除するバージョンにチェックを入れてください。使用中のバージョンは削除できません。</value>
+  </data>
+  <data name="Dlg_152" xml:space="preserve">
+    <value>削除の確認</value>
+  </data>
+  <data name="Dlg_153" xml:space="preserve">
+    <value>削除中</value>
+  </data>
+  <data name="Dlg_154" xml:space="preserve">
+    <value>ウィンドウを閉じないでください。完了するとリストが更新されます。</value>
+  </data>
+  <data name="Dlg_155" xml:space="preserve">
+    <value>完了しました</value>
+  </data>
+  <data name="Dlg_156" xml:space="preserve">
+    <value>一部完了</value>
+  </data>
+  <data name="DlgF_SavedNoLogin" xml:space="preserve">
+    <value>{0} 件保存 · ログイン情報を検出できません</value>
+  </data>
+  <data name="DlgF_SavedCount" xml:space="preserve">
+    <value>{0} 件保存しました</value>
+  </data>
+  <data name="DlgF_CookieMissing" xml:space="preserve">
+    <value>{0} が見つかりませんでした。先にゲームに一度ログインしてから、もう一度お試しください。</value>
+  </data>
+  <data name="DlgF_AccountN" xml:space="preserve">
+    <value>アカウント {0}</value>
+  </data>
+  <data name="DlgF_Switched" xml:space="preserve">
+    <value>現在のログイン情報を「{0}」に切り替えました。ゲームでログアウトと表示される場合は認証情報の有効期限が切れています。再度ログインしてから、この項目を上書きしてください。</value>
+  </data>
+  <data name="DlgF_Overwritten" xml:space="preserve">
+    <value>「{0}」を現在のアカウントで上書きしました。</value>
+  </data>
+  <data name="DlgF_Renamed" xml:space="preserve">
+    <value>メモ名を「{0}」に変更しました。</value>
+  </data>
+  <data name="DlgF_ProfileMeta" xml:space="preserve">
+    <value>{0} 件のフラグ · {1:MM-dd HH:mm}</value>
+  </data>
+  <data name="DlgF_ProfileList" xml:space="preserve">
+    <value>プロファイル ({0})</value>
+  </data>
+  <data name="DlgF_ConfigName" xml:space="preserve">
+    <value>現在の設定 {0:MM-dd HH-mm}</value>
+  </data>
+  <data name="DlgF_SnapshotSaved" xml:space="preserve">
+    <value>現在の {0} 件のフラグを「{1}」として保存しました。</value>
+  </data>
+  <data name="DlgF_NameTaken" xml:space="preserve">
+    <value>「{0}」という名前のプロファイルはすでに存在します。別の名前を入力してください。</value>
+  </data>
+  <data name="DlgF_SavedDetail" xml:space="preserve">
+    <value>「{0}」、{1} 件のフラグ。</value>
+  </data>
+  <data name="DlgF_Imported" xml:space="preserve">
+    <value>「{0}」をインポートしました（{1} 件のフラグ）。まだ適用されていません。</value>
+  </data>
+  <data name="DlgF_Exported" xml:space="preserve">
+    <value>{0} 件のフラグを {1} に書き出しました。</value>
+  </data>
+  <data name="DlgF_Applied" xml:space="preserve">
+    <value>「{0}」を適用しました（{1} 件のフラグ）。次回の起動から反映されます。</value>
+  </data>
+  <data name="DlgF_AlreadyFavorite" xml:space="preserve">
+    <value>PlaceId {0} はすでにリストにあります。</value>
+  </data>
+  <data name="DlgF_ShortcutMissing" xml:space="preserve">
+    <value>デスクトップとスタートメニューに {0}.lnk が見つかりません。</value>
+  </data>
+  <data name="DlgF_ShortcutDeleted" xml:space="preserve">
+    <value>{1}.lnk を {0} 個削除しました。</value>
+  </data>
+  <data name="DlgF_NoSearchHit" xml:space="preserve">
+    <value>{0} を含む行は見つかりませんでした。</value>
+  </data>
+  <data name="DlgF_TestingCount" xml:space="preserve">
+    <value>全 {0} 項目を1つずつ確認します。</value>
+  </data>
+  <data name="DlgF_Timeout" xml:space="preserve">
+    <value>タイムアウト（{0} ms 応答なし）</value>
+  </data>
+  <data name="DlgF_AllPassed" xml:space="preserve">
+    <value>{0} 項目すべて成功しました。ネットワークに問題はありません。</value>
+  </data>
+  <data name="DlgF_SomeFailed" xml:space="preserve">
+    <value>{0} 件失敗</value>
+  </data>
+  <data name="DlgF_FailedDetail" xml:space="preserve">
+    <value>{0} 件成功、{1} 件失敗。失敗した行には ✗ が付いています。</value>
+  </data>
+  <data name="DlgF_ReportTitle" xml:space="preserve">
+    <value>Luckstrap ネットワーク診断 {0:yyyy-MM-dd HH:mm:ss}</value>
+  </data>
+  <data name="DlgF_PlayedHours" xml:space="preserve">
+    <value>{0} 時間 {1} 分</value>
+  </data>
+  <data name="DlgF_PlayedMinutes" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="DlgF_RegionSearching" xml:space="preserve">
+    <value>{0} · サーバー一覧を取得して地域を照会中。最初に見つかったサーバーに参加します。</value>
+  </data>
+  <data name="DlgF_RegionProgress" xml:space="preserve">
+    <value>{0} · 確認済み {1}/{2}</value>
+  </data>
+  <data name="DlgF_RegionEmpty" xml:space="preserve">
+    <value>このゲームには現在 {0} の公開サーバーがありません。別の地域を選ぶか、「すべてのサーバー」から選択してください。</value>
+  </data>
+  <data name="DlgF_RegionNoServer" xml:space="preserve">
+    <value>{0} に参加できるサーバーがありません。</value>
+  </data>
+  <data name="DlgF_ServerCount" xml:space="preserve">
+    <value>{0} 台のサーバーが見つかりました</value>
+  </data>
+  <data name="DlgF_RegionKnown" xml:space="preserve">
+    <value>{0} 台のサーバーの地域を特定しました。</value>
+  </data>
+  <data name="DlgF_LastModified" xml:space="preserve">
+    <value>最終更新 {0:yyyy-MM-dd HH:mm}</value>
+  </data>
+  <data name="DlgF_VersionSummary" xml:space="preserve">
+    <value>全 {0} バージョン、合計 {1}、削除可能 {2}</value>
+  </data>
+  <data name="DlgF_DeletedSummary" xml:space="preserve">
+    <value>{0} 個のバージョンを削除し、{1} を解放しました。</value>
+  </data>
+  <data name="DlgF_DeletePartial" xml:space="preserve">
+    <value>{0} 件削除、{1} 件失敗（使用中の可能性があります）。詳細はログを確認してください。</value>
+  </data>
+  <data name="Account_Tooltip" xml:space="preserve">
+    <value>{0} (@{1})
+クリックしてアカウントを切り替え</value>
+  </data>
+  <data name="DlgF_SwitchConfirm" xml:space="preserve">
+    <value>「{0}」に切り替えますか？
+
+現在のログイン情報は置き換えられ、次回の起動からこのアカウントが使われます。
+
+{1}</value>
+  </data>
+  <data name="DlgF_OverwriteConfirm" xml:space="preserve">
+    <value>「{0}」を現在の認証情報で上書きしますか？
+
+{1}</value>
+  </data>
+  <data name="DlgF_DeleteConfirm" xml:space="preserve">
+    <value>「{0}」をリストから削除しますか？
+
+削除されるのは保存された項目のみです。ログイン状態やゲーム内のアカウントには影響しません。</value>
+  </data>
+  <data name="DlgF_ProfileDeleteConfirm" xml:space="preserve">
+    <value>「{0}」を削除しますか？
+
+このプロファイルのみを削除します。使用中の ClientAppSettings.json は変更されません。</value>
+  </data>
+  <data name="DlgF_ApplyConfirm" xml:space="preserve">
+    <value>「{0}」をこの PC に適用しますか？
+
+現在の {1} 件の FastFlags は {2} 件に置き換えられ、元に戻すことはできません。
+
+{3}</value>
+  </data>
+  <data name="Log_FileTooLarge" xml:space="preserve">
+    <value>（ファイルが大きいため、最後の 4 MB のみ表示しています）</value>
+  </data>
+  <data name="DlgF_DeleteVersionsConfirm" xml:space="preserve">
+    <value>この {0} 個のバージョンパッケージを削除しますか？{1} を解放できます。
+
+{2}
+
+後でゲームがそのバージョンを必要とした場合、クライアントが再ダウンロードします。</value>
+  </data>
+  <data name="Shortcut_AddToShortcut" xml:space="preserve">
+    <value>ショートカットに追加</value>
+  </data>
+  <data name="Shortcut_Creating" xml:space="preserve">
+    <value>ショートカットを作成中</value>
+  </data>
+  <data name="Hub_Games_Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Studio_Help" xml:space="preserve">
+    <value>ここから Roblox Studio を起動できます。まだインストールされていない場合は、Luckstrap のフォルダにダウンロードされます。</value>
+  </data>
+  <data name="Studio_Missing_Installable" xml:space="preserve">
+    <value>Roblox Studio がインストールされていません。下のフォルダへダウンロードされます。</value>
+  </data>
+  <data name="Studio_Launch" xml:space="preserve">
+    <value>Studio を起動</value>
+  </data>
+  <data name="Studio_OpenFolder" xml:space="preserve">
+    <value>フォルダを開く</value>
+  </data>
+  <data name="Studio_Installed" xml:space="preserve">
+    <value>Roblox Studio はインストール済みです</value>
+  </data>
+  <data name="Studio_Missing" xml:space="preserve">
+    <value>Roblox Studio がインストールされていません</value>
+  </data>
+  <data name="Studio_Options" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="Studio_CheckUpdates" xml:space="preserve">
+    <value>起動前に更新を確認する</value>
+  </data>
+  <data name="Studio_CheckUpdates_Description" xml:space="preserve">
+    <value>オフにすると、インストール済みのバージョンを直接起動します。更新確認と Mod の適用をスキップします。</value>
+  </data>
+  <data name="Studio_Launched" xml:space="preserve">
+    <value>Studio を起動中</value>
+  </data>
+  <data name="Studio_LaunchFailed" xml:space="preserve">
+    <value>Studio を起動できませんでした</value>
+  </data>
+  <data name="Studio_FolderFailed" xml:space="preserve">
+    <value>フォルダを開けませんでした</value>
+  </data>
+  <data name="Studio_Install" xml:space="preserve">
+    <value>Studio をインストール</value>
+  </data>
+  <data name="LaunchMenu_InstallRobloxStudio" xml:space="preserve">
+    <value>Roblox Studio をインストール</value>
+  </data>
+  <data name="LaunchMenu_InstallRobloxStudio_Description" xml:space="preserve">
+    <value>Luckstrap の Versions フォルダにダウンロードされます。</value>
+  </data>
+  <data name="Studio_LocalFile" xml:space="preserve">
+    <value>ローカルファイル</value>
+  </data>
+  <data name="Studio_LocalFile_Header" xml:space="preserve">
+    <value>ローカルのプレースファイル</value>
+  </data>
+  <data name="Studio_LocalFile_Description" xml:space="preserve">
+    <value>.rbxl または .rbxlx ファイルを選んで Studio で開くか、デスクトップにショートカットを作成します。</value>
+  </data>
+  <data name="Studio_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Studio_CreateShortcut" xml:space="preserve">
+    <value>ショートカットを作成</value>
+  </data>
+  <data name="Studio_PickFile" xml:space="preserve">
+    <value>プレースファイルを選択</value>
+  </data>
+  <data name="Studio_ShortcutCreated" xml:space="preserve">
+    <value>ショートカットを作成しました</value>
+  </data>
+  <data name="Studio_ShortcutExists" xml:space="preserve">
+    <value>ショートカットはすでに存在します</value>
+  </data>
+  <data name="Studio_ShortcutFailed" xml:space="preserve">
+    <value>ショートカットを作成できませんでした</value>
+  </data>
 </root>

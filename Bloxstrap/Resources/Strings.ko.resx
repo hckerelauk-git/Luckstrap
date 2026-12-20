@@ -1919,4 +1919,863 @@ Roblox의 파일을 사용 중인 프로그램을 모두 종료하고, 다시 �
   <data name="Menu.UnsavedIndicator" xml:space="preserve">
     <value>저장되지 않은 변경 사항</value>
   </data>
+  <data name="Menu.Behaviour.ProcessPriority.AboveNormal" xml:space="preserve">
+    <value>보통 이상</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.BelowNormal" xml:space="preserve">
+    <value>보통 이하</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Description" xml:space="preserve">
+    <value>Roblox 프로세스의 우선 순위를 설정합니다.</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.High" xml:space="preserve">
+    <value>높음</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Idle" xml:space="preserve">
+    <value>낮음</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Normal" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Title" xml:space="preserve">
+    <value>프로세스 우선 순위</value>
+  </data>
+  <data name="Menu.Behaviour.ShowFriends.Description" xml:space="preserve">
+    <value>사이드바에 친구 목록을 표시합니다</value>
+  </data>
+  <data name="Menu.Behaviour.ShowFriends.Title" xml:space="preserve">
+    <value>친구 목록</value>
+  </data>
+  <data name="Menu.Integrations.BrowserLaunch.Description" xml:space="preserve">
+    <value>켜져 있는 동안 브라우저의 Play 버튼은 Luckstrap을 거쳐 실행되므로 FastFlags와 모드가 적용됩니다. 끄면 Roblox 기본 실행으로 돌아갑니다.</value>
+  </data>
+  <data name="Menu.Integrations.BrowserLaunch.Title" xml:space="preserve">
+    <value>브라우저 실행 링크 처리</value>
+  </data>
+  <data name="Nav_Friends" xml:space="preserve">
+    <value>친구</value>
+  </data>
+  <data name="Friends_Title" xml:space="preserve">
+    <value>친구</value>
+  </data>
+  <data name="Friends_Help" xml:space="preserve">
+    <value>현재 로그인한 계정의 친구입니다. 참가 버튼은 Luckstrap을 통해 게임을 실행합니다.</value>
+  </data>
+  <data name="Friends_Loading" xml:space="preserve">
+    <value>불러오는 중</value>
+  </data>
+  <data name="Friends_Empty" xml:space="preserve">
+    <value>표시할 친구가 없습니다</value>
+  </data>
+  <data name="Friends_NotLoggedIn" xml:space="preserve">
+    <value>Roblox 앱 또는 웹사이트에 로그인되어 있지 않습니다</value>
+  </data>
+  <data name="Friends_LoadFailed" xml:space="preserve">
+    <value>친구 목록을 불러오지 못했습니다</value>
+  </data>
+  <data name="Friends_Count" xml:space="preserve">
+    <value>친구 {0}명, 게임 중 {1}명</value>
+  </data>
+  <data name="Friends_Join" xml:space="preserve">
+    <value>참가</value>
+  </data>
+  <data name="Friends_JoinTitle" xml:space="preserve">
+    <value>참가</value>
+  </data>
+  <data name="Friends_Joining" xml:space="preserve">
+    <value>{0}님의 게임을 실행 중</value>
+  </data>
+  <data name="Friends_JoinFailed" xml:space="preserve">
+    <value>게임을 실행하지 못했습니다</value>
+  </data>
+  <data name="Friends_Status_Offline" xml:space="preserve">
+    <value>오프라인</value>
+  </data>
+  <data name="Friends_Status_Online" xml:space="preserve">
+    <value>온라인</value>
+  </data>
+  <data name="Friends_Status_InGame" xml:space="preserve">
+    <value>{0} 플레이 중</value>
+  </data>
+  <data name="Friends_Status_Studio" xml:space="preserve">
+    <value>Studio 작업 중</value>
+  </data>
+  <data name="Friends_LoadFailed_Detail" xml:space="preserve">
+    <value>친구 목록 실패: {0}</value>
+  </data>
+  <data name="Friends_Status_Unknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="Friends_Retry" xml:space="preserve">
+    <value>다시 시도</value>
+  </data>
+  <data name="Friends_Group_InGame" xml:space="preserve">
+    <value>게임 중</value>
+  </data>
+  <data name="Friends_Group_Studio" xml:space="preserve">
+    <value>Studio 작업 중</value>
+  </data>
+  <data name="Friends_Group_Online" xml:space="preserve">
+    <value>온라인</value>
+  </data>
+  <data name="Friends_Group_Offline" xml:space="preserve">
+    <value>오프라인</value>
+  </data>
+  <data name="Friends_Group_Unknown" xml:space="preserve">
+    <value>상태 확인 불가</value>
+  </data>
+  <data name="Friends_Sort_Status" xml:space="preserve">
+    <value>상태순</value>
+  </data>
+  <data name="Friends_Sort_NameAsc" xml:space="preserve">
+    <value>이름 A-Z</value>
+  </data>
+  <data name="Friends_Sort_NameDesc" xml:space="preserve">
+    <value>이름 Z-A</value>
+  </data>
+  <data name="Friends_PresenceFailed" xml:space="preserve">
+    <value>온라인 상태를 가져올 수 없어 온라인과 오프라인만 표시합니다</value>
+  </data>
+  <data name="Hub_Title" xml:space="preserve">
+    <value>Luckstrap 게임</value>
+  </data>
+  <data name="Accounts_SwitchInvalid_Title" xml:space="preserve">
+    <value>전환할 수 없음</value>
+  </data>
+  <data name="Accounts_SwitchInvalid_Message" xml:space="preserve">
+    <value>이 계정에 저장된 로그인 정보를 읽을 수 없습니다. 다른 Windows 사용자로 저장했거나 손상되었을 수 있습니다.</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>라이트</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>다크</value>
+  </data>
+  <data name="Theme_Midnight" xml:space="preserve">
+    <value>미드나이트</value>
+  </data>
+  <data name="Theme_Forest" xml:space="preserve">
+    <value>포레스트</value>
+  </data>
+  <data name="Theme_Violet" xml:space="preserve">
+    <value>바이올렛</value>
+  </data>
+  <data name="Theme_Amber" xml:space="preserve">
+    <value>앰버</value>
+  </data>
+  <data name="Theme_Paper" xml:space="preserve">
+    <value>페이퍼</value>
+  </data>
+  <data name="Accounts_CurrentLogin" xml:space="preserve">
+    <value>로그인됨</value>
+  </data>
+  <data name="Dlg_001" xml:space="preserve">
+    <value>로그인되어 있지 않습니다</value>
+  </data>
+  <data name="Dlg_002" xml:space="preserve">
+    <value>계정 전환</value>
+  </data>
+  <data name="Dlg_003" xml:space="preserve">
+    <value>계정을 읽을 수 없음</value>
+  </data>
+  <data name="Dlg_004" xml:space="preserve">
+    <value>저장: </value>
+  </data>
+  <data name="Dlg_005" xml:space="preserve">
+    <value>로그인 정보를 찾을 수 없습니다</value>
+  </data>
+  <data name="Dlg_006" xml:space="preserve">
+    <value>이미 저장되어 있습니다</value>
+  </data>
+  <data name="Dlg_007" xml:space="preserve">
+    <value>현재 로그인한 계정이 이미 목록에 있습니다.</value>
+  </data>
+  <data name="Dlg_008" xml:space="preserve">
+    <value>계정 정보를 가져오는 중...</value>
+  </data>
+  <data name="Dlg_009" xml:space="preserve">
+    <value>저장했지만 계정을 확인하지 못했습니다</value>
+  </data>
+  <data name="Dlg_010" xml:space="preserve">
+    <value>계정 정보를 가져오지 못했습니다. 자격 증명이 만료되었거나 네트워크를 사용할 수 없을 수 있습니다. 임시 이름으로 저장했으니 이름을 변경할 수 있습니다.</value>
+  </data>
+  <data name="Dlg_011" xml:space="preserve">
+    <value>저장했습니다</value>
+  </data>
+  <data name="Dlg_012" xml:space="preserve">
+    <value>먼저 하나를 선택하세요</value>
+  </data>
+  <data name="Dlg_013" xml:space="preserve">
+    <value>왼쪽 목록에서 전환할 계정을 선택하세요.</value>
+  </data>
+  <data name="Dlg_014" xml:space="preserve">
+    <value>Roblox가 아직 실행 중입니다</value>
+  </data>
+  <data name="Dlg_015" xml:space="preserve">
+    <value>계정을 전환하기 전에 Roblox를 완전히 종료하세요.</value>
+  </data>
+  <data name="Dlg_016" xml:space="preserve">
+    <value>처음 전환할 때 현재 로그인 정보가 RobloxCookies.dat.luckstrap-bak에 백업됩니다.</value>
+  </data>
+  <data name="Dlg_017" xml:space="preserve">
+    <value>계정 전환</value>
+  </data>
+  <data name="Dlg_018" xml:space="preserve">
+    <value>전환했습니다</value>
+  </data>
+  <data name="Dlg_019" xml:space="preserve">
+    <value>왼쪽 목록에서 덮어쓸 계정을 선택하세요.</value>
+  </data>
+  <data name="Dlg_020" xml:space="preserve">
+    <value>지금 사용할 수 있는 로그인 정보가 없습니다. 먼저 게임에 한 번 로그인하세요.</value>
+  </data>
+  <data name="Dlg_021" xml:space="preserve">
+    <value>덮어쓸 필요가 없습니다</value>
+  </data>
+  <data name="Dlg_022" xml:space="preserve">
+    <value>이 계정에 저장된 자격 증명이 현재 로그인 정보와 동일합니다.</value>
+  </data>
+  <data name="Dlg_023" xml:space="preserve">
+    <value>덮어쓰면 이 항목이 현재 로그인한 계정으로 바뀌며, 이전 자격 증명은 삭제됩니다.</value>
+  </data>
+  <data name="Dlg_024" xml:space="preserve">
+    <value>항목 덮어쓰기</value>
+  </data>
+  <data name="Dlg_025" xml:space="preserve">
+    <value>업데이트 중...</value>
+  </data>
+  <data name="Dlg_026" xml:space="preserve">
+    <value>덮어썼습니다</value>
+  </data>
+  <data name="Dlg_027" xml:space="preserve">
+    <value>왼쪽 목록에서 이름을 바꿀 계정을 선택하세요.</value>
+  </data>
+  <data name="Dlg_028" xml:space="preserve">
+    <value>이름은 비울 수 없습니다</value>
+  </data>
+  <data name="Dlg_029" xml:space="preserve">
+    <value>먼저 이름을 입력하세요.</value>
+  </data>
+  <data name="Dlg_030" xml:space="preserve">
+    <value>이름을 변경했습니다</value>
+  </data>
+  <data name="Dlg_031" xml:space="preserve">
+    <value>왼쪽 목록에서 삭제할 계정을 선택하세요.</value>
+  </data>
+  <data name="Dlg_032" xml:space="preserve">
+    <value>항목 삭제</value>
+  </data>
+  <data name="Dlg_033" xml:space="preserve">
+    <value>삭제했습니다</value>
+  </data>
+  <data name="Dlg_034" xml:space="preserve">
+    <value>항목을 목록에서 삭제했습니다.</value>
+  </data>
+  <data name="Dlg_035" xml:space="preserve">
+    <value>잠시만 기다려 주세요</value>
+  </data>
+  <data name="Dlg_036" xml:space="preserve">
+    <value>문제가 발생했습니다</value>
+  </data>
+  <data name="Dlg_037" xml:space="preserve">
+    <value>읽을 수 없습니다</value>
+  </data>
+  <data name="Dlg_038" xml:space="preserve">
+    <value>새 프로필</value>
+  </data>
+  <data name="Dlg_039" xml:space="preserve">
+    <value>생성했습니다</value>
+  </data>
+  <data name="Dlg_040" xml:space="preserve">
+    <value>오른쪽에 플래그 이름과 값을 입력한 뒤 '변경 저장'을 클릭하세요.</value>
+  </data>
+  <data name="Dlg_041" xml:space="preserve">
+    <value>현재 FastFlags가 없습니다</value>
+  </data>
+  <data name="Dlg_042" xml:space="preserve">
+    <value>ClientAppSettings.json이 비어 있습니다. 먼저 FastFlags 페이지에서 설정하세요.</value>
+  </data>
+  <data name="Dlg_043" xml:space="preserve">
+    <value>현재 ClientAppSettings.json에서</value>
+  </data>
+  <data name="Dlg_044" xml:space="preserve">
+    <value>저장했습니다</value>
+  </data>
+  <data name="Dlg_045" xml:space="preserve">
+    <value>선택된 프로필이 없습니다</value>
+  </data>
+  <data name="Dlg_046" xml:space="preserve">
+    <value>먼저 왼쪽에서 프로필을 클릭하세요.</value>
+  </data>
+  <data name="Dlg_047" xml:space="preserve">
+    <value>먼저 프로필 이름을 입력하세요.</value>
+  </data>
+  <data name="Dlg_048" xml:space="preserve">
+    <value>이미 사용 중인 이름입니다</value>
+  </data>
+  <data name="Dlg_049" xml:space="preserve">
+    <value>저장했습니다</value>
+  </data>
+  <data name="Dlg_050" xml:space="preserve">
+    <value>프로필 삭제</value>
+  </data>
+  <data name="Dlg_051" xml:space="preserve">
+    <value>프로필을 목록에서 삭제했습니다.</value>
+  </data>
+  <data name="Dlg_052" xml:space="preserve">
+    <value>선택된 행이 없습니다</value>
+  </data>
+  <data name="Dlg_053" xml:space="preserve">
+    <value>삭제할 행을 선택하세요. Ctrl 키를 누른 채로 선택하면 여러 개를 선택할 수 있습니다.</value>
+  </data>
+  <data name="Dlg_054" xml:space="preserve">
+    <value>FastFlags 파일 선택</value>
+  </data>
+  <data name="Dlg_055" xml:space="preserve">
+    <value>JSON 파일 (*.json)|*.json|모든 파일 (*.*)|*.*</value>
+  </data>
+  <data name="Dlg_056" xml:space="preserve">
+    <value>읽을 내용이 없습니다</value>
+  </data>
+  <data name="Dlg_057" xml:space="preserve">
+    <value>이 파일에서 FastFlags를 찾지 못했습니다. 비어 있거나 지원하지 않는 형식일 수 있습니다.</value>
+  </data>
+  <data name="Dlg_058" xml:space="preserve">
+    <value>가져왔습니다</value>
+  </data>
+  <data name="Dlg_059" xml:space="preserve">
+    <value>이 프로필은 비어 있습니다</value>
+  </data>
+  <data name="Dlg_060" xml:space="preserve">
+    <value>빈 프로필을 내보내는 것은 의미가 없습니다. 먼저 플래그를 추가하세요.</value>
+  </data>
+  <data name="Dlg_061" xml:space="preserve">
+    <value>FastFlags 내보내기</value>
+  </data>
+  <data name="Dlg_062" xml:space="preserve">
+    <value>JSON 파일 (*.json)|*.json</value>
+  </data>
+  <data name="Dlg_063" xml:space="preserve">
+    <value>내보냈습니다</value>
+  </data>
+  <data name="Dlg_064" xml:space="preserve">
+    <value>빈 프로필을 적용하면 현재 FastFlags가 모두 지워지므로 차단했습니다.</value>
+  </data>
+  <data name="Dlg_065" xml:space="preserve">
+    <value>적용하려면 게임을 다시 시작하세요.</value>
+  </data>
+  <data name="Dlg_066" xml:space="preserve">
+    <value>프로필 적용</value>
+  </data>
+  <data name="Dlg_067" xml:space="preserve">
+    <value>적용했습니다</value>
+  </data>
+  <data name="Dlg_068" xml:space="preserve">
+    <value>저사양 쾌적</value>
+  </data>
+  <data name="Dlg_069" xml:space="preserve">
+    <value>경쟁용 저지연</value>
+  </data>
+  <data name="Dlg_070" xml:space="preserve">
+    <value>내장 그래픽이나 오래된 PC용입니다. 그림자와 후처리 효과를 끄고 텍스처를 낮음으로 설정합니다. 프레임 제한은 변경하지 않습니다.</value>
+  </data>
+  <data name="Dlg_071" xml:space="preserve">
+    <value>균형</value>
+  </data>
+  <data name="Dlg_072" xml:space="preserve">
+    <value>프레임 속도만 제한하며 다른 그래픽 설정은 변경하지 않습니다.</value>
+  </data>
+  <data name="Dlg_073" xml:space="preserve">
+    <value>고품질</value>
+  </data>
+  <data name="Dlg_074" xml:space="preserve">
+    <value>외장 GPU에서 스크린샷을 찍을 때 적합합니다. 그림자와 텍스처를 최대로 설정하고 MSAA를 켭니다.</value>
+  </data>
+  <data name="Dlg_075" xml:space="preserve">
+    <value>대전용입니다. 높은 프레임 속도, 낮은 그래픽, 그림자 끄기, 구석에 FPS 카운터 표시를 설정합니다.</value>
+  </data>
+  <data name="Dlg_076" xml:space="preserve">
+    <value>입력을 해석할 수 없습니다</value>
+  </data>
+  <data name="Dlg_077" xml:space="preserve">
+    <value>Place ID 또는 /games/&lt;number&gt;가 포함된 링크를 입력하세요.</value>
+  </data>
+  <data name="Dlg_078" xml:space="preserve">
+    <value>이미 즐겨찾기에 있습니다</value>
+  </data>
+  <data name="Dlg_079" xml:space="preserve">
+    <value>게임 정보를 가져오는 중</value>
+  </data>
+  <data name="Dlg_080" xml:space="preserve">
+    <value>처음 추가할 때 이름과 아이콘을 가져옵니다. 잠시만 기다려 주세요.</value>
+  </data>
+  <data name="Dlg_081" xml:space="preserve">
+    <value>추가했지만 게임 정보를 가져오지 못했습니다</value>
+  </data>
+  <data name="Dlg_082" xml:space="preserve">
+    <value>네트워크 문제이거나 해당 플레이스가 존재하지 않을 수 있습니다. 실행에는 영향이 없습니다.</value>
+  </data>
+  <data name="Dlg_083" xml:space="preserve">
+    <value>즐겨찾기에 추가했습니다</value>
+  </data>
+  <data name="Dlg_084" xml:space="preserve">
+    <value>추가하지 못했습니다</value>
+  </data>
+  <data name="Dlg_085" xml:space="preserve">
+    <value>클라이언트를 실행했습니다</value>
+  </data>
+  <data name="Dlg_086" xml:space="preserve">
+    <value>실행하지 못했습니다</value>
+  </data>
+  <data name="Dlg_087" xml:space="preserve">
+    <value>제거했습니다</value>
+  </data>
+  <data name="Dlg_088" xml:space="preserve">
+    <value>직접 입력</value>
+  </data>
+  <data name="Dlg_089" xml:space="preserve">
+    <value>위치가 선택되지 않았습니다</value>
+  </data>
+  <data name="Dlg_090" xml:space="preserve">
+    <value>바탕 화면과 시작 메뉴 중 하나 이상을 선택하세요.</value>
+  </data>
+  <data name="Dlg_091" xml:space="preserve">
+    <value>만들지 못했습니다</value>
+  </data>
+  <data name="Dlg_092" xml:space="preserve">
+    <value>바로가기를 만들었습니다</value>
+  </data>
+  <data name="Dlg_093" xml:space="preserve">
+    <value>만들고 실행했습니다</value>
+  </data>
+  <data name="Dlg_094" xml:space="preserve">
+    <value>바로가기는 만들었지만 실행하지 못했습니다</value>
+  </data>
+  <data name="Dlg_095" xml:space="preserve">
+    <value>먼저 게임을 입력하세요</value>
+  </data>
+  <data name="Dlg_096" xml:space="preserve">
+    <value>바로가기를 삭제하려면 어떤 게임의 바로가기인지 알아야 합니다.</value>
+  </data>
+  <data name="Dlg_097" xml:space="preserve">
+    <value>찾을 수 없음</value>
+  </data>
+  <data name="Dlg_098" xml:space="preserve">
+    <value>삭제했습니다</value>
+  </data>
+  <data name="Dlg_099" xml:space="preserve">
+    <value>로그 폴더가 아직 없습니다. 먼저 클라이언트를 한 번 실행하세요.</value>
+  </data>
+  <data name="Dlg_100" xml:space="preserve">
+    <value>이 폴더에는 .log 파일이 없습니다.</value>
+  </data>
+  <data name="Dlg_101" xml:space="preserve">
+    <value>로그 폴더를 읽을 수 없습니다: </value>
+  </data>
+  <data name="Dlg_102" xml:space="preserve">
+    <value>파일을 읽을 수 없습니다: </value>
+  </data>
+  <data name="Dlg_103" xml:space="preserve">
+    <value>폴더를 열 수 없습니다</value>
+  </data>
+  <data name="Dlg_104" xml:space="preserve">
+    <value>먼저 로그 파일을 선택하세요.</value>
+  </data>
+  <data name="Dlg_105" xml:space="preserve">
+    <value>내용이 없습니다</value>
+  </data>
+  <data name="Dlg_106" xml:space="preserve">
+    <value>로그 파일 (*.log)|*.log|텍스트 파일 (*.txt)|*.txt</value>
+  </data>
+  <data name="Dlg_107" xml:space="preserve">
+    <value>저장하지 못했습니다</value>
+  </data>
+  <data name="Dlg_108" xml:space="preserve">
+    <value>Roblox 웹사이트</value>
+  </data>
+  <data name="Dlg_109" xml:space="preserve">
+    <value>클라이언트 배포 (기본)</value>
+  </data>
+  <data name="Dlg_110" xml:space="preserve">
+    <value>클라이언트 배포 (예비)</value>
+  </data>
+  <data name="Dlg_111" xml:space="preserve">
+    <value>게임 정보</value>
+  </data>
+  <data name="Dlg_112" xml:space="preserve">
+    <value>게임 썸네일</value>
+  </data>
+  <data name="Dlg_113" xml:space="preserve">
+    <value>Place ID 조회</value>
+  </data>
+  <data name="Dlg_114" xml:space="preserve">
+    <value>사용자 정보</value>
+  </data>
+  <data name="Dlg_115" xml:space="preserve">
+    <value>서버 위치</value>
+  </data>
+  <data name="Dlg_116" xml:space="preserve">
+    <value>테스트 중</value>
+  </data>
+  <data name="Dlg_117" xml:space="preserve">
+    <value>연결 중</value>
+  </data>
+  <data name="Dlg_118" xml:space="preserve">
+    <value>모두 통과</value>
+  </data>
+  <data name="Dlg_119" xml:space="preserve">
+    <value>복사했습니다</value>
+  </data>
+  <data name="Dlg_120" xml:space="preserve">
+    <value>클립보드에 복사했습니다.</value>
+  </data>
+  <data name="Dlg_121" xml:space="preserve">
+    <value>복사하지 못했습니다</value>
+  </data>
+  <data name="Dlg_122" xml:space="preserve">
+    <value>시작 중입니다. 창이 나타나기까지 몇 초 걸릴 수 있습니다.</value>
+  </data>
+  <data name="Dlg_123" xml:space="preserve">
+    <value>열 수 없습니다</value>
+  </data>
+  <data name="Dlg_124" xml:space="preserve">
+    <value>비공개</value>
+  </data>
+  <data name="Dlg_125" xml:space="preserve">
+    <value>예약됨</value>
+  </data>
+  <data name="Dlg_126" xml:space="preserve">
+    <value>공개</value>
+  </data>
+  <data name="Dlg_127" xml:space="preserve">
+    <value>지우면 되돌릴 수 없습니다. 계속하시겠습니까?</value>
+  </data>
+  <data name="Dlg_128" xml:space="preserve">
+    <value>최근 플레이 기록 지우기</value>
+  </data>
+  <data name="Dlg_129" xml:space="preserve">
+    <value>지역 목록을 불러오지 못했습니다. '모든 서버'에서 지역을 선택할 수 있습니다.</value>
+  </data>
+  <data name="Dlg_130" xml:space="preserve">
+    <value>지역 목록을 불러올 수 없습니다</value>
+  </data>
+  <data name="Dlg_131" xml:space="preserve">
+    <value>데이터 센터 목록을 가져오지 못했습니다. '모든 서버'에서 서버를 직접 선택하세요.</value>
+  </data>
+  <data name="Dlg_132" xml:space="preserve">
+    <value>Place ID를 입력하고 지역을 선택하세요.</value>
+  </data>
+  <data name="Dlg_133" xml:space="preserve">
+    <value>지역 목록을 불러오지 못했습니다. '모든 서버'는 계속 사용할 수 있습니다.</value>
+  </data>
+  <data name="Dlg_134" xml:space="preserve">
+    <value>먼저 지역을 선택하세요</value>
+  </data>
+  <data name="Dlg_135" xml:space="preserve">
+    <value>위의 드롭다운에서 선택하세요.</value>
+  </data>
+  <data name="Dlg_136" xml:space="preserve">
+    <value>검색 중</value>
+  </data>
+  <data name="Dlg_137" xml:space="preserve">
+    <value>조회 중</value>
+  </data>
+  <data name="Dlg_138" xml:space="preserve">
+    <value>먼저 서버 목록을 가져온 뒤 서버마다 지역을 조회합니다. 100대면 약 10초가 걸립니다.</value>
+  </data>
+  <data name="Dlg_139" xml:space="preserve">
+    <value>서버를 찾을 수 없습니다</value>
+  </data>
+  <data name="Dlg_140" xml:space="preserve">
+    <value>이 플레이스에 공개 서버가 없거나 API를 사용할 수 없을 수 있습니다.</value>
+  </data>
+  <data name="Dlg_141" xml:space="preserve">
+    <value>서버를 찾을 수 없습니다.</value>
+  </data>
+  <data name="Dlg_142" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="Dlg_143" xml:space="preserve">
+    <value>지역 데이터를 가져오지 못했습니다. 로그아웃 상태이거나 API를 사용할 수 없을 수 있습니다. 서버에는 계속 참가할 수 있습니다.</value>
+  </data>
+  <data name="Dlg_144" xml:space="preserve">
+    <value>조회하지 못했습니다</value>
+  </data>
+  <data name="Dlg_145" xml:space="preserve">
+    <value>검사 중...</value>
+  </data>
+  <data name="Dlg_146" xml:space="preserve">
+    <value>사용 중 (Player + Studio)</value>
+  </data>
+  <data name="Dlg_147" xml:space="preserve">
+    <value>사용 중 (Player)</value>
+  </data>
+  <data name="Dlg_148" xml:space="preserve">
+    <value>사용 중 (Studio)</value>
+  </data>
+  <data name="Dlg_149" xml:space="preserve">
+    <value>버전 패키지를 찾을 수 없습니다</value>
+  </data>
+  <data name="Dlg_150" xml:space="preserve">
+    <value>선택된 항목이 없습니다</value>
+  </data>
+  <data name="Dlg_151" xml:space="preserve">
+    <value>삭제할 버전을 선택하세요. 사용 중인 버전은 삭제할 수 없습니다.</value>
+  </data>
+  <data name="Dlg_152" xml:space="preserve">
+    <value>삭제 확인</value>
+  </data>
+  <data name="Dlg_153" xml:space="preserve">
+    <value>삭제 중</value>
+  </data>
+  <data name="Dlg_154" xml:space="preserve">
+    <value>창을 닫지 마세요. 완료되면 목록이 새로 고쳐집니다.</value>
+  </data>
+  <data name="Dlg_155" xml:space="preserve">
+    <value>완료했습니다</value>
+  </data>
+  <data name="Dlg_156" xml:space="preserve">
+    <value>일부 완료</value>
+  </data>
+  <data name="DlgF_SavedNoLogin" xml:space="preserve">
+    <value>{0}개 저장 · 로그인 정보를 찾을 수 없음</value>
+  </data>
+  <data name="DlgF_SavedCount" xml:space="preserve">
+    <value>{0}개 저장했습니다</value>
+  </data>
+  <data name="DlgF_CookieMissing" xml:space="preserve">
+    <value>{0}을(를) 찾지 못했습니다. 먼저 게임에 한 번 로그인한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="DlgF_AccountN" xml:space="preserve">
+    <value>계정 {0}</value>
+  </data>
+  <data name="DlgF_Switched" xml:space="preserve">
+    <value>현재 로그인 정보가 '{0}'(으)로 전환되었습니다. 게임에서 로그아웃 상태로 표시되면 자격 증명이 만료된 것이므로 다시 로그인한 뒤 이 항목을 덮어쓰세요.</value>
+  </data>
+  <data name="DlgF_Overwritten" xml:space="preserve">
+    <value>'{0}'이(가) 현재 계정을 가리키도록 업데이트되었습니다.</value>
+  </data>
+  <data name="DlgF_Renamed" xml:space="preserve">
+    <value>별칭이 '{0}'(으)로 변경되었습니다.</value>
+  </data>
+  <data name="DlgF_ProfileMeta" xml:space="preserve">
+    <value>플래그 {0}개 · {1:MM-dd HH:mm}</value>
+  </data>
+  <data name="DlgF_ProfileList" xml:space="preserve">
+    <value>프로필 ({0})</value>
+  </data>
+  <data name="DlgF_ConfigName" xml:space="preserve">
+    <value>현재 설정 {0:MM-dd HH-mm}</value>
+  </data>
+  <data name="DlgF_SnapshotSaved" xml:space="preserve">
+    <value>현재 {0}개의 플래그를 '{1}'(으)로 저장했습니다.</value>
+  </data>
+  <data name="DlgF_NameTaken" xml:space="preserve">
+    <value>'{0}'이라는 이름의 프로필이 이미 있습니다. 다른 이름을 입력하세요.</value>
+  </data>
+  <data name="DlgF_SavedDetail" xml:space="preserve">
+    <value>'{0}', 플래그 {1}개.</value>
+  </data>
+  <data name="DlgF_Imported" xml:space="preserve">
+    <value>'{0}'을(를) 가져왔습니다(플래그 {1}개). 아직 적용되지 않았습니다.</value>
+  </data>
+  <data name="DlgF_Exported" xml:space="preserve">
+    <value>플래그 {0}개를 {1}에 기록했습니다.</value>
+  </data>
+  <data name="DlgF_Applied" xml:space="preserve">
+    <value>'{0}'을(를) 적용했습니다(플래그 {1}개). 다음 실행부터 적용됩니다.</value>
+  </data>
+  <data name="DlgF_AlreadyFavorite" xml:space="preserve">
+    <value>PlaceId {0}은(는) 이미 목록에 있습니다.</value>
+  </data>
+  <data name="DlgF_ShortcutMissing" xml:space="preserve">
+    <value>바탕 화면과 시작 메뉴에 {0}.lnk가 없습니다.</value>
+  </data>
+  <data name="DlgF_ShortcutDeleted" xml:space="preserve">
+    <value>{1}.lnk {0}개를 삭제했습니다.</value>
+  </data>
+  <data name="DlgF_NoSearchHit" xml:space="preserve">
+    <value>{0}을(를) 포함하는 줄이 없습니다.</value>
+  </data>
+  <data name="DlgF_TestingCount" xml:space="preserve">
+    <value>총 {0}개 항목을 하나씩 확인합니다.</value>
+  </data>
+  <data name="DlgF_Timeout" xml:space="preserve">
+    <value>시간 초과 ({0} ms 동안 응답 없음)</value>
+  </data>
+  <data name="DlgF_AllPassed" xml:space="preserve">
+    <value>{0}개 항목이 모두 통과했습니다. 네트워크가 정상입니다.</value>
+  </data>
+  <data name="DlgF_SomeFailed" xml:space="preserve">
+    <value>{0}개 실패</value>
+  </data>
+  <data name="DlgF_FailedDetail" xml:space="preserve">
+    <value>{0}개 통과, {1}개 실패. 실패한 행에는 ✗ 표시가 있습니다.</value>
+  </data>
+  <data name="DlgF_ReportTitle" xml:space="preserve">
+    <value>Luckstrap 네트워크 진단 {0:yyyy-MM-dd HH:mm:ss}</value>
+  </data>
+  <data name="DlgF_PlayedHours" xml:space="preserve">
+    <value>{0}시간 {1}분</value>
+  </data>
+  <data name="DlgF_PlayedMinutes" xml:space="preserve">
+    <value>{0}분</value>
+  </data>
+  <data name="DlgF_RegionSearching" xml:space="preserve">
+    <value>{0} · 서버 목록을 가져온 뒤 지역을 조회 중입니다. 처음 찾은 서버에 참가합니다.</value>
+  </data>
+  <data name="DlgF_RegionProgress" xml:space="preserve">
+    <value>{0} · 확인 {1}/{2}</value>
+  </data>
+  <data name="DlgF_RegionEmpty" xml:space="preserve">
+    <value>이 게임에는 현재 {0} 공개 서버가 없습니다. 다른 지역을 선택하거나 '모든 서버'에서 선택하세요.</value>
+  </data>
+  <data name="DlgF_RegionNoServer" xml:space="preserve">
+    <value>{0}에 참가할 수 있는 서버가 없습니다.</value>
+  </data>
+  <data name="DlgF_ServerCount" xml:space="preserve">
+    <value>서버 {0}대를 찾았습니다</value>
+  </data>
+  <data name="DlgF_RegionKnown" xml:space="preserve">
+    <value>{0}대의 서버 지역을 확인했습니다.</value>
+  </data>
+  <data name="DlgF_LastModified" xml:space="preserve">
+    <value>마지막 수정 {0:yyyy-MM-dd HH:mm}</value>
+  </data>
+  <data name="DlgF_VersionSummary" xml:space="preserve">
+    <value>버전 {0}개, 전체 {1}, 삭제 가능 {2}</value>
+  </data>
+  <data name="DlgF_DeletedSummary" xml:space="preserve">
+    <value>버전 {0}개를 삭제하여 {1}을(를) 확보했습니다.</value>
+  </data>
+  <data name="DlgF_DeletePartial" xml:space="preserve">
+    <value>{0}개 삭제, {1}개 실패(사용 중일 가능성). 자세한 내용은 로그를 확인하세요.</value>
+  </data>
+  <data name="Account_Tooltip" xml:space="preserve">
+    <value>{0} (@{1})
+클릭하여 계정 전환</value>
+  </data>
+  <data name="DlgF_SwitchConfirm" xml:space="preserve">
+    <value>'{0}'(으)로 전환하시겠습니까?
+
+현재 로그인 정보가 바뀌며, 다음 실행부터 이 계정이 사용됩니다.
+
+{1}</value>
+  </data>
+  <data name="DlgF_OverwriteConfirm" xml:space="preserve">
+    <value>현재 자격 증명으로 '{0}'을(를) 덮어쓰시겠습니까?
+
+{1}</value>
+  </data>
+  <data name="DlgF_DeleteConfirm" xml:space="preserve">
+    <value>목록에서 '{0}'을(를) 삭제하시겠습니까?
+
+저장된 항목만 삭제됩니다. 로그인 상태와 게임 내 계정에는 영향이 없습니다.</value>
+  </data>
+  <data name="DlgF_ProfileDeleteConfirm" xml:space="preserve">
+    <value>'{0}'을(를) 삭제하시겠습니까?
+
+이 프로필만 삭제됩니다. 사용 중인 ClientAppSettings.json은 그대로 유지됩니다.</value>
+  </data>
+  <data name="DlgF_ApplyConfirm" xml:space="preserve">
+    <value>'{0}'을(를) 이 컴퓨터에 적용하시겠습니까?
+
+현재 {1}개의 FastFlags가 {2}개로 바뀌며, 되돌릴 수 없습니다.
+
+{3}</value>
+  </data>
+  <data name="Log_FileTooLarge" xml:space="preserve">
+    <value>(파일이 커서 마지막 4MB만 표시합니다)</value>
+  </data>
+  <data name="DlgF_DeleteVersionsConfirm" xml:space="preserve">
+    <value>이 {0}개의 버전 패키지를 삭제하시겠습니까? {1}의 공간이 확보됩니다.
+
+{2}
+
+나중에 게임이 해당 버전을 필요로 하면 클라이언트가 다시 다운로드합니다.</value>
+  </data>
+  <data name="Shortcut_AddToShortcut" xml:space="preserve">
+    <value>바로가기에 추가</value>
+  </data>
+  <data name="Shortcut_Creating" xml:space="preserve">
+    <value>바로가기 만드는 중</value>
+  </data>
+  <data name="Hub_Games_Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Studio_Help" xml:space="preserve">
+    <value>여기에서 Roblox Studio를 시작할 수 있습니다. 아직 설치되어 있지 않으면 Luckstrap 폴더에 다운로드됩니다.</value>
+  </data>
+  <data name="Studio_Missing_Installable" xml:space="preserve">
+    <value>Roblox Studio가 설치되어 있지 않습니다. 아래 폴더에 다운로드됩니다.</value>
+  </data>
+  <data name="Studio_Launch" xml:space="preserve">
+    <value>Studio 실행</value>
+  </data>
+  <data name="Studio_OpenFolder" xml:space="preserve">
+    <value>폴더 열기</value>
+  </data>
+  <data name="Studio_Installed" xml:space="preserve">
+    <value>Roblox Studio가 설치되어 있습니다</value>
+  </data>
+  <data name="Studio_Missing" xml:space="preserve">
+    <value>Roblox Studio가 설치되어 있지 않습니다</value>
+  </data>
+  <data name="Studio_Options" xml:space="preserve">
+    <value>옵션</value>
+  </data>
+  <data name="Studio_CheckUpdates" xml:space="preserve">
+    <value>실행 전에 업데이트 확인</value>
+  </data>
+  <data name="Studio_CheckUpdates_Description" xml:space="preserve">
+    <value>끄면 설치된 버전을 바로 시작합니다. 업데이트 확인과 모드 적용을 건너뜁니다.</value>
+  </data>
+  <data name="Studio_Launched" xml:space="preserve">
+    <value>Studio 시작 중</value>
+  </data>
+  <data name="Studio_LaunchFailed" xml:space="preserve">
+    <value>Studio를 시작하지 못했습니다</value>
+  </data>
+  <data name="Studio_FolderFailed" xml:space="preserve">
+    <value>폴더를 열 수 없습니다</value>
+  </data>
+  <data name="Studio_Install" xml:space="preserve">
+    <value>Studio 설치</value>
+  </data>
+  <data name="LaunchMenu_InstallRobloxStudio" xml:space="preserve">
+    <value>Roblox Studio 설치</value>
+  </data>
+  <data name="LaunchMenu_InstallRobloxStudio_Description" xml:space="preserve">
+    <value>Luckstrap의 Versions 폴더에 다운로드됩니다.</value>
+  </data>
+  <data name="Studio_LocalFile" xml:space="preserve">
+    <value>로컬 파일</value>
+  </data>
+  <data name="Studio_LocalFile_Header" xml:space="preserve">
+    <value>로컬 플레이스 파일</value>
+  </data>
+  <data name="Studio_LocalFile_Description" xml:space="preserve">
+    <value>.rbxl 또는 .rbxlx 파일을 선택해 Studio에서 열거나 바탕 화면에 바로가기를 만들 수 있습니다.</value>
+  </data>
+  <data name="Studio_Open" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="Studio_CreateShortcut" xml:space="preserve">
+    <value>바로가기 만들기</value>
+  </data>
+  <data name="Studio_PickFile" xml:space="preserve">
+    <value>플레이스 파일 선택</value>
+  </data>
+  <data name="Studio_ShortcutCreated" xml:space="preserve">
+    <value>바로가기를 만들었습니다</value>
+  </data>
+  <data name="Studio_ShortcutExists" xml:space="preserve">
+    <value>바로가기가 이미 있습니다</value>
+  </data>
+  <data name="Studio_ShortcutFailed" xml:space="preserve">
+    <value>바로가기를 만들지 못했습니다</value>
+  </data>
 </root>
