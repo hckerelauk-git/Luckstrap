@@ -1,3 +1,7 @@
+**v3.6.2 fixes**
+
+- Settings search now matches keywords from page content, not just navigation titles. Searching "更新" finds the Luckstrap page with Check for updates, and terms like "崩溃", "帧率", "主题", "账号", "清理" now find their pages too.
+
 **v3.6.1 fixes**
 
 - Friends list names are back. Roblox now returns only friend ids from `/friends` (name and displayName come back as empty strings), so names are fetched in bulk from `users.roblox.com` right after the list loads.

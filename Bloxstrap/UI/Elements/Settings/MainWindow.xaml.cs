@@ -172,6 +172,25 @@ namespace Bloxstrap.UI.Elements.Settings
             }
         }
 
+        // 搜索关键词：导航项标题 / Tag / 类名之外，再按页面内容补同义词。
+        // 不然搜「更新」「崩溃」「帧率」这类设置项名词一个页面都匹配不到（它们藏在页面内容里，不在标题里）
+        private static readonly Dictionary<string, string[]> SearchKeywords = new()
+        {
+            ["bloxstrap"] = new[] { "更新", "update", "检查更新", "崩溃", "crash", "报告", "诊断", "版本", "日志" },
+            ["integrations"] = new[] { "集成", "discord", "rpc", "状态", "服务器位置", "活动", "账号", "cookie" },
+            ["bootstrapper"] = new[] { "启动", "多开", "后台更新", "退出", "确认", "快捷方式", "行为" },
+            ["games"] = new[] { "游戏", "最近玩过", "收藏", "历史", "最近" },
+            ["servers"] = new[] { "服务器", "历史", "地区", "延迟", "ping" },
+            ["accounts"] = new[] { "账号", "切换", "登录", "cookie" },
+            ["friends"] = new[] { "好友", "在线", "游戏中", "加入" },
+            ["mods"] = new[] { "模组", "光标", "字体", "声音", "材质" },
+            ["fastflags"] = new[] { "fastflags", "fflag", "帧率", "fps", "画质", "渲染", "性能", "延迟" },
+            ["ffprofiles"] = new[] { "预设", "配置", "profile" },
+            ["tools"] = new[] { "工具", "清理", "缓存", "日志", "安装", "卸载" },
+            ["appearance"] = new[] { "外观", "主题", "颜色", "语言", "图标", "风格", "个性化" },
+            ["fastflageditor"] = new[] { "fastflags", "编辑", "高级" },
+        };
+
         private static bool NavItemMatches(Wpf.Ui.Controls.NavigationItem item, string query)
         {
             string title = item.Content?.ToString() ?? "";
@@ -182,7 +201,19 @@ namespace Bloxstrap.UI.Elements.Settings
             if ((item.PageTag ?? "").Contains(query, StringComparison.OrdinalIgnoreCase))
                 return true;
 
-            return (item.PageType?.Name ?? "").Contains(query, StringComparison.OrdinalIgnoreCase);
+            if ((item.PageType?.Name ?? "").Contains(query, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            if (!String.IsNullOrEmpty(item.PageTag) && SearchKeywords.TryGetValue(item.PageTag, out string[]? words))
+            {
+                foreach (string word in words)
+                {
+                    if (word.Contains(query, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+            }
+
+            return false;
         }
 
         private void ApplySearch(string? text)
