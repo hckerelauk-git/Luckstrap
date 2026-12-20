@@ -9,6 +9,8 @@
 - Settings → Appearance shows the theme presets as colour swatches (background, sidebar, accent and text preview) instead of a plain drop-down.
 - The friends list shows a spinner on first load and its cards fade in. Check for updates shows a spinner while checking.
 - Hovering a settings card fades the highlight in and out instead of switching instantly.
+- Account and friend avatars fade in when they finish loading, and the friend counter animates from the old value to the new one.
+- Translations: ja, ko, ru, de, fr, es-ES, pt-BR and it are completed to 100% coverage (845 strings each), joining zh-CN, zh-TW and zh-HK.
 
 **Changes**
 
@@ -33,6 +35,14 @@
 - A cached update file that fails verification is downloaded again instead of being reused forever.
 - Partial update downloads and stale packages are cleaned up once an update is in place.
 - Exceptions on the UI thread are reported once instead of being swallowed silently.
+- Auto-update downloads are no longer cut off after 15 seconds on slow connections: the timeout only applies until the response headers arrive.
+- After an auto-update, a `roblox://` launch link is no longer swallowed by the `-upgrade` flag, so the game is joined instead of opening the home screen.
+- Default FastFlags (`FLogNetwork`, fullscreen handling) are written to disk on first run, so activity tracking, Discord status and server history work without saving the settings page first.
+- The Roblox channel stored in the registry is no longer ignored or cleared when the launch link has no `channel:` parameter, and the `gameLocale:` rewrite no longer blanks the locale when there is no match.
+- Activity tracking no longer stops for the rest of the session when a log line does not match the expected format.
+- Removing a file mod restores the original file from the Roblox package again (archive entries use forward slashes, and root-level packages are included).
+- Clearing the server history keeps old entries from coming back when a running game ends.
+- Favorites, saved accounts and server history are written atomically, and a file that fails to load is kept as `.corrupt` instead of being overwritten with empty data.
 
 **Files**
 

@@ -251,14 +251,26 @@ namespace Bloxstrap
             base.Load(alertFailure);
 
             // 只在缺键或值为空时补默认值
+            bool added = false;
+
             if (String.IsNullOrEmpty(GetValue(PresetFlags["Network.Log"])))
+            {
                 SetValue(PresetFlags["Network.Log"], "7");
+                added = true;
+            }
 
             if (String.IsNullOrEmpty(GetValue(PresetFlags["Rendering.ManualFullscreen"])))
+            {
                 SetValue(PresetFlags["Rendering.ManualFullscreen"], "False");
+                added = true;
+            }
 
-            // 补完默认值再克隆
-            OriginalProp = new(Prop);
+            // 补的默认值要落盘：ApplyModifications 复制的是磁盘上的文件，
+            // 只改内存的话全新安装的机器上 FLogNetwork 永远不生效，活动跟踪也就认不出进游戏
+            if (added)
+                Save();
+            else
+                OriginalProp = new(Prop);
         }
     }
 }

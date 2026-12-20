@@ -337,7 +337,7 @@ namespace Bloxstrap
                 App.Logger.WriteLine(LOG_IDENT, $"Channel set to {App.LaunchSettings.ChannelFlag.Data} from arguments");
                 Deployment.Channel = App.LaunchSettings.ChannelFlag.Data.ToLowerInvariant();
             }
-            else if (match.Groups.Count == 2)
+            else if (match.Success)
             {
                 Deployment.Channel = match.Groups[1].Value.ToLowerInvariant();
             }
@@ -490,7 +490,7 @@ namespace Bloxstrap
                 {
                     var match = Regex.Match(_launchCommandLine, "gameLocale:([a-z_]+)", RegexOptions.CultureInvariant);
 
-                    if (match.Groups.Count == 2)
+                    if (match.Success)
                         _launchCommandLine = _launchCommandLine.Replace(
                             "robloxLocale:en_us",
                             $"robloxLocale:{match.Groups[1].Value}",
@@ -802,7 +802,9 @@ namespace Bloxstrap
                         {
                             App.Logger.WriteLine(LOG_IDENT, $"Trying {source}");
 
-                            // 建连和响应头最多等 15 秒，之后传数据不再计时
+                            // 15 秒只用来等响应头。拿到响应后必须把定时器撤掉：
+                            // 传给 GetAsync 的 token 会一直绑着响应流，不撤的话 15 秒一到
+                            // 下载到一半的包就被中断，慢速链路上自动更新永远下不完
                             using var connectTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
 
                             using var response = await App.HttpClient.GetAsync(
@@ -810,12 +812,17 @@ namespace Bloxstrap
                                 HttpCompletionOption.ResponseHeadersRead,
                                 connectTimeout.Token);
 
+                            connectTimeout.CancelAfter(Timeout.InfiniteTimeSpan);
+
                             response.EnsureSuccessStatusCode();
 
                             // 先写 .part，确认大小和哈希都对了再改名。
-                            // 镜像有时候会返回 200 的错误页，直接当 exe 存下来会启动失败
+                            // 镜像有时候会返回 200 的错误页，直接当 exe 存下来会启动失败。
+                            // 整个传输兜 10 分钟上限，链路卡死时别一直挂着
+                            using var downloadTimeout = new CancellationTokenSource(TimeSpan.FromMinutes(10));
+
                             await using (var fileStream = new FileStream(tempLocation, FileMode.Create, FileAccess.Write))
-                                await response.Content.CopyToAsync(fileStream);
+                                await response.Content.CopyToAsync(fileStream, downloadTimeout.Token);
 
                             long size = new FileInfo(tempLocation).Length;
 
@@ -860,8 +867,9 @@ namespace Bloxstrap
                     FileName = downloadLocation,
                 };
 
-                startInfo.ArgumentList.Add("-upgrade");
-
+                // -upgrade 必须放在原始参数后面。LaunchSettings 解析 flag 时会把下一个
+                // 不以 '-' 开头的参数当成它的 Data：放最前面的话，裸的 roblox:// 链接
+                // 会被 -upgrade 吞掉，更新完 Roblox 只开主页不进游戏
                 foreach (string arg in App.LaunchSettings.Args)
                     startInfo.ArgumentList.Add(arg);
 
@@ -869,6 +877,8 @@ namespace Bloxstrap
                     startInfo.ArgumentList.Add("-player");
                 else if (_launchMode == LaunchMode.Studio && !startInfo.ArgumentList.Contains("-studio"))
                     startInfo.ArgumentList.Add("-studio");
+
+                startInfo.ArgumentList.Add("-upgrade");
 
                 App.Settings.Save();
 
@@ -1461,7 +1471,13 @@ namespace Bloxstrap
                 if (modFolderFiles.Contains(fileLocation))
                     continue;
 
-                var packageMapEntry = AppData.PackageDirectoryMap.SingleOrDefault(x => !String.IsNullOrEmpty(x.Value) && fileLocation.StartsWith(x.Value));
+                // 根目录的包（RobloxApp.zip 等）前缀是空串，不能排除；多个包前缀重叠时取最长匹配。
+                // Windows 路径不区分大小写，比较时忽略大小写
+                var packageMapEntry = AppData.PackageDirectoryMap
+                    .Where(x => x.Value is not null && (x.Value.Length == 0 || fileLocation.StartsWith(x.Value, StringComparison.OrdinalIgnoreCase)))
+                    .OrderByDescending(x => x.Value!.Length)
+                    .FirstOrDefault();
+
                 string packageName = packageMapEntry.Key;
 
                 // package doesn't exist, likely mistakenly placed file
@@ -1679,8 +1695,10 @@ namespace Bloxstrap
             {
                 var regexList = new List<string>();
 
+                // SharpZipLib 的条目名统一用 '/'，Modifications 里的路径是 Windows 的 '\'。
+                // 先统一成 '/' 再交给 Regex.Escape，不然正则里是反斜杠，永远匹配不到条目
                 foreach (string file in files)
-                    regexList.Add("^" + file.Replace("\\", "\\\\").Replace("(", "\\(").Replace(")", "\\)") + "$");
+                    regexList.Add("^" + Regex.Escape(file.Replace('\\', '/')) + "$");
 
                 fileFilter = String.Join(';', regexList);
             }
