@@ -253,7 +253,7 @@ namespace Bloxstrap.Integrations
                     using var response = await SendAsync(() => new HttpRequestMessage(HttpMethod.Post, "https://users.roblox.com/v1/users")
                     {
                         Content = new StringContent(body, Encoding.UTF8, "application/json")
-                    }, cookie, token);
+                    }, cookie, null, token);
 
                     if (!response.IsSuccessStatusCode)
                     {
