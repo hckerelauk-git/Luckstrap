@@ -1,6 +1,6 @@
 **v3.6.2 fixes**
 
-- Settings search now matches keywords from page content, not just navigation titles. Searching "更新" finds the Luckstrap page with Check for updates, and terms like "崩溃", "帧率", "主题", "账号", "清理" now find their pages too.
+- Settings search now matches keywords from page content, not just navigation titles. Searching "更新" finds the Luckstrap page with Check for updates, and terms like "崩溃", "帧率", "主题", "账号", "清理" now find their pages too. (The first build read Wpf.Ui's empty PageTag property; the navigation tags live in FrameworkElement.Tag.)
 
 **v3.6.1 fixes**
 

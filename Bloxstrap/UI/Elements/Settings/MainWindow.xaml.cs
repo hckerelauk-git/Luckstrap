@@ -198,13 +198,17 @@ namespace Bloxstrap.UI.Elements.Settings
             if (title.Contains(query, StringComparison.CurrentCultureIgnoreCase))
                 return true;
 
-            if ((item.PageTag ?? "").Contains(query, StringComparison.OrdinalIgnoreCase))
+            // XAML 里写的是 FrameworkElement.Tag（如 Tag="bloxstrap"）。
+            // Wpf.Ui 自己的 PageTag 只在 Content 是字符串时才自动填，这里一直是空串，不能只看它
+            string tag = !String.IsNullOrEmpty(item.PageTag) ? item.PageTag : item.Tag?.ToString() ?? "";
+
+            if (tag.Contains(query, StringComparison.OrdinalIgnoreCase))
                 return true;
 
             if ((item.PageType?.Name ?? "").Contains(query, StringComparison.OrdinalIgnoreCase))
                 return true;
 
-            if (!String.IsNullOrEmpty(item.PageTag) && SearchKeywords.TryGetValue(item.PageTag, out string[]? words))
+            if (!String.IsNullOrEmpty(tag) && SearchKeywords.TryGetValue(tag, out string[]? words))
             {
                 foreach (string word in words)
                 {
