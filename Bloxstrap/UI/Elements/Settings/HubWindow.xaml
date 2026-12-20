@@ -34,7 +34,7 @@
             </Grid.ColumnDefinitions>
 
             <ui:NavigationFluent x:Name="RootNavigation" Grid.Column="0" Margin="0,0,12,0"
-                                 Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="-1">
+                                 Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="-1" TransitionDuration="220">
                 <ui:NavigationFluent.Items>
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Games}" PageType="{x:Type pages:GamesHubPage}" Icon="Play24" Tag="games" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Nav_Servers}" PageType="{x:Type pages:ServersHubPage}" Icon="Globe24" Tag="servers" />

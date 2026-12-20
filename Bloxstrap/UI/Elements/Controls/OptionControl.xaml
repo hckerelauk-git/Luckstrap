@@ -20,19 +20,30 @@
       相邻两项之间画一条 1px 分隔线。并排两列的项不合并，各自保持独立卡片。
     -->
     <Grid x:Name="RootGrid" Margin="0,8,0,0">
-    <Border x:Name="CardBorder" CornerRadius="8" Padding="16,13,16,12">
-        <Border.Style>
-            <Style TargetType="Border">
-                <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
-                <Style.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
-                    </Trigger>
-                </Style.Triggers>
-            </Style>
-        </Border.Style>
+    <Border x:Name="CardBorder" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+        <!-- 悬停底色单独铺一层做透明度过渡。直接给 Background 写 Trigger 只能硬切，闪一下很不舒服 -->
+        <Border.Triggers>
+            <EventTrigger RoutedEvent="MouseEnter">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.14" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="HoverOverlay" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Border.Triggers>
 
         <Grid>
+        <Border x:Name="HoverOverlay" Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                CornerRadius="{Binding CornerRadius, ElementName=CardBorder}" Opacity="0" IsHitTestVisible="False" />
+
+        <Grid Margin="16,13,16,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -89,6 +100,7 @@
 
             <ContentPresenter Grid.Column="1" VerticalAlignment="Center"
                               Content="{Binding InnerContent, ElementName=Control}" />
+        </Grid>
         </Grid>
     </Border>
 

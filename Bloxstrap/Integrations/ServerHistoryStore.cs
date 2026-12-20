@@ -92,8 +92,15 @@ namespace Bloxstrap.Integrations
                 if (entries is null)
                     return history;
 
+                // 清空之前记下的旧记录不要再冒出来。游戏运行中的 Watcher 在另一个进程里，
+                // 清空只删了磁盘文件，它内存里的 History 还在，断开时会把旧记录整份写回来
+                DateTime clearedAt = ReadClearMarker();
+
                 foreach (var entry in entries)
                 {
+                    if (entry.TimeJoined < clearedAt)
+                        continue;
+
                     // UniverseId 的 setter 会查一次 UniverseDetails 缓存
                     history.Add(new ActivityData
                     {
@@ -117,6 +124,9 @@ namespace Bloxstrap.Integrations
             {
                 App.Logger.WriteLine(LOG_IDENT, "Failed to load server history");
                 App.Logger.WriteException(LOG_IDENT, ex);
+
+                // 原文件可能只是半截，留一份再继续，别让后面的 Save 把它盖掉
+                Utility.AtomicFile.KeepCorruptCopy(FileLocation, LOG_IDENT);
             }
 
             return MergeTeleports(history);
@@ -205,8 +215,12 @@ namespace Bloxstrap.Integrations
         {
             try
             {
+                // 清空之前的记录不写回去：运行中的 Watcher 进程内存里还留着旧记录，
+                // 不滤的话用户点完「清空记录」一局结束就全复活了
+                DateTime clearedAt = ReadClearMarker();
+
                 var entries = history
-                    .Where(x => x.PlaceId != 0)
+                    .Where(x => x.PlaceId != 0 && x.TimeJoined >= clearedAt)
                     .Take(MaxEntries)
                     .Select(x => new Entry
                     {
@@ -224,9 +238,7 @@ namespace Bloxstrap.Integrations
                     })
                     .ToList();
 
-                Directory.CreateDirectory(Path.GetDirectoryName(FileLocation)!);
-
-                File.WriteAllText(FileLocation, JsonSerializer.Serialize(entries, new JsonSerializerOptions
+                Utility.AtomicFile.WriteAllText(FileLocation, JsonSerializer.Serialize(entries, new JsonSerializerOptions
                 {
                     WriteIndented = true
                 }));

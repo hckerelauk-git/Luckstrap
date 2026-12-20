@@ -37,6 +37,9 @@ namespace Bloxstrap.Integrations
             {
                 App.Logger.WriteLine(LOG_IDENT, "Failed to load favorites");
                 App.Logger.WriteException(LOG_IDENT, ex);
+
+                // 原文件可能只是半截，留一份再继续，别让后面的 Save 把它盖掉
+                Utility.AtomicFile.KeepCorruptCopy(FileLocation, LOG_IDENT);
             }
 
             _cache = favorites;
@@ -50,9 +53,7 @@ namespace Bloxstrap.Integrations
 
             try
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(FileLocation)!);
-
-                File.WriteAllText(FileLocation, JsonSerializer.Serialize(_cache, new JsonSerializerOptions
+                Utility.AtomicFile.WriteAllText(FileLocation, JsonSerializer.Serialize(_cache, new JsonSerializerOptions
                 {
                     WriteIndented = true
                 }));

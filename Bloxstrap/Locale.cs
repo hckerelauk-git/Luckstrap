@@ -8,6 +8,13 @@ namespace Bloxstrap
 
         public static bool RightToLeft { get; private set; } = false;
 
+        /// <summary>
+        /// 系统本身的界面语言。必须在任何人调用 Set 之前记下来 ——
+        /// 之前 Set("nil") 直接读 Thread.CurrentUICulture，用户先选德语再切回「跟随系统」，
+        /// 读到的还是德语，语言就切不回去了
+        /// </summary>
+        private static CultureInfo _systemCulture = CultureInfo.CurrentUICulture;
+
         private static readonly List<string> _rtlLocales = new() { "ar", "he", "fa" };
 
         public static readonly Dictionary<string, string> SupportedLocales = new()
@@ -96,7 +103,12 @@ namespace Bloxstrap
 
             if (identifier == "nil")
             {
-                CurrentCulture = Thread.CurrentThread.CurrentUICulture;
+                CurrentCulture = _systemCulture;
+
+                // 之前切到具体语言时改过这两个全局值，切回系统默认要一起还原，
+                // 否则资源查找还是按旧语言来，界面不会变
+                CultureInfo.DefaultThreadCurrentUICulture = _systemCulture;
+                Thread.CurrentThread.CurrentUICulture = _systemCulture;
             }
             else
             {
@@ -111,6 +123,9 @@ namespace Bloxstrap
 
         public static void Initialize()
         {
+            // 先把系统语言钉住，后面 Set("nil") 切回来都靠它
+            _systemCulture = CultureInfo.CurrentUICulture;
+
             Set("nil");
 
             // https://supportcenter.devexpress.com/ticket/details/t905790/is-there-a-way-to-set-right-to-left-mode-in-wpf-for-the-whole-application

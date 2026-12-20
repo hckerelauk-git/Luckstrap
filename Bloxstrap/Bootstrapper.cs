@@ -20,6 +20,7 @@ using System.Windows.Shell;
 using Microsoft.Win32;
 
 using Bloxstrap.AppData;
+using Bloxstrap.Integrations;
 using Bloxstrap.RobloxInterfaces;
 using Bloxstrap.UI.Elements.Bootstrapper.Base;
 
@@ -336,7 +337,7 @@ namespace Bloxstrap
                 App.Logger.WriteLine(LOG_IDENT, $"Channel set to {App.LaunchSettings.ChannelFlag.Data} from arguments");
                 Deployment.Channel = App.LaunchSettings.ChannelFlag.Data.ToLowerInvariant();
             }
-            else if (match.Groups.Count == 2)
+            else if (match.Success)
             {
                 Deployment.Channel = match.Groups[1].Value.ToLowerInvariant();
             }
@@ -489,7 +490,7 @@ namespace Bloxstrap
                 {
                     var match = Regex.Match(_launchCommandLine, "gameLocale:([a-z_]+)", RegexOptions.CultureInvariant);
 
-                    if (match.Groups.Count == 2)
+                    if (match.Success)
                         _launchCommandLine = _launchCommandLine.Replace(
                             "robloxLocale:en_us",
                             $"robloxLocale:{match.Groups[1].Value}",
@@ -770,62 +771,93 @@ namespace Bloxstrap
 
                 Directory.CreateDirectory(Paths.TempUpdates);
 
-                App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
+                // release 里带了 SHA256SUMS.txt 就按哈希校验，没有（老版本）就只校验体积
+                string? expectedHash = await TryGetExpectedHashAsync(releaseInfo.TagName, asset.Name);
 
-                if (!File.Exists(downloadLocation))
+                if (UpdateService.IsUsableUpdateFile(downloadLocation, expectedHash))
                 {
+                    App.Logger.WriteLine(LOG_IDENT, $"Reusing verified download {downloadLocation}");
+                }
+                else
+                {
+                    if (File.Exists(downloadLocation))
+                    {
+                        // 上次下了一半或者被改坏的缓存，不能接着用，删了重下
+                        App.Logger.WriteLine(LOG_IDENT, "Cached update file failed verification, downloading again");
+                        try { File.Delete(downloadLocation); } catch { }
+                    }
+
+                    App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
+
                     // 更新包几十 MB，国内直连基本下不动。先走镜像，全挂了再回退直连
-                    var sources = new List<string>(App.GithubDownloadMirrors) { "" };
+                    var urls = UpdateService.BuildDownloadUrls(App.GithubDownloadMirrors, asset.BrowserDownloadUrl);
                     bool downloaded = false;
 
-                    foreach (string prefix in sources)
+                    foreach (string url in urls)
                     {
-                        string source = String.IsNullOrEmpty(prefix) ? "direct" : prefix;
+                        string source = UpdateService.GetSourceName(url, asset.BrowserDownloadUrl);
+                        string tempLocation = downloadLocation + ".part";
 
                         try
                         {
                             App.Logger.WriteLine(LOG_IDENT, $"Trying {source}");
 
-                            // 建连和响应头最多等 15 秒，之后传数据不再计时
+                            // 15 秒只用来等响应头。拿到响应后必须把定时器撤掉：
+                            // 传给 GetAsync 的 token 会一直绑着响应流，不撤的话 15 秒一到
+                            // 下载到一半的包就被中断，慢速链路上自动更新永远下不完
                             using var connectTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
 
                             using var response = await App.HttpClient.GetAsync(
-                                prefix + asset.BrowserDownloadUrl,
+                                url,
                                 HttpCompletionOption.ResponseHeadersRead,
                                 connectTimeout.Token);
 
+                            connectTimeout.CancelAfter(Timeout.InfiniteTimeSpan);
+
                             response.EnsureSuccessStatusCode();
 
-                            // 先写 .part，确认大小对了再改名。
-                            // 镜像有时候会返回 200 的错误页，直接当 exe 存下来会启动失败
-                            string tempLocation = downloadLocation + ".part";
+                            // 先写 .part，确认大小和哈希都对了再改名。
+                            // 镜像有时候会返回 200 的错误页，直接当 exe 存下来会启动失败。
+                            // 整个传输兜 10 分钟上限，链路卡死时别一直挂着
+                            using var downloadTimeout = new CancellationTokenSource(TimeSpan.FromMinutes(10));
 
                             await using (var fileStream = new FileStream(tempLocation, FileMode.Create, FileAccess.Write))
-                                await response.Content.CopyToAsync(fileStream);
+                                await response.Content.CopyToAsync(fileStream, downloadTimeout.Token);
 
                             long size = new FileInfo(tempLocation).Length;
 
                             // 错误页撑死几百 KB。这里不能卡太高：
                             // lite 那份更新包只有 12MB 左右，留太小的余量以后会被误判
-                            if (size < 3 * 1024 * 1024)
+                            if (size < UpdateService.MinimumUpdateSize)
                                 throw new InvalidHTTPResponseException($"Downloaded file is only {size} bytes, likely an error page");
+
+                            if (expectedHash is not null && !UpdateService.VerifyChecksum(tempLocation, expectedHash))
+                                throw new InvalidHTTPResponseException("Downloaded file failed SHA-256 verification");
 
                             File.Move(tempLocation, downloadLocation, true);
 
                             downloaded = true;
-                            App.Logger.WriteLine(LOG_IDENT, $"Downloaded {size} bytes via {source}");
+                            App.Logger.WriteLine(LOG_IDENT, $"Downloaded {size} bytes via {source}" +
+                                (expectedHash is null ? " (no checksum available)" : ", checksum ok"));
                             break;
                         }
                         catch (Exception ex)
                         {
                             App.Logger.WriteLine(LOG_IDENT, $"{source} failed, trying next");
                             App.Logger.WriteException(LOG_IDENT, ex);
+
+                            try { if (File.Exists(tempLocation)) File.Delete(tempLocation); } catch { }
                         }
                     }
 
                     if (!downloaded)
                         throw new InvalidHTTPResponseException("Failed to download the update from any source");
                 }
+
+                // 新包已经就位，把以前版本的旧包和残留的 .part 清掉
+                int cleaned = UpdateService.CleanupStaleDownloads(Paths.TempUpdates, Path.GetFileName(downloadLocation));
+                if (cleaned > 0)
+                    App.Logger.WriteLine(LOG_IDENT, $"Cleaned up {cleaned} stale update file(s)");
 #endif
 
                 App.Logger.WriteLine(LOG_IDENT, $"Starting {version}...");
@@ -835,8 +867,9 @@ namespace Bloxstrap
                     FileName = downloadLocation,
                 };
 
-                startInfo.ArgumentList.Add("-upgrade");
-
+                // -upgrade 必须放在原始参数后面。LaunchSettings 解析 flag 时会把下一个
+                // 不以 '-' 开头的参数当成它的 Data：放最前面的话，裸的 roblox:// 链接
+                // 会被 -upgrade 吞掉，更新完 Roblox 只开主页不进游戏
                 foreach (string arg in App.LaunchSettings.Args)
                     startInfo.ArgumentList.Add(arg);
 
@@ -844,6 +877,8 @@ namespace Bloxstrap
                     startInfo.ArgumentList.Add("-player");
                 else if (_launchMode == LaunchMode.Studio && !startInfo.ArgumentList.Contains("-studio"))
                     startInfo.ArgumentList.Add("-studio");
+
+                startInfo.ArgumentList.Add("-upgrade");
 
                 App.Settings.Save();
 
@@ -875,6 +910,53 @@ namespace Bloxstrap
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// 取 release 的 SHA256SUMS.txt，挑出当前产物对应的哈希。
+        /// 拿不到（老版本 release 没这个文件，或者镜像全挂了）返回 null，调用方退回体积校验
+        /// </summary>
+        private static async Task<string?> TryGetExpectedHashAsync(string tag, string assetName)
+        {
+            const string LOG_IDENT = "Bootstrapper::TryGetExpectedHash";
+
+            string checksumUrl = UpdateService.BuildDownloadUrl(App.UpdateRepository, tag, UpdateService.ChecksumAssetName);
+
+            foreach (string url in UpdateService.BuildDownloadUrls(App.GithubDownloadMirrors, checksumUrl))
+            {
+                string source = UpdateService.GetSourceName(url, checksumUrl);
+
+                try
+                {
+                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+                    using var response = await App.HttpClient.GetAsync(url, timeout.Token);
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"{source} returned {(int)response.StatusCode} for checksums");
+                        continue;
+                    }
+
+                    string text = await response.Content.ReadAsStringAsync(timeout.Token);
+                    string? hash = UpdateService.FindChecksum(UpdateService.ParseChecksums(text), assetName);
+
+                    if (hash is not null)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"Got checksum for {assetName} via {source}");
+                        return hash;
+                    }
+
+                    App.Logger.WriteLine(LOG_IDENT, $"{source} returned checksums without {assetName}");
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"{source} failed");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+
+            App.Logger.WriteLine(LOG_IDENT, "No checksum available, falling back to size check");
+            return null;
         }
         #endregion
 
@@ -1389,7 +1471,13 @@ namespace Bloxstrap
                 if (modFolderFiles.Contains(fileLocation))
                     continue;
 
-                var packageMapEntry = AppData.PackageDirectoryMap.SingleOrDefault(x => !String.IsNullOrEmpty(x.Value) && fileLocation.StartsWith(x.Value));
+                // 根目录的包（RobloxApp.zip 等）前缀是空串，不能排除；多个包前缀重叠时取最长匹配。
+                // Windows 路径不区分大小写，比较时忽略大小写
+                var packageMapEntry = AppData.PackageDirectoryMap
+                    .Where(x => x.Value is not null && (x.Value.Length == 0 || fileLocation.StartsWith(x.Value, StringComparison.OrdinalIgnoreCase)))
+                    .OrderByDescending(x => x.Value!.Length)
+                    .FirstOrDefault();
+
                 string packageName = packageMapEntry.Key;
 
                 // package doesn't exist, likely mistakenly placed file
@@ -1607,8 +1695,10 @@ namespace Bloxstrap
             {
                 var regexList = new List<string>();
 
+                // SharpZipLib 的条目名统一用 '/'，Modifications 里的路径是 Windows 的 '\'。
+                // 先统一成 '/' 再交给 Regex.Escape，不然正则里是反斜杠，永远匹配不到条目
                 foreach (string file in files)
-                    regexList.Add("^" + file.Replace("\\", "\\\\").Replace("(", "\\(").Replace(")", "\\)") + "$");
+                    regexList.Add("^" + Regex.Escape(file.Replace('\\', '/')) + "$");
 
                 fileFilter = String.Join(';', regexList);
             }

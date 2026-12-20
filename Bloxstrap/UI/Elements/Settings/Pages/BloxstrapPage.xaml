@@ -10,18 +10,59 @@
       xmlns:resources="clr-namespace:Bloxstrap.Resources"
       d:DataContext="{d:DesignInstance Type=models:BloxstrapViewModel}"
       mc:Ignorable="d" 
-      d:DesignHeight="600" d:DesignWidth="800"
-      Title="BehaviourPage"
+      d:DesignHeight="720" d:DesignWidth="800"
+      Title="LuckstrapPage"
       Scrollable="True">
 
+    <!--
+        Luckstrap 自己的设置页。按用途分成 更新 / 崩溃报告 / 行为 / 诊断 四块，
+        每块一个分节标题，找起来比原来一长条平铺快
+    -->
     <StackPanel Margin="0,0,14,14">
-        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Bloxstrap_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Bloxstrap_Description}" FontSize="14" TextWrapping="Wrap"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <!-- ── 更新 ─────────────────────────────────────────────── -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_Bloxstrap_Updates_Section}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
 
         <controls:OptionControl 
             Header="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Title}"
-            Description="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Description}">
+            Description="{x:Static resources:Strings.Menu_Behaviour_AutoUpdate_Description}"
+            HelpLink="https://github.com/hckerelauk-git/Luckstrap/wiki/Updating">
             <ui:ToggleSwitch IsChecked="{Binding UpdateCheckingEnabled, Mode=TwoWay}" />
         </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Bloxstrap_CheckNow_Title}"
+            Description="{Binding UpdateStatusText}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- 检查期间按钮旁边转个小圈，光靠文字变化不够明显 -->
+                <ui:ProgressRing IsIndeterminate="True" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"
+                                 Visibility="{Binding IsCheckingUpdates, Converter={StaticResource BooleanToVisibility}}" />
+                <ui:Button Content="{x:Static resources:Strings.Menu_Bloxstrap_CheckNow_Button}"
+                           Icon="ArrowSync24"
+                           Command="{Binding CheckNowCommand, Mode=OneWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <!-- ── 崩溃报告 ─────────────────────────────────────────── -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_Bloxstrap_CrashReports_Section}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Bloxstrap_CrashReports_Title}"
+            Description="{x:Static resources:Strings.Menu_Bloxstrap_CrashReports_Description}"
+            HelpLink="https://github.com/hckerelauk-git/Luckstrap/wiki/Crash-reports">
+            <ui:ToggleSwitch IsChecked="{Binding SaveCrashReports, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <ui:Button Icon="FolderOpen24"
+                       Content="{x:Static resources:Strings.Menu_Bloxstrap_CrashReports_Open}"
+                       Command="{Binding OpenCrashFolderCommand, Mode=OneWay}" />
+        </StackPanel>
+
+        <!-- ── 行为 ─────────────────────────────────────────────── -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_Behaviour_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
 
         <controls:OptionControl
             Header="{x:Static resources:Strings.Menu_Behaviour_ProcessPriority_Title}"
@@ -38,7 +79,8 @@
 
         <!-- 统计上报和 Web environment 已经停用：数据不再往外发，留着开关只会让人以为有用 -->
 
-        <ui:CardExpander Margin="0,8,0,0" IsExpanded="True">
+        <!-- ── 诊断 ─────────────────────────────────────────────── -->
+        <ui:CardExpander Margin="0,16,0,0" IsExpanded="True">
             <ui:CardExpander.Header>
                 <Grid>
                     <Grid.ColumnDefinitions>

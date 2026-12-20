@@ -43,14 +43,17 @@ namespace Bloxstrap
             catch (Exception ex)
             {
                 App.Logger.WriteLine("AccountManager::Load", ex.ToString());
+
+                // 存档坏了先留一份，别让下一次保存把账号全盖掉
+                AtomicFile.KeepCorruptCopy(FilePath, "AccountManager::Load");
+
                 return new List<SavedAccount>();
             }
         }
 
         public static void Save(List<SavedAccount> accounts)
         {
-            Directory.CreateDirectory(Paths.Base);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(accounts, WriteOptions));
+            AtomicFile.WriteAllText(FilePath, JsonSerializer.Serialize(accounts, WriteOptions));
         }
 
         /// <summary>Roblox 运行时不写登录态文件。</summary>

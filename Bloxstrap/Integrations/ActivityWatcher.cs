@@ -220,7 +220,8 @@
                 {
                     Match match = Regex.Match(entry, GameJoiningEntryPattern);
 
-                    if (match.Groups.Count != 4)
+                    // Groups.Count 是分组数，不匹配时也不会变小，只能看 Success
+                    if (!match.Success)
                     {
                         App.Logger.WriteLine(LOG_IDENT, $"Failed to assert format for game join entry");
                         App.Logger.WriteLine(LOG_IDENT, entry);
@@ -258,7 +259,7 @@
                 {
                     var match = Regex.Match(entry, GameJoiningUniversePattern);
 
-                    if (match.Groups.Count != 3)
+                    if (!match.Success)
                     {
                         App.Logger.WriteLine(LOG_IDENT, "Failed to assert format for game join universe entry");
                         App.Logger.WriteLine(LOG_IDENT, entry);
@@ -280,7 +281,7 @@
                 {
                     var match = Regex.Match(entry, GameJoiningUDMUXPattern);
 
-                    if (match.Groups.Count != 3 || match.Groups[2].Value != Data.MachineAddress)
+                    if (!match.Success || match.Groups[2].Value != Data.MachineAddress)
                     {
                         App.Logger.WriteLine(LOG_IDENT, "Failed to assert format for game join UDMUX entry");
                         App.Logger.WriteLine(LOG_IDENT, entry);
@@ -340,7 +341,7 @@
                 {
                     var match = Regex.Match(entry, GameMessageEntryPattern);
 
-                    if (match.Groups.Count != 2)
+                    if (!match.Success)
                     {
                         App.Logger.WriteLine(LOG_IDENT, $"Failed to assert format for RPC message entry");
                         App.Logger.WriteLine(LOG_IDENT, entry);

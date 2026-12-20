@@ -628,12 +628,6 @@ Benutze dies NICHT, um "große Flag list" zu importieren, die von anderen Leuten
   <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
     <value>Bildwiederholrate begrenzen</value>
   </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Mit [Tastenkombinationen]({0}) umschaltbar. Funktioniert nur, wenn du Teil der [Luckstrap Gruppe]({1}) bist.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Aktiviere die Fähigkeit, GUIs zu verstecken</value>
-  </data>
   <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
     <value>Die ausgewählte wird in jedem Spiel erzwungen. [Achtung, dies kann zu Beleuchtungsfehlern führen!]({0})</value>
   </data>
@@ -1194,7 +1188,7 @@ Bitte lösche Luckstrap.exe manuell aus dem Installationsverzeichnis oder versuc
     <value>Einmalig</value>
   </data>
   <data name="Menu.Bloxstrap.Description" xml:space="preserve">
-    <value>Konfiguriere Optionen, welche sich auf das Verhalten von Luckstrap auswirken.</value>
+    <value>Updates, Absturzberichte und Diagnosedaten verwalten.</value>
   </data>
   <data name="Menu.Bloxstrap.Analytics.Title" xml:space="preserve">
     <value>Aktiviere das Senden von analytischen Daten</value>
@@ -1801,5 +1795,987 @@ Es wurde automatisch {1} ausgewählt.</value>
   </data>
   <data name="FFProfiles.Preset.CleanVisuals.Note" xml:space="preserve">
     <value>Deaktiviert Post-Effekte. Schatten und hohe Texturqualität bleiben erhalten.</value>
+  </data>
+  <data name="Menu.Bloxstrap.Updates.Section" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Menu.Bloxstrap.Version.Title" xml:space="preserve">
+    <value>Aktuelle Version</value>
+  </data>
+  <data name="Menu.Bloxstrap.Version.Description" xml:space="preserve">
+    <value>Version {0} ({1})</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Title" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Description" xml:space="preserve">
+    <value>Auf GitHub nach einer neueren Version suchen. Updates werden beim nächsten Start von Roblox installiert.</value>
+  </data>
+  <data name="Menu.Bloxstrap.CheckNow.Button" xml:space="preserve">
+    <value>Jetzt prüfen</value>
+  </data>
+  <data name="Menu.Bloxstrap.Checking" xml:space="preserve">
+    <value>Suche nach Updates...</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpToDate" xml:space="preserve">
+    <value>Du bist auf dem neuesten Stand.</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateAvailable" xml:space="preserve">
+    <value>Version {0} ist verfügbar. Sie wird beim nächsten Start von Roblox installiert.</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateAvailableManual" xml:space="preserve">
+    <value>Version {0} ist verfügbar. Aktiviere die automatischen Updates und starte Roblox, um sie zu installieren.</value>
+  </data>
+  <data name="Menu.Bloxstrap.UpdateCheckFailed" xml:space="preserve">
+    <value>Updates konnten nicht geprüft werden: {0}</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Section" xml:space="preserve">
+    <value>Absturzberichte</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Title" xml:space="preserve">
+    <value>Absturzberichte speichern</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Description" xml:space="preserve">
+    <value>Schreibt bei einem Fehler einen Bericht auf diesen PC. Nichts wird hochgeladen, solange du es nicht selbst sendest.</value>
+  </data>
+  <data name="Menu.Bloxstrap.CrashReports.Open" xml:space="preserve">
+    <value>Absturzberichte-Ordner öffnen</value>
+  </data>
+  <data name="Dialog.Exception.CopyReport" xml:space="preserve">
+    <value>Bericht kopieren</value>
+  </data>
+  <data name="Dialog.Exception.ReportSaved" xml:space="preserve">
+    <value>Absturzbericht gespeichert unter {0}</value>
+  </data>
+  <data name="Menu.Search.Placeholder" xml:space="preserve">
+    <value>Einstellungen durchsuchen</value>
+  </data>
+  <data name="Menu.Search.NoResults" xml:space="preserve">
+    <value>Keine passenden Seiten</value>
+  </data>
+  <data name="Menu.UnsavedIndicator" xml:space="preserve">
+    <value>Ungespeicherte Änderungen</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.AboveNormal" xml:space="preserve">
+    <value>Höher als normal</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.BelowNormal" xml:space="preserve">
+    <value>Niedriger als normal</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Description" xml:space="preserve">
+    <value>Legt die Priorität des Roblox-Prozesses fest.</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.High" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Idle" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Menu.Behaviour.ProcessPriority.Title" xml:space="preserve">
+    <value>Prozesspriorität</value>
+  </data>
+  <data name="Menu.Behaviour.ShowFriends.Description" xml:space="preserve">
+    <value>Zeigt eine Freundesliste in der Seitenleiste an</value>
+  </data>
+  <data name="Menu.Behaviour.ShowFriends.Title" xml:space="preserve">
+    <value>Freundesliste</value>
+  </data>
+  <data name="Menu.Integrations.BrowserLaunch.Description" xml:space="preserve">
+    <value>Solange dies aktiviert ist, laufen Play-Buttons im Browser über Luckstrap, sodass deine FastFlags und Mods angewendet werden. Schalte es aus, um sie wieder an Roblox zu übergeben.</value>
+  </data>
+  <data name="Menu.Integrations.BrowserLaunch.Title" xml:space="preserve">
+    <value>Browser-Startlinks verarbeiten</value>
+  </data>
+  <data name="Nav_Friends" xml:space="preserve">
+    <value>Freunde</value>
+  </data>
+  <data name="Friends_Title" xml:space="preserve">
+    <value>Freunde</value>
+  </data>
+  <data name="Friends_Help" xml:space="preserve">
+    <value>Freunde des aktuell angemeldeten Kontos. Die Schaltfläche „Beitreten“ startet das Spiel über Luckstrap</value>
+  </data>
+  <data name="Friends_Loading" xml:space="preserve">
+    <value>Wird geladen</value>
+  </data>
+  <data name="Friends_Empty" xml:space="preserve">
+    <value>Keine Freunde anzuzeigen</value>
+  </data>
+  <data name="Friends_NotLoggedIn" xml:space="preserve">
+    <value>Nicht über die Roblox-App oder -Website angemeldet</value>
+  </data>
+  <data name="Friends_LoadFailed" xml:space="preserve">
+    <value>Freundesliste konnte nicht geladen werden</value>
+  </data>
+  <data name="Friends_Count" xml:space="preserve">
+    <value>{0} Freunde, {1} im Spiel</value>
+  </data>
+  <data name="Friends_Join" xml:space="preserve">
+    <value>Beitreten</value>
+  </data>
+  <data name="Friends_JoinTitle" xml:space="preserve">
+    <value>Beitreten</value>
+  </data>
+  <data name="Friends_Joining" xml:space="preserve">
+    <value>Spiel wird für {0} gestartet</value>
+  </data>
+  <data name="Friends_JoinFailed" xml:space="preserve">
+    <value>Spiel konnte nicht gestartet werden</value>
+  </data>
+  <data name="Friends_Status_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Friends_Status_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Friends_Status_InGame" xml:space="preserve">
+    <value>Spielt {0}</value>
+  </data>
+  <data name="Friends_Status_Studio" xml:space="preserve">
+    <value>In Studio</value>
+  </data>
+  <data name="Friends_LoadFailed_Detail" xml:space="preserve">
+    <value>Freundesliste fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Friends_Status_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Friends_Retry" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="Friends_Group_InGame" xml:space="preserve">
+    <value>Im Spiel</value>
+  </data>
+  <data name="Friends_Group_Studio" xml:space="preserve">
+    <value>In Studio</value>
+  </data>
+  <data name="Friends_Group_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Friends_Group_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Friends_Group_Unknown" xml:space="preserve">
+    <value>Status nicht verfügbar</value>
+  </data>
+  <data name="Friends_Sort_Status" xml:space="preserve">
+    <value>Nach Status</value>
+  </data>
+  <data name="Friends_Sort_NameAsc" xml:space="preserve">
+    <value>Name A-Z</value>
+  </data>
+  <data name="Friends_Sort_NameDesc" xml:space="preserve">
+    <value>Name Z-A</value>
+  </data>
+  <data name="Friends_PresenceFailed" xml:space="preserve">
+    <value>Onlinestatus nicht verfügbar, es werden nur online und offline angezeigt</value>
+  </data>
+  <data name="Hub_Title" xml:space="preserve">
+    <value>Luckstrap-Spiele</value>
+  </data>
+  <data name="Accounts_SwitchInvalid_Title" xml:space="preserve">
+    <value>Wechsel nicht möglich</value>
+  </data>
+  <data name="Accounts_SwitchInvalid_Message" xml:space="preserve">
+    <value>Die gespeicherte Anmeldung für dieses Konto kann nicht gelesen werden. Sie wurde unter einem anderen Windows-Benutzer gespeichert oder ist beschädigt</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="Theme_Midnight" xml:space="preserve">
+    <value>Mitternacht</value>
+  </data>
+  <data name="Theme_Forest" xml:space="preserve">
+    <value>Wald</value>
+  </data>
+  <data name="Theme_Violet" xml:space="preserve">
+    <value>Violett</value>
+  </data>
+  <data name="Theme_Amber" xml:space="preserve">
+    <value>Bernstein</value>
+  </data>
+  <data name="Theme_Paper" xml:space="preserve">
+    <value>Papier</value>
+  </data>
+  <data name="Accounts_Help" xml:space="preserve">
+    <value>Melde dich im Spiel an und speichere dann das aktuelle Konto. Ein Wechsel wird beim nächsten Start wirksam. Es ist immer nur ein Konto angemeldet.</value>
+  </data>
+  <data name="Accounts_CurrentLogin" xml:space="preserve">
+    <value>Angemeldet</value>
+  </data>
+  <data name="Accounts_AliasHelp" xml:space="preserve">
+    <value>Nur lokale Bezeichnung; der Name im Spiel bleibt unverändert.</value>
+  </data>
+  <data name="FFProfiles_Help" xml:space="preserve">
+    <value>Speichert einen kompletten FastFlags-Satz als Profil, das jederzeit gewechselt werden kann. Beim Anwenden wird die aktuelle ClientAppSettings.json überschrieben.</value>
+  </data>
+  <data name="Favorites_Help" xml:space="preserve">
+    <value>Favorisierte Spiele werden hier aufgelistet; klicke auf eines, um es zu starten.</value>
+  </data>
+  <data name="Favorites_RecentHint" xml:space="preserve">
+    <value>Aus zuletzt gespielten Spielen wählen</value>
+  </data>
+  <data name="Shortcut_Help" xml:space="preserve">
+    <value>Lege eine Verknüpfung zu einem Spiel oder einem bestimmten Server auf dem Desktop an. Doppelklicken und du bist drin, ohne zuerst den Launcher zu öffnen.</value>
+  </data>
+  <data name="Shortcut_PickHint" xml:space="preserve">
+    <value>Wähle aus Favoriten oder zuletzt gespielt. Server-ID und Privatserver-Code werden automatisch eingetragen.</value>
+  </data>
+  <data name="Shortcut_NoteBody" xml:space="preserve">
+    <value>Eine placeId-Verknüpfung, die weiterhin über Luckstrap startet. Gib eine Server-ID ein, um diesem Server beizutreten; lass das Feld leer für den öffentlichen Server.</value>
+  </data>
+  <data name="Integrations_WebDiscord_Desc" xml:space="preserve">
+    <value>Startet eine arRPC-Brücke auf 127.0.0.1:1337, damit Discord im Browser den Spielstatus anzeigen kann. Erfordert das WebRichPresence-Plugin. Spielcover werden im Browser nicht angezeigt.</value>
+  </data>
+  <data name="Logs_Help" xml:space="preserve">
+    <value>Bei jedem Start wird ein Protokoll geschrieben. Wähle links eine Datei aus und lies sie rechts.</value>
+  </data>
+  <data name="Network_Help" xml:space="preserve">
+    <value>Testet jede Roblox-Domain, die der Client tatsächlich verwendet. Wenn du kein Spiel betreten kannst, führe diesen Test zuerst aus, um zu sehen, welcher Schritt fehlschlägt.</value>
+  </data>
+  <data name="Network_Explain" xml:space="preserve">
+    <value>Eine fehlgeschlagene Prüfung der Client-Bereitstellung verhindert den Spielstart. Eine fehlgeschlagene Prüfung des Serverstandorts blendet nur das Rechenzentrum aus.</value>
+  </data>
+  <data name="QuickLaunch_Help" xml:space="preserve">
+    <value>Füge eine Place-ID, einen Spiellink oder einen roblox://-Link ein, um einen Startlink zu erstellen oder das Spiel zu starten.</value>
+  </data>
+  <data name="QuickLaunch_FromRecentHint" xml:space="preserve">
+    <value>Server, denen du kürzlich beigetreten bist. Wenn du einen auswählst, werden Spiel und Privatserver-Code unten eingetragen.</value>
+  </data>
+  <data name="QuickLaunch_Note" xml:space="preserve">
+    <value>„Spiel starten“ startet den Client über das offizielle Roblox-Protokoll. Lass den Privatserver-Code für den öffentlichen Server leer. Links können geteilt werden.</value>
+  </data>
+  <data name="Recent_Help" xml:space="preserve">
+    <value>Speichert die letzten 50 Server. Bleibt nach Neustarts erhalten.</value>
+  </data>
+  <data name="Recent_Privacy" xml:space="preserve">
+    <value>Lokal gespeichert. Enthält die Serverinformationen, die zum erneuten Beitreten nötig sind.</value>
+  </data>
+  <data name="Region_Help" xml:space="preserve">
+    <value>Wähle ein Spiel und eine Region und tritt dann einem Server in dieser Region bei.</value>
+  </data>
+  <data name="Region_Note" xml:space="preserve">
+    <value>Die Serverliste stammt von der offiziellen Roblox-API. Beim Filtern nach Region wird jeder Server einzeln abgefragt. Server, deren Standort nicht ermittelt werden kann, werden als unbekannt angezeigt und können trotzdem betreten werden.</value>
+  </data>
+  <data name="Versions_Help" xml:space="preserve">
+    <value>Jedes Roblox-Update hinterlässt hier ein Paket. Die verwendete Version ist markiert und kann nicht gelöscht werden.</value>
+  </data>
+  <data name="Accounts_NoticeMessage" xml:space="preserve">
+    <value>Mit Windows DPAPI verschlüsselt und nur auf diesem Rechner unter diesem Konto entschlüsselbar. Teile den Luckstrap-Ordner nicht.</value>
+  </data>
+  <data name="Dlg_001" xml:space="preserve">
+    <value>Nicht angemeldet</value>
+  </data>
+  <data name="Dlg_002" xml:space="preserve">
+    <value>Konto wechseln</value>
+  </data>
+  <data name="Dlg_003" xml:space="preserve">
+    <value>Konto kann nicht gelesen werden</value>
+  </data>
+  <data name="Dlg_004" xml:space="preserve">
+    <value>Gespeichert </value>
+  </data>
+  <data name="Dlg_005" xml:space="preserve">
+    <value>Keine Anmeldung gefunden</value>
+  </data>
+  <data name="Dlg_006" xml:space="preserve">
+    <value>Bereits gespeichert</value>
+  </data>
+  <data name="Dlg_007" xml:space="preserve">
+    <value>Das Konto, mit dem du angemeldet bist, ist bereits in der Liste.</value>
+  </data>
+  <data name="Dlg_008" xml:space="preserve">
+    <value>Kontoinformationen werden abgerufen...</value>
+  </data>
+  <data name="Dlg_009" xml:space="preserve">
+    <value>Gespeichert, aber das Konto konnte nicht ermittelt werden</value>
+  </data>
+  <data name="Dlg_010" xml:space="preserve">
+    <value>Kontoinformationen konnten nicht abgerufen werden; die Zugangsdaten sind möglicherweise abgelaufen oder das Netzwerk ist nicht verfügbar. Unter einem temporären Namen gespeichert, der umbenannt werden kann.</value>
+  </data>
+  <data name="Dlg_011" xml:space="preserve">
+    <value>Gespeichert</value>
+  </data>
+  <data name="Dlg_012" xml:space="preserve">
+    <value>Wähle zuerst eines aus</value>
+  </data>
+  <data name="Dlg_013" xml:space="preserve">
+    <value>Wähle das Konto, zu dem gewechselt werden soll, in der Liste links aus.</value>
+  </data>
+  <data name="Dlg_014" xml:space="preserve">
+    <value>Roblox läuft noch</value>
+  </data>
+  <data name="Dlg_015" xml:space="preserve">
+    <value>Beende Roblox vollständig, bevor du das Konto wechselst.</value>
+  </data>
+  <data name="Dlg_016" xml:space="preserve">
+    <value>Beim ersten Wechsel wird die aktuelle Anmeldung nach RobloxCookies.dat.luckstrap-bak gesichert.</value>
+  </data>
+  <data name="Dlg_017" xml:space="preserve">
+    <value>Konto wechseln</value>
+  </data>
+  <data name="Dlg_018" xml:space="preserve">
+    <value>Gewechselt</value>
+  </data>
+  <data name="Dlg_019" xml:space="preserve">
+    <value>Wähle das Konto, das überschrieben werden soll, in der Liste links aus.</value>
+  </data>
+  <data name="Dlg_020" xml:space="preserve">
+    <value>Derzeit ist keine nutzbare Anmeldung vorhanden. Melde dich zuerst einmal im Spiel an.</value>
+  </data>
+  <data name="Dlg_021" xml:space="preserve">
+    <value>Nichts zu überschreiben</value>
+  </data>
+  <data name="Dlg_022" xml:space="preserve">
+    <value>Die für dieses Konto gespeicherten Zugangsdaten sind mit der aktuellen Anmeldung identisch.</value>
+  </data>
+  <data name="Dlg_023" xml:space="preserve">
+    <value>Beim Überschreiben wird dieser Eintrag durch das Konto ersetzt, mit dem du angemeldet bist; die bisherigen Zugangsdaten werden verworfen.</value>
+  </data>
+  <data name="Dlg_024" xml:space="preserve">
+    <value>Eintrag überschreiben</value>
+  </data>
+  <data name="Dlg_025" xml:space="preserve">
+    <value>Wird aktualisiert...</value>
+  </data>
+  <data name="Dlg_026" xml:space="preserve">
+    <value>Überschrieben</value>
+  </data>
+  <data name="Dlg_027" xml:space="preserve">
+    <value>Wähle das Konto, das umbenannt werden soll, in der Liste links aus.</value>
+  </data>
+  <data name="Dlg_028" xml:space="preserve">
+    <value>Name darf nicht leer sein</value>
+  </data>
+  <data name="Dlg_029" xml:space="preserve">
+    <value>Gib zuerst einen Namen ein.</value>
+  </data>
+  <data name="Dlg_030" xml:space="preserve">
+    <value>Umbenannt</value>
+  </data>
+  <data name="Dlg_031" xml:space="preserve">
+    <value>Wähle das Konto, das gelöscht werden soll, in der Liste links aus.</value>
+  </data>
+  <data name="Dlg_032" xml:space="preserve">
+    <value>Eintrag löschen</value>
+  </data>
+  <data name="Dlg_033" xml:space="preserve">
+    <value>Gelöscht</value>
+  </data>
+  <data name="Dlg_034" xml:space="preserve">
+    <value>Der Eintrag wurde aus der Liste entfernt.</value>
+  </data>
+  <data name="Dlg_035" xml:space="preserve">
+    <value>Einen Moment</value>
+  </data>
+  <data name="Dlg_036" xml:space="preserve">
+    <value>Etwas ist schiefgelaufen</value>
+  </data>
+  <data name="Dlg_037" xml:space="preserve">
+    <value>Konnte nicht gelesen werden</value>
+  </data>
+  <data name="Dlg_038" xml:space="preserve">
+    <value>Neues Profil</value>
+  </data>
+  <data name="Dlg_039" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="Dlg_040" xml:space="preserve">
+    <value>Trage rechts Flag-Namen und Werte ein und klicke dann auf „Änderungen speichern“.</value>
+  </data>
+  <data name="Dlg_041" xml:space="preserve">
+    <value>Derzeit keine FastFlags</value>
+  </data>
+  <data name="Dlg_042" xml:space="preserve">
+    <value>ClientAppSettings.json ist leer. Konfiguriere zuerst etwas auf der FastFlags-Seite.</value>
+  </data>
+  <data name="Dlg_043" xml:space="preserve">
+    <value>Aus der aktuellen ClientAppSettings.json</value>
+  </data>
+  <data name="Dlg_044" xml:space="preserve">
+    <value>Gespeichert</value>
+  </data>
+  <data name="Dlg_045" xml:space="preserve">
+    <value>Kein Profil ausgewählt</value>
+  </data>
+  <data name="Dlg_046" xml:space="preserve">
+    <value>Klicke zuerst links auf ein Profil.</value>
+  </data>
+  <data name="Dlg_047" xml:space="preserve">
+    <value>Gib zuerst einen Profilnamen ein.</value>
+  </data>
+  <data name="Dlg_048" xml:space="preserve">
+    <value>Name bereits vergeben</value>
+  </data>
+  <data name="Dlg_049" xml:space="preserve">
+    <value>Gespeichert</value>
+  </data>
+  <data name="Dlg_050" xml:space="preserve">
+    <value>Profil löschen</value>
+  </data>
+  <data name="Dlg_051" xml:space="preserve">
+    <value>Das Profil wurde aus der Liste entfernt.</value>
+  </data>
+  <data name="Dlg_052" xml:space="preserve">
+    <value>Keine Zeile ausgewählt</value>
+  </data>
+  <data name="Dlg_053" xml:space="preserve">
+    <value>Wähle die zu entfernenden Zeilen aus. Halte Strg gedrückt, um mehrere auszuwählen.</value>
+  </data>
+  <data name="Dlg_054" xml:space="preserve">
+    <value>FastFlags-Datei auswählen</value>
+  </data>
+  <data name="Dlg_055" xml:space="preserve">
+    <value>JSON-Dateien (*.json)|*.json|Alle Dateien (*.*)|*.*</value>
+  </data>
+  <data name="Dlg_056" xml:space="preserve">
+    <value>Nichts zu lesen</value>
+  </data>
+  <data name="Dlg_057" xml:space="preserve">
+    <value>In dieser Datei wurden keine FastFlags gefunden. Sie ist möglicherweise leer oder hat ein nicht unterstütztes Format.</value>
+  </data>
+  <data name="Dlg_058" xml:space="preserve">
+    <value>Importiert</value>
+  </data>
+  <data name="Dlg_059" xml:space="preserve">
+    <value>Dieses Profil ist leer</value>
+  </data>
+  <data name="Dlg_060" xml:space="preserve">
+    <value>Ein leeres Profil zu exportieren ist sinnlos. Füge zuerst einige Flags hinzu.</value>
+  </data>
+  <data name="Dlg_061" xml:space="preserve">
+    <value>FastFlags exportieren</value>
+  </data>
+  <data name="Dlg_062" xml:space="preserve">
+    <value>JSON-Dateien (*.json)|*.json</value>
+  </data>
+  <data name="Dlg_063" xml:space="preserve">
+    <value>Exportiert</value>
+  </data>
+  <data name="Dlg_064" xml:space="preserve">
+    <value>Ein leeres Profil würde alle aktuellen FastFlags löschen, daher wurde es blockiert.</value>
+  </data>
+  <data name="Dlg_065" xml:space="preserve">
+    <value>Starte das Spiel neu, damit dies wirksam wird.</value>
+  </data>
+  <data name="Dlg_066" xml:space="preserve">
+    <value>Profil anwenden</value>
+  </data>
+  <data name="Dlg_067" xml:space="preserve">
+    <value>Angewendet</value>
+  </data>
+  <data name="Dlg_068" xml:space="preserve">
+    <value>Flüssig für schwache PCs</value>
+  </data>
+  <data name="Dlg_069" xml:space="preserve">
+    <value>Wettkampf mit geringer Latenz</value>
+  </data>
+  <data name="Dlg_070" xml:space="preserve">
+    <value>Für integrierte Grafik und ältere Rechner: Schatten und Nachbearbeitung aus, Texturen niedrig. Die Bildratenbegrenzung bleibt unverändert.</value>
+  </data>
+  <data name="Dlg_071" xml:space="preserve">
+    <value>Ausgewogen</value>
+  </data>
+  <data name="Dlg_072" xml:space="preserve">
+    <value>Begrenzt nur die Bildrate; alle anderen Grafikeinstellungen bleiben unverändert.</value>
+  </data>
+  <data name="Dlg_073" xml:space="preserve">
+    <value>Hohe Qualität</value>
+  </data>
+  <data name="Dlg_074" xml:space="preserve">
+    <value>Für Screenshots auf einer dedizierten GPU: Schatten und Texturen auf Maximum, MSAA an.</value>
+  </data>
+  <data name="Dlg_075" xml:space="preserve">
+    <value>Für Matches: hohe Bildrate, niedrige Grafik, Schatten aus, FPS-Zähler in der Ecke.</value>
+  </data>
+  <data name="Dlg_076" xml:space="preserve">
+    <value>Eingabe konnte nicht verarbeitet werden</value>
+  </data>
+  <data name="Dlg_077" xml:space="preserve">
+    <value>Gib eine Place-ID oder einen Link mit /games/&lt;Zahl&gt; ein.</value>
+  </data>
+  <data name="Dlg_078" xml:space="preserve">
+    <value>Bereits in den Favoriten</value>
+  </data>
+  <data name="Dlg_079" xml:space="preserve">
+    <value>Spielinformationen werden abgerufen</value>
+  </data>
+  <data name="Dlg_080" xml:space="preserve">
+    <value>Beim ersten Hinzufügen werden Name und Symbol abgerufen, einen Moment.</value>
+  </data>
+  <data name="Dlg_081" xml:space="preserve">
+    <value>Hinzugefügt, aber Spielinformationen konnten nicht abgerufen werden</value>
+  </data>
+  <data name="Dlg_082" xml:space="preserve">
+    <value>Ein Netzwerkproblem oder der Ort existiert nicht. Der Start ist davon nicht betroffen.</value>
+  </data>
+  <data name="Dlg_083" xml:space="preserve">
+    <value>Zu Favoriten hinzugefügt</value>
+  </data>
+  <data name="Dlg_084" xml:space="preserve">
+    <value>Konnte nicht hinzugefügt werden</value>
+  </data>
+  <data name="Dlg_085" xml:space="preserve">
+    <value>Client gestartet</value>
+  </data>
+  <data name="Dlg_086" xml:space="preserve">
+    <value>Konnte nicht gestartet werden</value>
+  </data>
+  <data name="Dlg_087" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="Dlg_088" xml:space="preserve">
+    <value>Manuell eingeben</value>
+  </data>
+  <data name="Dlg_089" xml:space="preserve">
+    <value>Kein Ort ausgewählt</value>
+  </data>
+  <data name="Dlg_090" xml:space="preserve">
+    <value>Wähle mindestens eines von Desktop und Startmenü aus.</value>
+  </data>
+  <data name="Dlg_091" xml:space="preserve">
+    <value>Konnte nicht erstellt werden</value>
+  </data>
+  <data name="Dlg_092" xml:space="preserve">
+    <value>Verknüpfung erstellt</value>
+  </data>
+  <data name="Dlg_093" xml:space="preserve">
+    <value>Erstellt und gestartet</value>
+  </data>
+  <data name="Dlg_094" xml:space="preserve">
+    <value>Verknüpfung erstellt, aber der Start ist fehlgeschlagen</value>
+  </data>
+  <data name="Dlg_095" xml:space="preserve">
+    <value>Gib zuerst ein Spiel ein</value>
+  </data>
+  <data name="Dlg_096" xml:space="preserve">
+    <value>Um eine Verknüpfung zu löschen, müssen wir wissen, zu welchem Spiel sie gehört.</value>
+  </data>
+  <data name="Dlg_097" xml:space="preserve">
+    <value>Nicht gefunden</value>
+  </data>
+  <data name="Dlg_098" xml:space="preserve">
+    <value>Gelöscht</value>
+  </data>
+  <data name="Dlg_099" xml:space="preserve">
+    <value>Der Protokollordner existiert noch nicht. Starte den Client einmal.</value>
+  </data>
+  <data name="Dlg_100" xml:space="preserve">
+    <value>In diesem Ordner gibt es keine .log-Dateien.</value>
+  </data>
+  <data name="Dlg_101" xml:space="preserve">
+    <value>Protokollordner konnte nicht gelesen werden: </value>
+  </data>
+  <data name="Dlg_102" xml:space="preserve">
+    <value>Datei konnte nicht gelesen werden: </value>
+  </data>
+  <data name="Dlg_103" xml:space="preserve">
+    <value>Ordner konnte nicht geöffnet werden</value>
+  </data>
+  <data name="Dlg_104" xml:space="preserve">
+    <value>Wähle zuerst eine Protokolldatei aus.</value>
+  </data>
+  <data name="Dlg_105" xml:space="preserve">
+    <value>Kein Inhalt</value>
+  </data>
+  <data name="Dlg_106" xml:space="preserve">
+    <value>Protokolldateien (*.log)|*.log|Textdateien (*.txt)|*.txt</value>
+  </data>
+  <data name="Dlg_107" xml:space="preserve">
+    <value>Konnte nicht gespeichert werden</value>
+  </data>
+  <data name="Dlg_108" xml:space="preserve">
+    <value>Roblox-Website</value>
+  </data>
+  <data name="Dlg_109" xml:space="preserve">
+    <value>Client-Bereitstellung (primär)</value>
+  </data>
+  <data name="Dlg_110" xml:space="preserve">
+    <value>Client-Bereitstellung (Backup)</value>
+  </data>
+  <data name="Dlg_111" xml:space="preserve">
+    <value>Spielinformationen</value>
+  </data>
+  <data name="Dlg_112" xml:space="preserve">
+    <value>Spiel-Thumbnails</value>
+  </data>
+  <data name="Dlg_113" xml:space="preserve">
+    <value>Place-ID-Abfrage</value>
+  </data>
+  <data name="Dlg_114" xml:space="preserve">
+    <value>Benutzerinformationen</value>
+  </data>
+  <data name="Dlg_115" xml:space="preserve">
+    <value>Serverstandort</value>
+  </data>
+  <data name="Dlg_116" xml:space="preserve">
+    <value>Wird getestet</value>
+  </data>
+  <data name="Dlg_117" xml:space="preserve">
+    <value>Verbindung wird hergestellt</value>
+  </data>
+  <data name="Dlg_118" xml:space="preserve">
+    <value>Alle bestanden</value>
+  </data>
+  <data name="Dlg_119" xml:space="preserve">
+    <value>Kopiert</value>
+  </data>
+  <data name="Dlg_120" xml:space="preserve">
+    <value>In die Zwischenablage kopiert.</value>
+  </data>
+  <data name="Dlg_121" xml:space="preserve">
+    <value>Konnte nicht kopiert werden</value>
+  </data>
+  <data name="Dlg_122" xml:space="preserve">
+    <value>Wird gestartet; das Fenster erscheint möglicherweise erst nach einigen Sekunden.</value>
+  </data>
+  <data name="Dlg_123" xml:space="preserve">
+    <value>Konnte nicht geöffnet werden</value>
+  </data>
+  <data name="Dlg_124" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Dlg_125" xml:space="preserve">
+    <value>Reserviert</value>
+  </data>
+  <data name="Dlg_126" xml:space="preserve">
+    <value>Öffentlich</value>
+  </data>
+  <data name="Dlg_127" xml:space="preserve">
+    <value>Das Löschen kann nicht rückgängig gemacht werden. Fortfahren?</value>
+  </data>
+  <data name="Dlg_128" xml:space="preserve">
+    <value>Zuletzt gespielt löschen</value>
+  </data>
+  <data name="Dlg_129" xml:space="preserve">
+    <value>Die Regionsliste konnte nicht geladen werden. Regionen sind weiterhin unter „Alle Server anzeigen“ verfügbar.</value>
+  </data>
+  <data name="Dlg_130" xml:space="preserve">
+    <value>Regionsliste nicht verfügbar</value>
+  </data>
+  <data name="Dlg_131" xml:space="preserve">
+    <value>Die Rechenzentrumstabelle konnte nicht abgerufen werden. Wähle einen Server manuell unter „Alle Server anzeigen“ aus.</value>
+  </data>
+  <data name="Dlg_132" xml:space="preserve">
+    <value>Gib eine Place-ID ein und wähle eine Region.</value>
+  </data>
+  <data name="Dlg_133" xml:space="preserve">
+    <value>Die Regionsliste konnte nicht geladen werden. „Alle Server anzeigen“ funktioniert weiterhin.</value>
+  </data>
+  <data name="Dlg_134" xml:space="preserve">
+    <value>Wähle zuerst eine Region</value>
+  </data>
+  <data name="Dlg_135" xml:space="preserve">
+    <value>Wähle einen Eintrag aus dem Dropdown oben.</value>
+  </data>
+  <data name="Dlg_136" xml:space="preserve">
+    <value>Suche läuft</value>
+  </data>
+  <data name="Dlg_137" xml:space="preserve">
+    <value>Abfrage läuft</value>
+  </data>
+  <data name="Dlg_138" xml:space="preserve">
+    <value>Zuerst wird die Serverliste abgerufen, dann werden die Regionen einzeln geprüft; 100 Server dauern etwa zehn Sekunden.</value>
+  </data>
+  <data name="Dlg_139" xml:space="preserve">
+    <value>Keine Server gefunden</value>
+  </data>
+  <data name="Dlg_140" xml:space="preserve">
+    <value>Dieser Ort hat möglicherweise keine öffentlichen Server oder die API ist nicht verfügbar.</value>
+  </data>
+  <data name="Dlg_141" xml:space="preserve">
+    <value>Keine Server gefunden.</value>
+  </data>
+  <data name="Dlg_142" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Dlg_143" xml:space="preserve">
+    <value>Es wurden keine Regionsdaten zurückgegeben; du bist möglicherweise abgemeldet oder die API ist nicht verfügbar. Servern kann trotzdem beigetreten werden.</value>
+  </data>
+  <data name="Dlg_144" xml:space="preserve">
+    <value>Abfrage fehlgeschlagen</value>
+  </data>
+  <data name="Dlg_145" xml:space="preserve">
+    <value>Wird gescannt...</value>
+  </data>
+  <data name="Dlg_146" xml:space="preserve">
+    <value>In Verwendung (Player + Studio)</value>
+  </data>
+  <data name="Dlg_147" xml:space="preserve">
+    <value>In Verwendung (Player)</value>
+  </data>
+  <data name="Dlg_148" xml:space="preserve">
+    <value>In Verwendung (Studio)</value>
+  </data>
+  <data name="Dlg_149" xml:space="preserve">
+    <value>Keine Versionspakete gefunden</value>
+  </data>
+  <data name="Dlg_150" xml:space="preserve">
+    <value>Nichts ausgewählt</value>
+  </data>
+  <data name="Dlg_151" xml:space="preserve">
+    <value>Markiere die Versionen, die du löschen möchtest. Die verwendete Version kann nicht gelöscht werden.</value>
+  </data>
+  <data name="Dlg_152" xml:space="preserve">
+    <value>Löschen bestätigen</value>
+  </data>
+  <data name="Dlg_153" xml:space="preserve">
+    <value>Wird gelöscht</value>
+  </data>
+  <data name="Dlg_154" xml:space="preserve">
+    <value>Schließe das Fenster nicht; die Liste wird nach Abschluss aktualisiert.</value>
+  </data>
+  <data name="Dlg_155" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Dlg_156" xml:space="preserve">
+    <value>Teilweise erledigt</value>
+  </data>
+  <data name="DlgF_SavedNoLogin" xml:space="preserve">
+    <value>{0} gespeichert · keine Anmeldung erkannt</value>
+  </data>
+  <data name="DlgF_SavedCount" xml:space="preserve">
+    <value>{0} gespeichert</value>
+  </data>
+  <data name="DlgF_CookieMissing" xml:space="preserve">
+    <value>{0} wurde nicht gefunden. Melde dich einmal im Spiel an und komm dann zurück.</value>
+  </data>
+  <data name="DlgF_AccountN" xml:space="preserve">
+    <value>Konto {0}</value>
+  </data>
+  <data name="DlgF_Switched" xml:space="preserve">
+    <value>Die aktuelle Anmeldung ist jetzt {0}. Wenn das Spiel dich als abgemeldet anzeigt, sind die Zugangsdaten abgelaufen; melde dich erneut an und überschreibe diesen Eintrag.</value>
+  </data>
+  <data name="DlgF_Overwritten" xml:space="preserve">
+    <value>„{0}“ verweist jetzt auf das aktuelle Konto.</value>
+  </data>
+  <data name="DlgF_Renamed" xml:space="preserve">
+    <value>Die Bezeichnung ist jetzt „{0}“.</value>
+  </data>
+  <data name="DlgF_ProfileMeta" xml:space="preserve">
+    <value>{0} Flags · {1:MM-dd HH:mm}</value>
+  </data>
+  <data name="DlgF_ProfileList" xml:space="preserve">
+    <value>Profile ({0})</value>
+  </data>
+  <data name="DlgF_ConfigName" xml:space="preserve">
+    <value>Aktuelle Konfiguration {0:MM-dd HH-mm}</value>
+  </data>
+  <data name="DlgF_SnapshotSaved" xml:space="preserve">
+    <value>Die aktuellen {0} Flags wurden als „{1}“ gespeichert.</value>
+  </data>
+  <data name="DlgF_NameTaken" xml:space="preserve">
+    <value>Ein Profil namens „{0}“ existiert bereits. Wähle einen anderen Namen.</value>
+  </data>
+  <data name="DlgF_SavedDetail" xml:space="preserve">
+    <value>„{0}“, {1} Flags.</value>
+  </data>
+  <data name="DlgF_Imported" xml:space="preserve">
+    <value>„{0}“ importiert, {1} Flags. Noch nicht angewendet.</value>
+  </data>
+  <data name="DlgF_Exported" xml:space="preserve">
+    <value>{0} Flags nach {1} geschrieben.</value>
+  </data>
+  <data name="DlgF_Applied" xml:space="preserve">
+    <value>„{0}“ angewendet, {1} Flags. Wird beim nächsten Start wirksam.</value>
+  </data>
+  <data name="DlgF_AlreadyFavorite" xml:space="preserve">
+    <value>PlaceId {0} ist bereits in der Liste.</value>
+  </data>
+  <data name="DlgF_ShortcutMissing" xml:space="preserve">
+    <value>Weder auf dem Desktop noch im Startmenü gibt es eine {0}.lnk.</value>
+  </data>
+  <data name="DlgF_ShortcutDeleted" xml:space="preserve">
+    <value>{0} Kopien von {1}.lnk gelöscht.</value>
+  </data>
+  <data name="DlgF_NoSearchHit" xml:space="preserve">
+    <value>Keine Zeilen mit „{0}“ gefunden.</value>
+  </data>
+  <data name="DlgF_TestingCount" xml:space="preserve">
+    <value>{0} Prüfungen, nacheinander.</value>
+  </data>
+  <data name="DlgF_Timeout" xml:space="preserve">
+    <value>Zeitüberschreitung (keine Antwort nach {0} ms)</value>
+  </data>
+  <data name="DlgF_AllPassed" xml:space="preserve">
+    <value>Alle {0} Prüfungen bestanden, das Netzwerk ist in Ordnung.</value>
+  </data>
+  <data name="DlgF_SomeFailed" xml:space="preserve">
+    <value>{0} fehlgeschlagen</value>
+  </data>
+  <data name="DlgF_FailedDetail" xml:space="preserve">
+    <value>Bestanden: {0}, fehlgeschlagen: {1}. Fehlgeschlagene Zeilen sind mit ✗ markiert.</value>
+  </data>
+  <data name="DlgF_ReportTitle" xml:space="preserve">
+    <value>Luckstrap-Netzwerktest {0:yyyy-MM-dd HH:mm:ss}</value>
+  </data>
+  <data name="DlgF_PlayedHours" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
+  <data name="DlgF_PlayedMinutes" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="DlgF_RegionSearching" xml:space="preserve">
+    <value>{0} · Serverliste wird abgerufen, dann werden Regionen geprüft; tritt dem ersten Treffer bei.</value>
+  </data>
+  <data name="DlgF_RegionProgress" xml:space="preserve">
+    <value>{0} · geprüft {1}/{2}</value>
+  </data>
+  <data name="DlgF_RegionEmpty" xml:space="preserve">
+    <value>Dieses Spiel hat gerade keinen öffentlichen {0}-Server. Wähle eine andere Region oder einen unter „Alle Server anzeigen“.</value>
+  </data>
+  <data name="DlgF_RegionNoServer" xml:space="preserve">
+    <value>In {0} gibt es keinen Server, dem man beitreten kann.</value>
+  </data>
+  <data name="DlgF_ServerCount" xml:space="preserve">
+    <value>{0} Server gefunden</value>
+  </data>
+  <data name="DlgF_RegionKnown" xml:space="preserve">
+    <value>Für {0} Server ist die Region bekannt.</value>
+  </data>
+  <data name="DlgF_LastModified" xml:space="preserve">
+    <value>Geändert am {0:yyyy-MM-dd HH:mm}</value>
+  </data>
+  <data name="DlgF_VersionSummary" xml:space="preserve">
+    <value>{0} Versionen, insgesamt {1}, {2} löschbar</value>
+  </data>
+  <data name="DlgF_DeletedSummary" xml:space="preserve">
+    <value>{0} Versionen entfernt, {1} freigegeben.</value>
+  </data>
+  <data name="DlgF_DeletePartial" xml:space="preserve">
+    <value>{0} gelöscht, {1} fehlgeschlagen (wahrscheinlich in Verwendung). Details siehe Protokoll.</value>
+  </data>
+  <data name="Account_Tooltip" xml:space="preserve">
+    <value>{0} (@{1})
+Klicken, um das Konto zu wechseln</value>
+  </data>
+  <data name="DlgF_SwitchConfirm" xml:space="preserve">
+    <value>Zu „{0}“ wechseln?
+
+Die aktuelle Anmeldung wird ersetzt; beim nächsten Start wird dieses Konto verwendet.
+
+{1}</value>
+  </data>
+  <data name="DlgF_OverwriteConfirm" xml:space="preserve">
+    <value>„{0}“ mit den aktuellen Zugangsdaten überschreiben?
+
+{1}</value>
+  </data>
+  <data name="DlgF_DeleteConfirm" xml:space="preserve">
+    <value>„{0}“ aus der Liste entfernen?
+
+Nur der gespeicherte Eintrag wird gelöscht. Anmeldestatus und das Konto im Spiel bleiben unverändert.</value>
+  </data>
+  <data name="DlgF_ProfileDeleteConfirm" xml:space="preserve">
+    <value>„{0}“ löschen?
+
+Nur dieses Profil wird entfernt. Die aktive ClientAppSettings.json bleibt unverändert.</value>
+  </data>
+  <data name="DlgF_ApplyConfirm" xml:space="preserve">
+    <value>„{0}“ auf diesem Computer anwenden?
+
+Die aktuellen {1} FastFlags werden durch {2} ersetzt; dies kann nicht rückgängig gemacht werden.
+
+{3}</value>
+  </data>
+  <data name="Log_FileTooLarge" xml:space="preserve">
+    <value>(Datei ist groß; nur die letzten 4 MB werden angezeigt)</value>
+  </data>
+  <data name="DlgF_DeleteVersionsConfirm" xml:space="preserve">
+    <value>Diese {0} Versionspakete löschen? Dadurch werden {1} freigegeben.
+
+{2}
+
+Wenn das Spiel eine davon später benötigt, lädt der Client sie erneut herunter.</value>
+  </data>
+  <data name="Shortcut_AddToShortcut" xml:space="preserve">
+    <value>Zur Verknüpfung hinzufügen</value>
+  </data>
+  <data name="Shortcut_Creating" xml:space="preserve">
+    <value>Verknüpfung wird erstellt</value>
+  </data>
+  <data name="Hub_Games_Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Studio_Help" xml:space="preserve">
+    <value>Starte Roblox Studio von hier. Falls es noch nicht installiert ist, wird es in den Luckstrap-Ordner heruntergeladen.</value>
+  </data>
+  <data name="Studio_Missing_Installable" xml:space="preserve">
+    <value>Roblox Studio ist nicht installiert. Es wird in den unten stehenden Ordner heruntergeladen.</value>
+  </data>
+  <data name="Studio_Launch" xml:space="preserve">
+    <value>Studio starten</value>
+  </data>
+  <data name="Studio_OpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="Studio_Installed" xml:space="preserve">
+    <value>Roblox Studio ist installiert</value>
+  </data>
+  <data name="Studio_Missing" xml:space="preserve">
+    <value>Roblox Studio ist nicht installiert</value>
+  </data>
+  <data name="Studio_Options" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="Studio_CheckUpdates" xml:space="preserve">
+    <value>Vor dem Start nach Updates suchen</value>
+  </data>
+  <data name="Studio_CheckUpdates_Description" xml:space="preserve">
+    <value>Deaktivieren, um direkt die installierte Version zu starten. Update-Prüfung und Mod-Injektion werden übersprungen.</value>
+  </data>
+  <data name="Studio_Launched" xml:space="preserve">
+    <value>Studio wird gestartet</value>
+  </data>
+  <data name="Studio_LaunchFailed" xml:space="preserve">
+    <value>Studio konnte nicht gestartet werden</value>
+  </data>
+  <data name="Studio_FolderFailed" xml:space="preserve">
+    <value>Ordner konnte nicht geöffnet werden</value>
+  </data>
+  <data name="Studio_Install" xml:space="preserve">
+    <value>Studio installieren</value>
+  </data>
+  <data name="LaunchMenu_InstallRobloxStudio" xml:space="preserve">
+    <value>Roblox Studio installieren</value>
+  </data>
+  <data name="LaunchMenu_InstallRobloxStudio_Description" xml:space="preserve">
+    <value>Wird in den Ordner „Versions“ von Luckstrap heruntergeladen.</value>
+  </data>
+  <data name="Studio_LocalFile" xml:space="preserve">
+    <value>Lokale Dateien</value>
+  </data>
+  <data name="Studio_LocalFile_Header" xml:space="preserve">
+    <value>Lokale Place-Datei</value>
+  </data>
+  <data name="Studio_LocalFile_Description" xml:space="preserve">
+    <value>Wähle eine .rbxl- oder .rbxlx-Datei aus, um sie in Studio zu öffnen, oder erstelle eine Desktop-Verknüpfung dafür.</value>
+  </data>
+  <data name="Studio_Open" xml:space="preserve">
+    <value>Öffnen</value>
+  </data>
+  <data name="Studio_CreateShortcut" xml:space="preserve">
+    <value>Verknüpfung erstellen</value>
+  </data>
+  <data name="Studio_PickFile" xml:space="preserve">
+    <value>Place-Datei auswählen</value>
+  </data>
+  <data name="Studio_ShortcutCreated" xml:space="preserve">
+    <value>Verknüpfung erstellt</value>
+  </data>
+  <data name="Studio_ShortcutExists" xml:space="preserve">
+    <value>Verknüpfung existiert bereits</value>
+  </data>
+  <data name="Studio_ShortcutFailed" xml:space="preserve">
+    <value>Verknüpfung konnte nicht erstellt werden</value>
   </data>
 </root>
