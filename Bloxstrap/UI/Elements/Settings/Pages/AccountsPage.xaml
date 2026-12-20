@@ -50,7 +50,8 @@
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                     </Border>
-                    <Ellipse>
+                    <!-- 头像默认透明，图片下完由代码淡入，别让首字母被硬切掉 -->
+                    <Ellipse x:Name="CurrentAvatar" Opacity="0">
                         <Ellipse.Fill>
                             <ImageBrush x:Name="CurrentAvatarBrush" Stretch="UniformToFill" />
                         </Ellipse.Fill>

@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Animation;
 
 using Bloxstrap.Integrations;
 
@@ -79,6 +80,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 _currentUserId = account.UserId;
                 _avatarUserId = 0;
                 CurrentAvatarBrush.ImageSource = null;
+                CurrentAvatar.BeginAnimation(OpacityProperty, null);
+                CurrentAvatar.Opacity = 0;
             }
 
             CurrentName.Text = account.Title;
@@ -112,6 +115,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             CurrentAvatarBrush.ImageSource = image;
             CurrentInitial.Visibility = Visibility.Collapsed;
             _avatarUserId = userId;
+
+            // 头像淡入，首字母直接切掉会闪一下
+            var fade = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+            CurrentAvatar.BeginAnimation(OpacityProperty, fade);
         }
 
         // ── 列表 ──────────────────────────────────────────────────────

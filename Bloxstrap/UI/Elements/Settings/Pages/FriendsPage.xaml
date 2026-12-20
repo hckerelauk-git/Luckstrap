@@ -116,7 +116,29 @@
                                                                    VerticalAlignment="Center"
                                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                                                     </Border>
+                                                    <!-- 头像下完之前是透明的，Avatar 从空变成有图时淡入，不硬切首字母 -->
                                                     <Ellipse>
+                                                        <Ellipse.Style>
+                                                            <Style TargetType="Ellipse">
+                                                                <Setter Property="Opacity" Value="1" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Avatar}" Value="{x:Null}">
+                                                                        <Setter Property="Opacity" Value="0" />
+                                                                        <DataTrigger.ExitActions>
+                                                                            <BeginStoryboard>
+                                                                                <Storyboard>
+                                                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.22">
+                                                                                        <DoubleAnimation.EasingFunction>
+                                                                                            <CubicEase EasingMode="EaseOut" />
+                                                                                        </DoubleAnimation.EasingFunction>
+                                                                                    </DoubleAnimation>
+                                                                                </Storyboard>
+                                                                            </BeginStoryboard>
+                                                                        </DataTrigger.ExitActions>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Ellipse.Style>
                                                         <Ellipse.Fill>
                                                             <ImageBrush ImageSource="{Binding Avatar}" Stretch="UniformToFill" />
                                                         </Ellipse.Fill>

@@ -95,6 +95,11 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         // 连续失败次数，用来把轮询间隔从 60s 拉到 120s / 300s，成功或手动重试清零
         private int _failStreak;
 
+        // 计数数字滚动：记着上一次显示的值，新值来了从旧值缓动过去
+        private DispatcherTimer? _countAnim;
+        private int _shownCount = -1;
+        private int _shownInGame = -1;
+
         public FriendsPage()
         {
             InitializeComponent();
@@ -111,6 +116,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 _timer.Stop();
                 _cts?.Cancel();
+                _countAnim?.Stop();
+                _countAnim = null;
             };
         }
 
@@ -143,7 +150,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 {
                     _friends = new();
                     SectionList.ItemsSource = null;
-                    CountText.Text = "";
+                    ClearCount();
                     SetState(Strings.Friends_NotLoggedIn, SymbolRegular.People24, false);
                     return;
                 }
@@ -169,7 +176,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 {
                     _friends = new();
                     SectionList.ItemsSource = null;
-                    CountText.Text = "";
+                    ClearCount();
                     SetState(Strings.Friends_LoadFailed, SymbolRegular.Warning24, true);
                     return;
                 }
@@ -271,7 +278,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 // 已经列出好友就别把列表清掉，原因挂在上面那条提示里
                 if (_friends.Count == 0)
                 {
-                    CountText.Text = "";
+                    ClearCount();
                     SetState(String.Format(Strings.Friends_LoadFailed_Detail, Describe(ex)), SymbolRegular.Warning24, true);
                 }
 
@@ -300,7 +307,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 SectionList.ItemsSource = null;
                 _rendered = new();
-                CountText.Text = "";
+                ClearCount();
                 SetState(Strings.Friends_Empty, SymbolRegular.People24, false);
                 return;
             }
@@ -343,7 +350,64 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
             int inGame = items.Count(x => x.Rank == 0);
 
-            CountText.Text = String.Format(Strings.Friends_Count, items.Count, inGame);
+            AnimateCount(items.Count, inGame);
+        }
+
+        /// <summary>清空计数，同时停掉还没滚完的动画。</summary>
+        private void ClearCount()
+        {
+            _countAnim?.Stop();
+            _countAnim = null;
+            _shownCount = -1;
+            _shownInGame = -1;
+            CountText.Text = "";
+        }
+
+        /// <summary>
+        /// 好友数变化时数字从旧值缓动到新值（360ms，ease-out）。首次显示或数值没变直接写文本，
+        /// 不折腾。轮询每 60 秒一次，数字变了才动一下，不会一直闪。
+        /// </summary>
+        private void AnimateCount(int count, int inGame)
+        {
+            _countAnim?.Stop();
+            _countAnim = null;
+
+            int fromCount = _shownCount < 0 ? count : _shownCount;
+            int fromInGame = _shownInGame < 0 ? inGame : _shownInGame;
+
+            _shownCount = count;
+            _shownInGame = inGame;
+
+            if (fromCount == count && fromInGame == inGame)
+            {
+                CountText.Text = String.Format(Strings.Friends_Count, count, inGame);
+                return;
+            }
+
+            DateTime started = DateTime.UtcNow;
+            TimeSpan duration = TimeSpan.FromMilliseconds(360);
+
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
+
+            timer.Tick += (_, _) =>
+            {
+                double t = Math.Clamp((DateTime.UtcNow - started).TotalMilliseconds / duration.TotalMilliseconds, 0, 1);
+                double eased = 1 - Math.Pow(1 - t, 3);
+
+                int c = (int)Math.Round(fromCount + (count - fromCount) * eased);
+                int g = (int)Math.Round(fromInGame + (inGame - fromInGame) * eased);
+
+                CountText.Text = String.Format(Strings.Friends_Count, c, g);
+
+                if (t >= 1)
+                {
+                    timer.Stop();
+                    CountText.Text = String.Format(Strings.Friends_Count, count, inGame);
+                }
+            };
+
+            _countAnim = timer;
+            timer.Start();
         }
 
         private FriendItem MakeItem(FriendEntry friend)
