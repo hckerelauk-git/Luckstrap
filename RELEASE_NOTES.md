@@ -6,18 +6,29 @@
 - Settings search: the box above the sidebar filters pages. Ctrl+F focuses it, Ctrl+S saves.
 - Update downloads are verified with SHA-256 against `SHA256SUMS.txt` from the release when the file is present.
 - Automated tests: `Bloxstrap.Tests` covers version parsing, the update service, crash report redaction and localisation resources. CI runs them before every build.
+- Settings → Appearance shows the theme presets as colour swatches (background, sidebar, accent and text preview) instead of a plain drop-down.
+- The friends list shows a spinner on first load and its cards fade in. Check for updates shows a spinner while checking.
+- Hovering a settings card fades the highlight in and out instead of switching instantly.
 
 **Changes**
 
 - The Save button stays disabled until something actually changes, and closing with unsaved changes warns for every setting, not only FastFlags.
 - The settings window remembers its position on monitors placed left of or above the main screen.
 - The issue templates and crash help links point at the Luckstrap wiki instead of the upstream Bloxstrap pages.
+- Page transitions in the settings window are a little snappier (220 ms).
+- Dependency bumps: Microsoft.Windows.CsWin32 0.3.382, System.Security.Cryptography.ProtectedData 11.0.1.
 
 **Fixes**
 
 - Picking "System default" after another language no longer keeps the previous language.
 - Comparing a three-part version with a four-part one (3.5.0 against 3.5.0.0) no longer reports a newer version.
 - Exporting diagnostic data over an existing file no longer leaves a corrupt archive behind.
+- Exporting a custom theme over an existing file no longer leaves a corrupt archive behind.
+- Renaming the selected custom theme now updates the saved selection, so editing, exporting or deleting it no longer looks in the old folder.
+- The accounts page clears the previous account's avatar when switching accounts and ignores late avatar downloads for the old account.
+- Refreshing the friends list while a load is already running is queued instead of being dropped.
+- The logs page clears the old log when the list is refreshed, and typing in the search box no longer wipes the "no log files" message.
+- Opening the mods folder creates it first if it does not exist yet.
 - The settings window position is no longer saved when closing is cancelled.
 - A cached update file that fails verification is downloaded again instead of being reused forever.
 - Partial update downloads and stale packages are cleaned up once an update is in place.
