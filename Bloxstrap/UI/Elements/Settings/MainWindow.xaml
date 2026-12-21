@@ -133,6 +133,13 @@
                 </ui:NavigationFluent.Footer>
             </ui:NavigationFluent>
 
+            <!-- 搜索结果：匹配的页面 + 页面里的具体设置项，点一下直接跳过去 -->
+            <ListBox x:Name="SearchResultsList" Grid.Row="1" Grid.Column="0" Margin="0,8,12,0"
+                     Background="Transparent" BorderThickness="0" Padding="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     Visibility="Collapsed"
+                     SelectionChanged="OnSearchResultSelected" />
+
             <!-- 搜索没有命中时压在导航区域上的提示 -->
             <TextBlock x:Name="SearchNoResults" Grid.Row="1" Grid.Column="0" Margin="12,12,12,0" VerticalAlignment="Top"
                        Text="{x:Static resources:Strings.Menu_Search_NoResults}" FontSize="12" TextWrapping="Wrap"

@@ -161,7 +161,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
                     return;
 
                 App.Settings.Prop.ShowFriends = next;
-                App.Settings.Save();
+                // 这里不能顺手 Save()：会把其它页还没保存的改动一起写盘，快照还对不上
 
                 foreach (Window window in Application.Current.Windows)
                 {
