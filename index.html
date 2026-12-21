@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luckstrap — 更好用的 Roblox 启动器</title>
+<meta name="description" content="Luckstrap 是开源的 Roblox 启动器：FastFlags 调优、主题外观、好友列表、账号切换、自动更新与崩溃报告，免费开源。">
+<meta name="theme-color" content="#060B08">
+<meta property="og:title" content="Luckstrap — 更好用的 Roblox 启动器">
+<meta property="og:description" content="FastFlags 调优、主题外观、好友列表、账号切换、自动更新与崩溃报告，免费开源。">
+<meta property="og:image" content="https://hckerelauk-git.github.io/Luckstrap/assets/og.png">
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root {
+    --bg: #060B08;
+    --bg-2: #0B1710;
+    --fg: #F2F7F3;
+    --fg-2: #9BB3A2;
+    --fg-3: #6E8578;
+    --green: #3DDC5A;
+    --green-2: #2FBF4A;
+    --yellow: #FFC83D;
+    --card: rgba(255,255,255,0.045);
+    --line: rgba(61,220,90,0.22);
+    --radius: 20px;
+    --sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--sans);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 50% -10%, rgba(47,191,74,0.20), transparent 65%),
+      radial-gradient(700px 500px at 90% 30%, rgba(255,200,61,0.06), transparent 60%),
+      linear-gradient(180deg, #07110B 0%, #060B08 40%, #08130C 100%);
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(61,220,90,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,220,90,0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+    -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(6,11,8,0.72); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-in { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: .3px; }
+  .brand img { width: 30px; height: 30px; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--fg-2); }
+  .nav-links a:hover { color: var(--fg); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--green); color: #04170A; box-shadow: 0 10px 34px rgba(61,220,90,0.35); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 40px rgba(61,220,90,0.5); }
+  .btn-ghost { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.14); color: var(--fg); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.09); }
+  .btn-sm { padding: 8px 16px; font-size: 13.5px; border-radius: 10px; }
+
+  /* ---------- hero ---------- */
+  header { padding: 150px 0 70px; }
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    color: #8DF39D; background: rgba(61,220,90,0.12); border: 1px solid rgba(61,220,90,0.35);
+  }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+  h1 { margin: 20px 0 14px; font-size: clamp(42px, 5.6vw, 64px); line-height: 1.12; font-weight: 800; letter-spacing: -.5px; }
+  h1 em { font-style: normal; color: var(--green); }
+  .lead { font-size: 18px; color: var(--fg-2); max-width: 520px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px; font-size: 13.5px; color: var(--fg-3); }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot-ok { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+  /* mock window */
+  .mock {
+    border-radius: 22px; overflow: hidden; background: #0C1711;
+    border: 1px solid rgba(61,220,90,0.28);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.4);
+    transform: perspective(1400px) rotateY(-6deg) rotateX(2deg);
+    transition: transform .4s ease;
+  }
+  .mock:hover { transform: perspective(1400px) rotateY(-2deg) rotateX(0deg); }
+  .mock-bar { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .mock-bar b { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .mock-bar span { margin-left: 8px; font-size: 12px; color: var(--fg-3); }
+  .mock-body { display: flex; min-height: 330px; }
+  .mock-side { width: 148px; padding: 14px 10px; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 8px; }
+  .mock-side div { height: 26px; border-radius: 8px; background: rgba(255,255,255,0.05); }
+  .mock-side div.on { background: rgba(61,220,90,0.20); border: 1px solid rgba(61,220,90,0.45); }
+  .mock-main { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
+  .mock-search { height: 36px; border-radius: 10px; display: flex; align-items: center; gap: 9px; padding: 0 12px; font-size: 12.5px; color: var(--fg-2); background: rgba(255,255,255,0.06); border: 1px solid rgba(61,220,90,0.45); }
+  .mock-search i { width: 11px; height: 11px; border: 2.5px solid #8DF39D; border-radius: 50%; display: inline-block; }
+  .mock-row { height: 44px; border-radius: 10px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  .mock-row i { width: 20px; height: 20px; border-radius: 6px; background: rgba(61,220,90,0.22); flex: none; }
+  .mock-row span { flex: 1; height: 7px; border-radius: 4px; background: rgba(255,255,255,0.18); display: block; }
+  .mock-row.warn { border-color: rgba(255,200,61,0.5); background: rgba(255,200,61,0.08); }
+  .mock-row.warn em { font-style: normal; font-size: 10.5px; font-weight: 700; color: #FFD86B; background: rgba(255,200,61,0.18); padding: 2px 8px; border-radius: 999px; }
+
+  /* ---------- sections ---------- */
+  section { padding: 76px 0; }
+  .sec-head { text-align: center; margin-bottom: 44px; }
+  .sec-tag { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--green); text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; margin-top: 10px; letter-spacing: -.3px; }
+  .sec-sub { color: var(--fg-2); margin-top: 10px; font-size: 16px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 24px; transition: transform .2s, border-color .2s, background .2s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(61,220,90,0.5); background: rgba(255,255,255,0.06); }
+  .ico {
+    width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: rgba(61,220,90,0.14); border: 1px solid rgba(61,220,90,0.35); color: #8DF39D; font-size: 19px; font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+  .card p { font-size: 14.5px; color: var(--fg-2); }
+
+  /* download */
+  .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .dl {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .dl .name { font-family: var(--mono); font-size: 14.5px; font-weight: 700; color: #8DF39D; word-break: break-all; }
+  .dl .desc { font-size: 13.5px; color: var(--fg-2); flex: 1; }
+  .dl .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .dl .size { font-size: 12.5px; color: var(--fg-3); }
+  .dl-note {
+    margin-top: 18px; padding: 16px 20px; border-radius: 14px; font-size: 13.5px; color: var(--fg-2);
+    background: rgba(255,200,61,0.06); border: 1px solid rgba(255,200,61,0.25);
+  }
+  .dl-note b { color: var(--yellow); }
+
+  /* changelog */
+  .log { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 30px; }
+  .log-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .log-top h3 { font-size: 20px; font-weight: 800; }
+  .log-top time { font-size: 13px; color: var(--fg-3); }
+  .log ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+  .log li { font-size: 14px; color: var(--fg-2); padding-left: 18px; position: relative; }
+  .log li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .log .more { display: inline-block; margin-top: 18px; font-size: 14px; color: #8DF39D; font-weight: 700; }
+  .log .more:hover { text-decoration: underline; }
+
+  /* footer */
+  footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 40px 0 54px; }
+  .foot { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: flex-start; }
+  .foot-links { display: flex; gap: 26px; flex-wrap: wrap; font-size: 14px; color: var(--fg-2); }
+  .foot-links a:hover { color: var(--fg); }
+  .foot-note { margin-top: 22px; font-size: 12.5px; color: var(--fg-3); max-width: 760px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .mock { transform: none; }
+    .grid-3, .dl-grid { grid-template-columns: 1fr; }
+    .log ul { grid-template-columns: 1fr; }
+    .nav-links a:not(.btn) { display: none; }
+    header { padding-top: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#"><img src="assets/logo.png" alt="Luckstrap">Luckstrap</a>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#download">下载</a>
+      <a href="#changelog">更新日志</a>
+      <a href="https://github.com/hckerelauk-git/Luckstrap/wiki" target="_blank" rel="noopener">文档</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="badge"><i></i>v3.6.2 已发布</span>
+      <h1>更好用的<br><em>Roblox 启动器</em></h1>
+      <p class="lead">FastFlags 调优、主题外观、好友列表、账号切换、自动更新与崩溃报告 —— 全部装进一个干净的开源启动器里。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest" target="_blank" rel="noopener">下载 v3.6.2</a>
+        <a class="btn btn-ghost" href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">查看源码</a>
+      </div>
+      <div class="hero-meta">
+        <span><i class="dot-ok"></i>Windows 10 / 11 x64</span>
+        <span><i class="dot-ok"></i>免费 · 开源 MIT</span>
+        <span><i class="dot-ok"></i>自动更新</span>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><b style="background:#FF5F57"></b><b style="background:#FEBC2E"></b><b style="background:#28C840"></b><span>Luckstrap 设置</span></div>
+      <div class="mock-body">
+        <div class="mock-side"><div class="on"></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="mock-main">
+          <div class="mock-search"><i></i>搜索设置</div>
+          <div class="mock-row"><i></i><span></span></div>
+          <div class="mock-row"><i></i><span></span></div>
+          <div class="mock-row warn"><i></i><span></span><em>未保存</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Features</div>
+      <h2>该有的都有</h2>
+      <p class="sec-sub">在 Bloxstrap 的基础上重写与补全，日常用得到的都在设置里。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3>FastFlags 预设</h3>
+        <p>解锁帧率、画质、光照与渲染模式，一键套用预设，也可以直接编辑原始 FastFlags。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🎨</div>
+        <h3>主题与外观</h3>
+        <p>8 套主题色板、自定义主题、启动器风格与图标，设置页可搜索，改没改一眼就知道。</p>
+      </div>
+      <div class="card">
+        <div class="ico">👥</div>
+        <h3>好友列表</h3>
+        <p>卡片式好友网格，按游戏中 / 在线 / 离线分组，一键加入好友正在玩的服务器。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔁</div>
+        <h3>账号切换</h3>
+        <p>保存多个 Roblox 账号，一键切换登录态，不存密码、不多开游戏。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⬇️</div>
+        <h3>自动更新</h3>
+        <p>镜像下载 + SHA-256 校验，缓存损坏自动重下，设置里随时手动检查更新。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🛟</div>
+        <h3>崩溃报告</h3>
+        <p>异常时在本地保存脱敏后的崩溃报告，一键复制或提交 GitHub issue，不会自动上传。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🌐</div>
+        <h3>多语言</h3>
+        <p>简体中文、繁體中文、English、日本語、한국어 等 11 种语言 100% 翻译覆盖。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🗺️</div>
+        <h3>服务器历史</h3>
+        <p>记录玩过的服务器，查看地区与延迟，随时回到上一局。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🧩</div>
+        <h3>Mods 与 Discord</h3>
+        <p>文件模组、自定义光标与字体，Discord Rich Presence 展示正在玩的游戏。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Download</div>
+      <h2>下载</h2>
+      <p class="sec-sub">所有版本都在 <a href="https://github.com/hckerelauk-git/Luckstrap/releases/latest" target="_blank" rel="noopener" style="color:#8DF39D;font-weight:700">GitHub Releases</a>，下载后双击即可运行。</p>
+    </div>
+    <div class="dl-grid">
+      <div class="dl">
+        <div class="name">Luckstrap-full.exe</div>
+        <div class="desc">完整版单文件，自带运行时，什么都不用装，开箱即用（推荐）。</div>
+        <div class="row"><span class="size">约 178 MB</span><a class="btn btn-primary btn-sm" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">下载</a></div>
+      </div>
+      <div class="dl">
+        <div class="name">Luckstrap-lite.exe</div>
+        <div class="desc">轻量版单文件，体积小、启动快，需要系统已安装 .NET 10 桌面运行时。</div>
+        <div class="row"><span class="size">约 13 MB</span><a class="btn btn-ghost btn-sm" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-lite.exe">下载</a></div>
+      </div>
+      <div class="dl">
+        <div class="name">Luckstrap.exe</div>
+        <div class="desc">压缩版单文件，老版本自动更新使用的格式，兼容性最好。</div>
+        <div class="row"><span class="size">约 77 MB</span><a class="btn btn-ghost btn-sm" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap.exe">下载</a></div>
+      </div>
+    </div>
+    <div class="dl-note">
+      <b>校验文件：</b>每个版本的 SHA-256 都在 release 的 <a href="https://github.com/hckerelauk-git/Luckstrap/releases/latest" target="_blank" rel="noopener" style="color:#8DF39D;font-weight:700">SHA256SUMS.txt</a> 里，自动更新也会自动核对。Luckstrap 不会修改 Roblox 客户端本身，但使用第三方启动器请自行评估风险。
+    </div>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Changelog</div>
+      <h2>更新日志</h2>
+    </div>
+    <div class="log">
+      <div class="log-top">
+        <h3>v3.6.2</h3>
+        <time>2026-12-20</time>
+      </div>
+      <ul>
+        <li>好友列表恢复显示名字：接口只返回 id，现在批量查用户资料补全</li>
+        <li>好友在线状态恢复：游戏中 / 在线 / 离线分组和「加入」按钮回来了</li>
+        <li>设置搜索能命中页面内容关键词：搜「更新」「崩溃」「帧率」直接跳到对应页</li>
+        <li>设置页全面重写：搜索设置、Ctrl+S 保存、未保存改动提示</li>
+        <li>设置 → Luckstrap 分区：更新、崩溃报告、行为、诊断</li>
+        <li>自动更新：SHA-256 校验、缓存损坏自动重下、手动检查更新</li>
+        <li>崩溃报告：本地保存、自动脱敏、一键提交 GitHub issue</li>
+        <li>主题色板选择器、设置卡片与头像淡入、好友计数动画</li>
+        <li>11 种语言 100% 翻译覆盖</li>
+      </ul>
+      <a class="more" href="https://github.com/hckerelauk-git/Luckstrap/releases" target="_blank" rel="noopener">查看全部版本 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#"><img src="assets/logo.png" alt="Luckstrap">Luckstrap</a>
+      <div class="foot-links">
+        <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hckerelauk-git/Luckstrap/wiki" target="_blank" rel="noopener">Wiki 文档</a>
+        <a href="https://github.com/hckerelauk-git/Luckstrap/issues" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/hckerelauk-git/Luckstrap/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+    <p class="foot-note">Luckstrap 是开源的第三方 Roblox 启动器（MIT License），与 Roblox Corporation 没有关联，也不是官方产品。Roblox 是 Roblox Corporation 的商标。</p>
+  </div>
+</footer>
+
+</body>
+</html>
