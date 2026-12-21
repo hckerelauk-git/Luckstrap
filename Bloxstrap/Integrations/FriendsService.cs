@@ -1,4 +1,4 @@
-namespace Bloxstrap.Integrations
+﻿namespace Bloxstrap.Integrations
 {
     /// <summary>好友列表里的一个人。</summary>
     public class FriendEntry
@@ -198,15 +198,17 @@ namespace Bloxstrap.Integrations
 
                     var parsed = JsonSerializer.Deserialize<FriendListResponse>(json);
 
-                    // 结构对不上也当这条路径不通，交给下一条
-                    if (parsed is null || parsed.Items.Count == 0)
+                    if (parsed is null)
                     {
-                        if (parsed is null)
-                            App.Logger.WriteLine(LOG_IDENT, $"{url} 返回体解析失败：{Snippet(json)}");
+                        App.Logger.WriteLine(LOG_IDENT, $"{url} 返回体解析失败：{Snippet(json)}");
                         break;
                     }
 
+                    // 200 且解析成功就算这条路径通了；空列表（data: []）是没好友，不是接口不可用
                     reached = true;
+
+                    if (parsed.Items.Count == 0)
+                        break;
 
                     friends.AddRange(parsed.Items);
 
@@ -277,7 +279,7 @@ namespace Bloxstrap.Integrations
                         }
                     }
                 }
-                catch (OperationCanceledException)
+                catch (OperationCanceledException) when (token.IsCancellationRequested)
                 {
                     throw;
                 }

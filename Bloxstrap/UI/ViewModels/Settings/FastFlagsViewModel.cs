@@ -8,7 +8,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
 {
     public class FastFlagsViewModel : NotifyPropertyChangedViewModel
     {
-        private Dictionary<string, object>? _preResetFlags;
+        // 重置开关会触发页面重建 ViewModel（RequestPageReloadEvent → SetupViewModel），
+        // 备份放实例字段会随旧 VM 丢掉，开关弹回且原配置找不回来。放静态字段跨实例保留
+        private static Dictionary<string, object>? _preResetFlags;
 
         public event EventHandler? RequestPageReloadEvent;
         

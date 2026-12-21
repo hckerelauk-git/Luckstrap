@@ -201,7 +201,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                     {
                         _presences = await FriendsService.GetPresenceAsync(cookie, ids, token);
                     }
-                    catch (OperationCanceledException)
+                    catch (OperationCanceledException) when (token.IsCancellationRequested)
                     {
                         throw;
                     }
@@ -215,7 +215,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                             _presences = await FriendsService.GetOnlineFriendsAsync(cookie, account.UserId, token);
                             presenceFallback = true;
                         }
-                        catch (OperationCanceledException)
+                        catch (OperationCanceledException) when (token.IsCancellationRequested)
                         {
                             throw;
                         }
@@ -259,7 +259,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
                 SetPollInterval(true);
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
                 // 页面已经切走，这一轮结果丢掉
             }
@@ -468,7 +468,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
                     return (Id: pair.Key, Image: (ImageSource?)image);
                 }
-                catch (OperationCanceledException)
+                catch (OperationCanceledException) when (token.IsCancellationRequested)
                 {
                     throw;
                 }

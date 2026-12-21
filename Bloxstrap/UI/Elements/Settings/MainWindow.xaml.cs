@@ -315,7 +315,7 @@ namespace Bloxstrap.UI.Elements.Settings
             // 匹配的页面：标题 / tag / 类名 / 关键词表
             var pages = _navItems.Where(item =>
                 item.PageType is not null &&
-                (item != FriendsNavItem || App.Settings.Prop.ShowFriends) &&
+                IsNavItemAvailable(item) &&
                 NavItemMatches(item, query)).ToList();
 
             // 匹配的设置项：设置项标题包含搜索词
@@ -344,6 +344,12 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private static string TagOf(Wpf.Ui.Controls.NavigationItem item)
             => !String.IsNullOrEmpty(item.PageTag) ? item.PageTag : item.Tag?.ToString() ?? "";
+
+        /// <summary>搜索时只列本来就该出现的页面：隐藏的编辑器页、好友开关关掉的项都不能被搜出来</summary>
+        private bool IsNavItemAvailable(Wpf.Ui.Controls.NavigationItem item)
+            => item == FriendsNavItem
+                ? App.Settings.Prop.ShowFriends
+                : _defaultNavVisibility.TryGetValue(item, out Visibility def) && def == Visibility.Visible;
 
         private void AddSearchResult(string title, string subtitle, string tag)
         {
@@ -419,6 +425,9 @@ namespace Bloxstrap.UI.Elements.Settings
             {
                 // 先把焦点挪走，让还停在输入框里、靠失焦提交的绑定先写回设置
                 SaveButton.Focus();
+
+                // 定时器 800ms 才刷新一次，这里马上算一遍，刚改完就按 Ctrl+S 不能失效
+                RefreshDirtyState();
 
                 if (SaveButton.IsEnabled && SaveButton.Command?.CanExecute(null) == true)
                     SaveButton.Command.Execute(null);
@@ -695,6 +704,10 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void WpfUiWindow_Closing(object sender, CancelEventArgs e)
         {
+            // 点标题栏 X 关窗时焦点不会离开输入框，TextBox 默认的「失焦才提交」不会触发，
+            // 刚输入的内容会被当成没改过直接丢掉。关之前把所有输入框的绑定强制写回设置
+            CommitPendingTextBindings(this);
+
             // 关之前再比一次，别等定时器那 800ms 的间隔
             RefreshDirtyState();
 
@@ -719,6 +732,21 @@ namespace Bloxstrap.UI.Elements.Settings
             _state.Left = this.Left;
 
             App.State.Save();
+        }
+
+        private static void CommitPendingTextBindings(DependencyObject root)
+        {
+            int count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
+
+            for (int i = 0; i < count; i++)
+            {
+                DependencyObject child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+
+                if (child is TextBox box)
+                    box.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+
+                CommitPendingTextBindings(child);
+            }
         }
 
         private void WpfUiWindow_Closed(object sender, EventArgs e)

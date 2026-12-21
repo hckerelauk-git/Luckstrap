@@ -1,3 +1,14 @@
+**v3.6.3**
+
+- Settings search now shows a result list with the actual settings inside pages: typing 更新 / 帧率 / 主题 / 崩溃 lists matching pages and matching setting items (Check for updates, FPS limit, theme, crash reports, ...), each with the page it lives on. Click a result or press Enter to jump there.
+- Friends: a request timeout is no longer treated as "page left" — a stalled load now shows the error with a Retry button instead of spinning forever.
+- Friends: an account with zero friends now shows the empty state instead of "failed to load".
+- Settings: closing the window with the X button no longer drops what you typed in a text box (bindings are committed before the unsaved-changes check).
+- Ctrl+S right after changing a setting now saves on the first press instead of waiting for the 800 ms dirty timer.
+- FastFlags: turning Reset configuration on and off keeps the backup across the page rebuild, so the previous flags come back.
+- Toggling the friends list switch no longer saves unrelated unsaved settings.
+- Search no longer reveals hidden pages (FFlag editor warning page) or the friends entry when the friends list is off.
+
 **v3.6.2 fixes**
 
 - Settings search now matches keywords from page content, not just navigation titles. Searching "更新" finds the Luckstrap page with Check for updates, and terms like "崩溃", "帧率", "主题", "账号", "清理" now find their pages too. (The first build read Wpf.Ui's empty PageTag property; the navigation tags live in FrameworkElement.Tag.)
