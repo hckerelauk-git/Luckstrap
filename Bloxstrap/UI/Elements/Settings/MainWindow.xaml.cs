@@ -65,6 +65,8 @@ namespace Bloxstrap.UI.Elements.Settings
                 _defaultNavVisibility[item] = item.Visibility;
             }
 
+            BuildSettingIndex();
+
             // 设置是直接改 App.Settings.Prop 的，没有变更通知。这里记一份序列化快照，
             // 定时比一下就知道有没有改过 —— Save 按钮和关闭提示都靠它
             _savedSnapshot = CaptureSettingsSnapshot();
@@ -161,13 +163,10 @@ namespace Bloxstrap.UI.Elements.Settings
             if (e.Key != Key.Enter || String.IsNullOrWhiteSpace(SearchBox.Text))
                 return;
 
-            // 回车跳到第一个命中的页面
-            var first = _navItems.FirstOrDefault(x =>
-                x.Visibility == Visibility.Visible && x.PageType is not null && x != FriendsNavItem);
-
-            if (first?.PageType is not null)
+            // 回车跳第一个结果（页面在前，设置项在后）
+            if (_resultTags.Count > 0)
             {
-                RootNavigation.Navigate(first.PageType);
+                SelectSearchResult(_resultTags[0]);
                 e.Handled = true;
             }
         }
@@ -220,38 +219,192 @@ namespace Bloxstrap.UI.Elements.Settings
             return false;
         }
 
+        // ── 设置项索引：搜到页面里的具体设置项时列进结果，点一下跳到所在页面 ──
+
+        /// <summary>设置项标题 → 所在页面 tag。文案取资源类，跟随当前语言</summary>
+        private readonly List<(string PageTag, string Text)> _settingIndex = new();
+
+        /// <summary>当前结果列表每一项对应的页面 tag（顺序一致），回车跳第一个</summary>
+        private readonly List<string> _resultTags = new();
+
+        private void BuildSettingIndex()
+        {
+            void Add(string tag, string text)
+            {
+                if (!String.IsNullOrWhiteSpace(text))
+                    _settingIndex.Add((tag, text));
+            }
+
+            // Luckstrap 页
+            Add("bloxstrap", Strings.Menu_Bloxstrap_CheckNow_Title);
+            Add("bloxstrap", Strings.Menu_Bloxstrap_CrashReports_Title);
+            Add("bloxstrap", Strings.Menu_Bloxstrap_ExportData_Title);
+            Add("bloxstrap", Strings.Menu_Bloxstrap_Version_Title);
+            Add("bloxstrap", Strings.Menu_Behaviour_AutoUpdate_Title);
+            Add("bloxstrap", Strings.Menu_Behaviour_ProcessPriority_Title);
+            Add("bloxstrap", Strings.Menu_Behaviour_ShowFriends_Title);
+
+            // 启动器页
+            Add("bootstrapper", Strings.Menu_Behaviour_BackgroundUpdates_Title);
+            Add("bootstrapper", Strings.Menu_Behaviour_ForceRobloxReinstall_Title);
+            Add("bootstrapper", Strings.Menu_Behaviour_ConfirmLaunches_Title);
+            Add("bootstrapper", Strings.Menu_Behaviour_ForceRobloxLanguage_Title);
+
+            // 附属功能页
+            Add("integrations", Strings.Menu_Integrations_EnableActivityTracking_Title);
+            Add("integrations", Strings.Menu_Integrations_ShowGameActivity_Title);
+            Add("integrations", Strings.Menu_Integrations_QueryServerLocation_Title);
+            Add("integrations", Strings.Menu_Integrations_ShowAccountOnProfile_Title);
+            Add("integrations", Strings.Menu_Integrations_BrowserLaunch_Title);
+            Add("integrations", Strings.Menu_Integrations_DesktopApp_Title);
+            Add("integrations", Strings.Menu_Integrations_AllowActivityJoining_Title);
+
+            // FFlags 页
+            Add("fastflags", Strings.Menu_FastFlags_Presets_FPSLimit_Title);
+            Add("fastflags", Strings.Menu_FastFlags_Presets_LightingTechnology_Title);
+            Add("fastflags", Strings.Menu_FastFlags_Presets_RenderingMode_Title);
+            Add("fastflags", Strings.Menu_FastFlags_Presets_TextureQuality_Title);
+            Add("fastflags", Strings.Menu_FastFlags_Presets_MSAA_Title);
+            Add("fastflags", Strings.Menu_FastFlags_Presets_DisablePostFX_Title);
+            Add("fastflags", Strings.Menu_FastFlags_Presets_DisablePlayerShadows_Title);
+            Add("fastflags", Strings.Menu_FastFlags_ManagerEnabled_Title);
+            Add("fastflags", Strings.Menu_FastFlags_Reset_Title);
+
+            // 个性化页
+            Add("appearance", Strings.Menu_Appearance_Language_Title);
+            Add("appearance", Strings.Menu_Appearance_Global_Theme_Title);
+            Add("appearance", Strings.Menu_Appearance_Style_Title);
+            Add("appearance", Strings.Menu_Appearance_Icon_Title);
+            Add("appearance", Strings.Menu_Appearance_Customisation_Title);
+            Add("appearance", Strings.Menu_Appearance_CustomisationIcon_Title);
+
+            // 模组页
+            Add("mods", Strings.Menu_Mods_Presets_MouseCursor_Title);
+            Add("mods", Strings.Menu_Mods_Misc_CustomFont_Title);
+            Add("mods", Strings.Menu_Mods_Presets_OldCharacterSounds_Title);
+            Add("mods", Strings.Menu_Mods_Presets_OldDeathSound_Title);
+            Add("mods", Strings.Menu_Mods_Misc_CompatibilitySettings_Title);
+            Add("mods", Strings.Menu_Mods_Presets_EmojiType_Title);
+            Add("mods", Strings.Menu_Mods_OpenModsFolder_Title);
+        }
+
         private void ApplySearch(string? text)
         {
             string query = (text ?? "").Trim();
-            bool searching = query.Length > 0;
-            int visibleCount = 0;
 
-            foreach (var item in _navItems)
+            SearchResultsList.Items.Clear();
+            _resultTags.Clear();
+
+            if (query.Length == 0)
             {
-                bool visible;
-
-                if (item == FriendsNavItem)
+                // 清空搜索：还原导航
+                foreach (var item in _navItems)
                 {
-                    // 好友入口本来就跟着 ShowFriends 开关走，搜索只在它本来就该显示时起作用
-                    bool allowed = App.Settings.Prop.ShowFriends;
-                    visible = allowed && (!searching || NavItemMatches(item, query));
-                }
-                else if (!searching)
-                {
-                    visible = _defaultNavVisibility.TryGetValue(item, out Visibility def) && def == Visibility.Visible;
-                }
-                else
-                {
-                    visible = NavItemMatches(item, query);
+                    var def = _defaultNavVisibility.TryGetValue(item, out Visibility d) ? d : Visibility.Collapsed;
+                    item.Visibility = item == FriendsNavItem
+                        ? (App.Settings.Prop.ShowFriends ? Visibility.Visible : Visibility.Collapsed)
+                        : def;
                 }
 
-                item.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-
-                if (visible)
-                    visibleCount++;
+                SearchNoResults.Visibility = Visibility.Collapsed;
+                SearchResultsList.Visibility = Visibility.Collapsed;
+                RootNavigation.Visibility = Visibility.Visible;
+                return;
             }
 
-            SearchNoResults.Visibility = searching && visibleCount == 0 ? Visibility.Visible : Visibility.Collapsed;
+            // 匹配的页面：标题 / tag / 类名 / 关键词表
+            var pages = _navItems.Where(item =>
+                item.PageType is not null &&
+                (item != FriendsNavItem || App.Settings.Prop.ShowFriends) &&
+                NavItemMatches(item, query)).ToList();
+
+            // 匹配的设置项：设置项标题包含搜索词
+            var settings = _settingIndex
+                .Where(x => x.Text.Contains(query, StringComparison.CurrentCultureIgnoreCase))
+                .GroupBy(x => x.PageTag + "|" + x.Text)
+                .Select(g => g.First())
+                .ToList();
+
+            foreach (var item in pages)
+                AddSearchResult(item.Content?.ToString() ?? "", "", TagOf(item));
+
+            foreach (var setting in settings)
+            {
+                var owner = _navItems.FirstOrDefault(x => String.Equals(TagOf(x), setting.PageTag, StringComparison.OrdinalIgnoreCase));
+                AddSearchResult(setting.Text, owner?.Content?.ToString() ?? "", setting.PageTag);
+            }
+
+            bool any = SearchResultsList.Items.Count > 0;
+
+            // 搜索时导航让位给结果列表，清空后恢复
+            RootNavigation.Visibility = Visibility.Collapsed;
+            SearchResultsList.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
+            SearchNoResults.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private static string TagOf(Wpf.Ui.Controls.NavigationItem item)
+            => !String.IsNullOrEmpty(item.PageTag) ? item.PageTag : item.Tag?.ToString() ?? "";
+
+        private void AddSearchResult(string title, string subtitle, string tag)
+        {
+            if (String.IsNullOrEmpty(tag) || String.IsNullOrEmpty(title))
+                return;
+
+            _resultTags.Add(tag);
+
+            var content = new StackPanel();
+
+            content.Children.Add(new TextBlock
+            {
+                Text = title,
+                TextTrimming = TextTrimming.CharacterEllipsis
+            });
+
+            if (!String.IsNullOrEmpty(subtitle))
+            {
+                var sub = new TextBlock
+                {
+                    Text = subtitle,
+                    FontSize = 11,
+                    Opacity = 0.6,
+                    Margin = new Thickness(0, 1, 0, 0),
+                    TextTrimming = TextTrimming.CharacterEllipsis
+                };
+                sub.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorTertiaryBrush");
+                content.Children.Add(sub);
+            }
+
+            var item = new ListBoxItem
+            {
+                Content = content,
+                Tag = tag,
+                Padding = new Thickness(10, 7, 10, 7),
+                HorizontalContentAlignment = HorizontalAlignment.Stretch
+            };
+
+            SearchResultsList.Items.Add(item);
+        }
+
+        private void OnSearchResultSelected(object sender, SelectionChangedEventArgs e)
+        {
+            if (SearchResultsList.SelectedItem is ListBoxItem { Tag: string tag })
+            {
+                // 先清掉选中，避免下次搜同一个结果时 SelectionChanged 不触发
+                SearchResultsList.SelectedItem = null;
+                SelectSearchResult(tag);
+            }
+        }
+
+        private void SelectSearchResult(string tag)
+        {
+            var item = _navItems.FirstOrDefault(x => String.Equals(TagOf(x), tag, StringComparison.OrdinalIgnoreCase));
+
+            if (item?.PageType is null)
+                return;
+
+            // 清空搜索框会触发 ApplySearch，把导航恢复出来
+            SearchBox.Text = "";
+            RootNavigation.Navigate(item.PageType);
         }
 
         private void MainWindow_PreviewKeyDown(object sender, KeyEventArgs e)
