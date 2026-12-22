@@ -51,7 +51,7 @@
   .btn-top:hover { background: #57e470; }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; display: grid; grid-template-columns: 1.02fr .98fr; gap: 48px; align-items: center; padding: 46px 0 70px; }
+  .hero { position: relative; display: grid; grid-template-columns: .93fr 1.07fr; gap: 44px; align-items: center; padding: 46px 0 70px; }
   .hero::before {
     /* 方块母题：logo 的绿色方块放大散落在右边当装饰，不做渐变 */
     content: ""; position: absolute; right: -40px; top: 10px; width: 280px; height: 280px; border-radius: 52px;
@@ -83,44 +83,16 @@
   .meta { font-size: 13px; color: var(--fg-3); }
   .meta a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
 
-  /* ---------- hero art: two stacked app windows ---------- */
-  .art { position: relative; z-index: 2; height: 420px; perspective: 1200px; }
-  .win {
-    position: absolute; background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px;
-    box-shadow: 0 30px 70px rgba(0,0,0,.55); overflow: hidden; transition: transform .35s ease;
+  /* ---------- hero art: real app screenshots ---------- */
+  .art { position: relative; z-index: 2; height: 440px; }
+  .shot, .shot-sm {
+    position: absolute; display: block; height: auto; border-radius: 12px; border: 1px solid var(--line-2);
+    box-shadow: 0 30px 70px rgba(0,0,0,.6); transition: transform .35s ease; background: var(--panel);
   }
-  .win-settings { right: 0; top: 8px; width: 92%; transform: rotate(-1.2deg); }
-  .win-friends { right: 34%; bottom: -14px; width: 56%; transform: rotate(2.4deg); z-index: 2; }
-  .art:hover .win-settings { transform: rotate(-1.2deg) translateY(-4px); }
-  .art:hover .win-friends { transform: rotate(2.4deg) translateY(-4px); }
-
-  .win-bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-  .win-bar img { width: 16px; height: 16px; border-radius: 4px; display: block; }
-  .win-bar b { font-size: 12px; font-weight: 600; color: #dbe5de; }
-  .win-bar .save { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--ink); background: var(--green); padding: 3px 10px; border-radius: 5px; }
-  .win-body { display: flex; }
-  .win-side { width: 118px; flex: none; padding: 8px 6px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
-  .win-side span { font-size: 11px; color: var(--fg-3); padding: 5px 8px; border-radius: 5px; white-space: nowrap; }
-  .win-side span.on { background: #263029; color: #fff; font-weight: 600; }
-  .win-main { flex: 1; padding: 10px 12px; min-width: 0; }
-  .wsearch { height: 30px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg); display: flex; align-items: center; gap: 7px; padding: 0 9px; font-size: 11.5px; color: var(--fg-3); margin-bottom: 8px; }
-  .wsearch svg { width: 12px; height: 12px; stroke: var(--fg-3); fill: none; stroke-width: 2; }
-  .wrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 1px; border-bottom: 1px solid var(--line); font-size: 12px; }
-  .wrow:last-child { border-bottom: 0; }
-  .wrow .k { color: #e3ebe6; }
-  .wrow .v { color: var(--fg-3); font-size: 11px; }
-  .sw { width: 30px; height: 17px; border-radius: 999px; background: #2a332d; position: relative; display: inline-block; flex: none; }
-  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #87968c; }
-  .sw.on { background: var(--green-2); }
-  .sw.on::after { left: auto; right: 2px; background: #fff; }
-  .wbtn { font-size: 11px; font-weight: 700; color: var(--ink); background: var(--green); padding: 3px 9px; border-radius: 5px; }
-
-  .win-friends .win-main { padding: 10px; }
-  .friend { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; background: var(--panel-2); margin-bottom: 5px; font-size: 11.5px; }
-  .friend i { width: 22px; height: 22px; border-radius: 50%; background: #2e3a32; color: var(--fg-2); font-style: normal; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
-  .friend .fn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e3ebe6; }
-  .friend .fg { font-size: 9.5px; padding: 2px 6px; border-radius: 999px; background: rgba(61,220,90,.16); color: #8df39d; font-weight: 700; white-space: nowrap; }
-  .friend .fo { font-size: 9.5px; color: var(--fg-3); white-space: nowrap; }
+  .shot { width: 94%; right: 0; top: 4px; transform: rotate(-1.2deg); }
+  .shot-sm { width: 58%; left: -2%; bottom: -18px; transform: rotate(2.4deg); z-index: 2; box-shadow: 0 24px 60px rgba(0,0,0,.7); }
+  .art:hover .shot { transform: rotate(-1.2deg) translateY(-4px); }
+  .art:hover .shot-sm { transform: rotate(2.4deg) translateY(-4px); }
 
   /* ---------- features ---------- */
   .features { padding: 20px 0 40px; }
@@ -165,6 +137,20 @@
   details[open] summary::after { transform: rotate(45deg); }
   details p { font-size: 14px; color: var(--fg-2); margin-top: 10px; }
 
+  /* ---------- screenshots ---------- */
+  .shots { padding: 30px 0 34px; }
+  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 18px; }
+  .tabs button { background: transparent; border: 0; color: var(--fg-2); font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 18px; cursor: pointer; }
+  .tabs button.on { background: var(--green); color: var(--ink); }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sgrid[hidden] { display: none; }
+  .sgrid figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+  .sgrid figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sgrid figure:last-child:nth-child(odd) img { max-width: 760px; margin: 0 auto; }
+  .sgrid img { display: block; width: 100%; height: auto; }
+  .sgrid figcaption { font-size: 13px; color: var(--fg-2); padding: 10px 14px; border-top: 1px solid var(--line); }
+  .sgrid figcaption b { color: var(--fg); font-weight: 700; margin-right: 6px; }
+
   /* ---------- footer ---------- */
   footer { margin-top: 54px; border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 13px; color: var(--fg-3); }
   .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
@@ -183,7 +169,7 @@
     .fgrid { grid-template-columns: 1fr; }
     .dl-row { grid-template-columns: 1fr; gap: 4px; }
     .art { height: 300px; }
-    .win-side { display: none; }
+    .sgrid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -195,6 +181,7 @@
     <span class="ver">v3.6.3</span>
     <nav>
       <a href="#features">功能</a>
+      <a href="#shots">截图</a>
       <a href="#download">下载</a>
       <a href="#changelog">更新</a>
       <a href="#faq">常见问题</a>
@@ -220,36 +207,9 @@
         <p class="meta">免费开源（MIT） · full 版开箱即用，lite 版需要 .NET 10 桌面运行时 · 灵感来源于 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap（原 Bloxstrap）</a></p>
       </div>
 
-      <div class="art" aria-hidden="true">
-        <div class="win win-settings">
-          <div class="win-bar"><img src="assets/logo.png" alt=""><b>Luckstrap 设置</b><span class="save">保存</span></div>
-          <div class="win-body">
-            <div class="win-side">
-              <span>主页</span><span>附属功能</span><span>游戏</span><span>服务器</span><span>账号切换</span>
-              <span>好友</span><span>模组</span><span>FFlags</span><span>配置方案</span><span>工具</span>
-              <span>个性化</span><span class="on">Luckstrap</span>
-            </div>
-            <div class="win-main">
-              <div class="wsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>搜索设置</div>
-              <div class="wrow"><span class="k">自动更新 Luckstrap</span><span class="sw on"></span></div>
-              <div class="wrow"><span class="k">后台更新 Roblox</span><span class="sw"></span></div>
-              <div class="wrow"><span class="k">检查更新</span><span class="wbtn">立即检查</span></div>
-              <div class="wrow"><span class="k">保存崩溃报告</span><span class="sw on"></span></div>
-              <div class="wrow"><span class="k">帧率上限</span><span class="v">240 FPS</span></div>
-              <div class="wrow"><span class="k">当前版本</span><span class="v">v3.6.3</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="win win-friends">
-          <div class="win-bar"><b>好友</b><span class="v" style="margin-left:auto;font-size:11px;color:var(--fg-3)">2 人在游戏中</span></div>
-          <div class="win-main">
-            <div class="friend"><i>A</i><span class="fn">玩家 A</span><span class="fg">加入</span></div>
-            <div class="friend"><i>B</i><span class="fn">玩家 B</span><span class="fg">加入</span></div>
-            <div class="friend"><i>C</i><span class="fn">玩家 C</span><span class="fo">在线</span></div>
-            <div class="friend"><i>D</i><span class="fn">玩家 D</span><span class="fo">离线</span></div>
-          </div>
-        </div>
+      <div class="art">
+        <img class="shot" src="assets/screens/zh-luckstrap.png" width="1243" height="790" alt="Luckstrap 设置窗口：检查更新、崩溃报告与启动器选项">
+        <img class="shot-sm" src="assets/screens/zh-friends.png" width="1243" height="790" alt="Luckstrap 好友列表：按游戏中、在线、离线分组，一键加入">
       </div>
     </section>
 
@@ -276,6 +236,34 @@
           <h3>更新与崩溃报告</h3>
           <p>镜像下载 + SHA-256 校验自动更新；崩溃时本地脱敏保存、一键提交 issue。</p>
         </div>
+      </div>
+    </section>
+
+    <section class="shots" id="shots">
+      <div class="sec-title"><h2>截图</h2><span>真实界面，中英文都有</span></div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="on" data-lang="zh">中文</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+
+      <div class="sgrid" data-lang="zh">
+        <figure><img loading="lazy" src="assets/screens/zh-luckstrap.png" alt="设置 → Luckstrap"><figcaption><b>Luckstrap</b>检查更新、崩溃报告、进程优先级、诊断数据导出</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-fflags.png" alt="FFlags"><figcaption><b>FFlags</b>帧率上限、抗锯齿、光照技术、渲染模式，预设一键套用</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-appearance.png" alt="个性化"><figcaption><b>个性化</b>8 套主题色板、界面语言、启动器样式与图标</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-friends.png" alt="好友"><figcaption><b>好友</b>按游戏中 / 在线 / 离线分组，一键加入服务器</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-accounts.png" alt="账号切换"><figcaption><b>账号切换</b>多个账号本地加密保存，随时切换</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-bootstrapper.png" alt="启动器"><figcaption><b>启动器</b>多开确认、后台更新、强制重装 Roblox</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-integrations.png" alt="附属功能"><figcaption><b>附属功能</b>游戏追踪、Discord 状态、浏览器启动接管</figcaption></figure>
+      </div>
+
+      <div class="sgrid" data-lang="en" hidden>
+        <figure><img loading="lazy" src="assets/screens/en-luckstrap.png" alt="Settings → Luckstrap"><figcaption><b>Luckstrap</b>Check for updates, crash reports, process priority, diagnostic export</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/en-fflags.png" alt="Engine Settings"><figcaption><b>Engine Settings</b>Framerate limit, MSAA, lighting technology, rendering mode</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/en-appearance.png" alt="Appearance"><figcaption><b>Appearance</b>8 theme palettes, language, bootstrapper style and icon</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/en-friends.png" alt="Friends"><figcaption><b>Friends</b>Grouped into In game / Online / Offline, one-click Join</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/en-accounts.png" alt="Accounts"><figcaption><b>Accounts</b>Multiple accounts stored locally with DPAPI, switch anytime</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/en-bootstrapper.png" alt="Bootstrapper"><figcaption><b>Bootstrapper</b>Multi-instance prompt, background updates, force reinstall</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/en-integrations.png" alt="Integrations"><figcaption><b>Integrations</b>Activity tracking, Discord presence, browser launch handling</figcaption></figure>
       </div>
     </section>
 
@@ -346,5 +334,17 @@
   </footer>
 </div>
 
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.tabs button');
+    var grids = document.querySelectorAll('.sgrid');
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabs.forEach(function (b) { b.classList.toggle('on', b === btn); });
+        grids.forEach(function (g) { g.hidden = g.dataset.lang !== btn.dataset.lang; });
+      });
+    });
+  })();
+</script>
 </body>
 </html>
