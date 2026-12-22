@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Luckstrap 是 Roblox 的替代启动器：解锁帧率、主题模组、好友列表、多账号切换、自动更新和崩溃报告。免费开源。">
+<meta name="description" content="Luckstrap 是 Roblox 的替代启动器：FastFlags 调优、主题模组、好友列表、多账号、自动更新和崩溃报告。免费开源。">
 <meta name="theme-color" content="#0b0e0c">
-<title>Luckstrap — 把 Roblox 调成你顺手的样子</title>
+<title>Luckstrap — 让 Roblox 更好用</title>
 <link rel="canonical" href="https://luckstrap.elauk.top/">
 <link rel="icon" href="assets/logo.png">
-<meta property="og:title" content="Luckstrap — 把 Roblox 调成你顺手的样子">
+<meta property="og:title" content="Luckstrap — 让 Roblox 更好用">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luckstrap.elauk.top/">
-<meta property="og:description" content="Roblox 的替代启动器：解锁帧率、主题模组、好友列表、多账号切换、自动更新和崩溃报告。">
-<meta property="og:image" content="https://luckstrap.elauk.top/assets/og.png?v=7">
+<meta property="og:description" content="Roblox 的替代启动器：FastFlags 调优、主题模组、好友列表、多账号、自动更新和崩溃报告。">
+<meta property="og:image" content="https://luckstrap.elauk.top/assets/og.png?v=6">
 <style>
   :root {
     --bg: #0b0e0c;
-    --panel: #111612;
+    --panel: #121713;
     --panel-2: #171d18;
-    --line: #212a24;
+    --line: #232b25;
     --line-2: #2e3831;
     --fg: #f0f4f1;
-    --fg-2: #b7c4bb;
-    --fg-3: #7c8c81;
+    --fg-2: #b9c6bd;
+    --fg-3: #7f8f84;
     --green: #3ddc5a;
     --green-2: #2fbf4a;
     --ink: #04170a;
@@ -34,43 +34,41 @@
   html { scroll-behavior: smooth; }
   body {
     background: var(--bg); color: var(--fg); font-family: var(--sans);
-    line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; }
   ::selection { background: var(--green); color: var(--ink); }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
 
-  /* ---------- top bar ---------- */
-  .topbar {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(11, 14, 12, .86);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(33, 42, 36, .7);
-  }
-  .topbar-in { display: flex; align-items: center; gap: 12px; padding: 15px 0; }
+  /* ---------- top ---------- */
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
   .logo-link { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: .2px; }
   .logo-link img { width: 30px; height: 30px; border-radius: 6px; display: block; }
-  .ver { font-family: var(--mono); font-size: 12px; color: var(--fg-3); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
-  .topbar nav { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 14.5px; color: var(--fg-2); }
-  .topbar nav a:hover { color: #fff; }
-  .btn-top { background: var(--green); color: var(--ink) !important; font-weight: 700; padding: 7px 16px; border-radius: 8px; }
+  .ver { font-family: var(--mono); font-size: 12px; color: var(--fg-3); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; margin-left: 2px; }
+  header nav { margin-left: auto; display: flex; align-items: center; gap: 24px; font-size: 14.5px; color: var(--fg-2); }
+  header nav a:hover { color: #fff; }
+  .btn-top { background: var(--green); color: var(--ink) !important; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
   .btn-top:hover { background: #57e470; }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: center; padding: 54px 0 72px; }
+  .hero { position: relative; display: grid; grid-template-columns: .93fr 1.07fr; gap: 44px; align-items: center; padding: 46px 0 70px; }
   .hero::before {
-    content: ""; position: absolute; right: -70px; top: -10px; width: 300px; height: 300px; border-radius: 56px;
-    background: var(--green); opacity: .11; transform: rotate(13deg); pointer-events: none;
+    /* 方块母题：logo 的绿色方块放大散落在右边当装饰，不做渐变 */
+    content: ""; position: absolute; right: -40px; top: 10px; width: 280px; height: 280px; border-radius: 52px;
+    background: var(--green); opacity: .12; transform: rotate(12deg); pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; right: 300px; bottom: 20px; width: 92px; height: 92px; border-radius: 20px;
+    background: var(--yellow); opacity: .9; transform: rotate(-10deg); pointer-events: none;
   }
   .hero-copy { position: relative; z-index: 2; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 13px; margin-bottom: 24px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; margin-bottom: 24px; }
   .eyebrow b { color: var(--green); font-weight: 700; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; box-shadow: 0 0 0 4px rgba(61,220,90,.16); }
-  h1 { font-size: clamp(42px, 5vw, 64px); font-weight: 800; line-height: 1.08; letter-spacing: -1.8px; margin-bottom: 22px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; box-shadow: 0 0 0 4px rgba(61,220,90,.18); }
+  h1 { font-size: clamp(46px, 5.8vw, 74px); font-weight: 800; line-height: 1.04; letter-spacing: -2px; margin-bottom: 22px; }
   h1 em { font-style: normal; color: var(--green); display: inline-block; position: relative; }
-  h1 em::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 3px; height: 7px; background: var(--yellow); opacity: .85; z-index: -1; border-radius: 3px; }
-  .lead { font-size: 17px; color: var(--fg-2); max-width: 470px; margin-bottom: 30px; }
+  h1 em::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 4px; height: 8px; background: var(--yellow); opacity: .85; z-index: -1; border-radius: 3px; }
+  .lead { font-size: 17.5px; color: var(--fg-2); max-width: 470px; margin-bottom: 30px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
   .btn {
     display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 10px;
@@ -85,60 +83,33 @@
   .meta { font-size: 13px; color: var(--fg-3); }
   .meta a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
 
-  /* ---------- hero demo: real screenshot, clickable sidebar ---------- */
-  .demo { position: relative; z-index: 2; }
-  .demo-frame {
-    position: relative; border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--line-2);
-    box-shadow: 16px 16px 0 rgba(61, 220, 90, .14), 0 30px 70px rgba(0, 0, 0, .6);
-    background: var(--panel);
+  /* ---------- hero art: real app screenshots ---------- */
+  .art { position: relative; z-index: 2; height: 440px; }
+  .shot, .shot-sm {
+    position: absolute; display: block; height: auto; border-radius: 12px; border: 1px solid var(--line-2);
+    box-shadow: 0 30px 70px rgba(0,0,0,.6); transition: transform .35s ease; background: var(--panel);
   }
-  .demo-frame img { display: block; width: 100%; height: auto; }
-  .hot {
-    position: absolute; left: .97%; width: 21%; height: 5.57%;
-    background: transparent; border: 0; border-radius: 7px; cursor: pointer; padding: 0;
-    transition: background .15s, box-shadow .15s;
-  }
-  .hot:hover, .hot:focus-visible { background: rgba(61, 220, 90, .10); box-shadow: inset 0 0 0 1px rgba(61, 220, 90, .55); outline: none; }
-  .demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 0 2px; font-size: 13px; color: var(--fg-3); }
-  .demo-bar b { color: var(--fg-2); font-weight: 600; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .seg button { background: transparent; border: 0; color: var(--fg-3); font-size: 12.5px; font-weight: 600; padding: 4px 11px; cursor: pointer; }
-  .seg button.on { background: var(--green); color: var(--ink); }
+  .shot { width: 94%; right: 0; top: 4px; transform: rotate(-1.2deg); }
+  .shot-sm { width: 58%; left: -2%; bottom: -18px; transform: rotate(2.4deg); z-index: 2; box-shadow: 0 24px 60px rgba(0,0,0,.7); }
+  .art:hover .shot { transform: rotate(-1.2deg) translateY(-4px); }
+  .art:hover .shot-sm { transform: rotate(2.4deg) translateY(-4px); }
 
-  /* ---------- sections ---------- */
-  .sec { padding: 54px 0 8px; scroll-margin-top: 74px; }
-  .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
-  .sec-head h2 { font-size: 29px; font-weight: 800; letter-spacing: -.5px; display: flex; align-items: center; gap: 12px; }
-  .sec-head h2::before { content: ""; width: 13px; height: 13px; border-radius: 3px; background: var(--green); transform: rotate(8deg); flex: none; }
-  .sec-head span { font-size: 13.5px; color: var(--fg-3); }
-
-  /* ---------- features: editorial two-column list ---------- */
-  .flist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
-  .fitem { display: flex; gap: 15px; padding: 21px 0 22px; border-top: 1px solid var(--line); }
-  .ficon { width: 36px; height: 36px; border-radius: 9px; background: #17201a; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 2px; }
+  /* ---------- features ---------- */
+  .features { padding: 20px 0 40px; }
+  .sec-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 26px; }
+  .sec-title h2 { font-size: 26px; font-weight: 800; letter-spacing: -.4px; }
+  .sec-title span { font-size: 13px; color: var(--fg-3); }
+  .fgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .fcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px; transition: border-color .2s, transform .2s; }
+  .fcard:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  .ficon { width: 36px; height: 36px; border-radius: 9px; background: #1c2620; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
   .ficon svg { width: 20px; height: 20px; }
-  .fitem h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 4px; transition: color .15s; }
-  .fitem:hover h3 { color: var(--green); }
-  .fitem p { font-size: 14px; color: var(--fg-2); }
-
-  /* ---------- screenshots ---------- */
-  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 18px; }
-  .tabs button { background: transparent; border: 0; color: var(--fg-2); font-size: 13.5px; font-weight: 600; padding: 7px 18px; cursor: pointer; }
-  .tabs button.on { background: var(--green); color: var(--ink); }
-  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .sgrid[hidden] { display: none; }
-  .sgrid figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
-  .sgrid figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .sgrid figure:last-child:nth-child(odd) img { max-width: 760px; margin: 0 auto; }
-  .sgrid img { display: block; width: 100%; height: auto; }
-  .sgrid figcaption { font-size: 13px; color: var(--fg-2); padding: 10px 14px; border-top: 1px solid var(--line); }
-  .sgrid figcaption b { color: var(--fg); font-weight: 700; margin-right: 8px; }
+  .fcard h3 { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+  .fcard p { font-size: 13.5px; color: var(--fg-2); }
 
   /* ---------- download ---------- */
-  .dl-box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 6px 24px; }
-  .dl-tip { font-size: 14px; color: var(--fg-2); padding: 14px 0 2px; }
-  .dl-tip b { color: var(--fg); }
+  .download { padding: 26px 0 30px; }
+  .dl-box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 8px 24px; }
   .dl-row { display: grid; grid-template-columns: 1.15fr 1.5fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .dl-row:last-child { border-bottom: 0; }
   .dl-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -150,13 +121,15 @@
   .fine { font-size: 12.5px; color: var(--fg-3); margin-top: 12px; }
 
   /* ---------- changelog ---------- */
-  .lrow { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .changelog { padding: 26px 0 20px; }
+  .lrow { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .lrow:last-of-type { border-bottom: 0; }
   .lrow .v { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--green); }
   .lrow p { color: var(--fg-2); }
-  .lmore { display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--green); }
+  .lmore { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--green); }
 
   /* ---------- faq ---------- */
+  .faq { padding: 22px 0 10px; }
   details { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; background: var(--panel); }
   summary { font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   summary::-webkit-details-marker { display: none; }
@@ -164,45 +137,51 @@
   details[open] summary::after { transform: rotate(45deg); }
   details p { font-size: 14px; color: var(--fg-2); margin-top: 10px; }
 
+  /* ---------- screenshots ---------- */
+  .shots { padding: 30px 0 34px; }
+  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 18px; }
+  .tabs button { background: transparent; border: 0; color: var(--fg-2); font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 18px; cursor: pointer; }
+  .tabs button.on { background: var(--green); color: var(--ink); }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sgrid[hidden] { display: none; }
+  .sgrid figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+  .sgrid figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sgrid figure:last-child:nth-child(odd) img { max-width: 760px; margin: 0 auto; }
+  .sgrid img { display: block; width: 100%; height: auto; }
+  .sgrid figcaption { font-size: 13px; color: var(--fg-2); padding: 10px 14px; border-top: 1px solid var(--line); }
+  .sgrid figcaption b { color: var(--fg); font-weight: 700; margin-right: 6px; }
+
   /* ---------- footer ---------- */
-  footer { margin-top: 60px; border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 13px; color: var(--fg-3); }
+  footer { margin-top: 54px; border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 13px; color: var(--fg-3); }
   .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
   .foot-links { display: flex; gap: 20px; color: var(--fg-2); }
   .foot-credit { margin-top: 8px; }
   .foot-credit a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
 
-  /* ---------- reveal on scroll ---------- */
-  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-    .btn, .fitem h3, .hot { transition: none; }
-  }
-
   @media (max-width: 980px) {
-    .hero { grid-template-columns: 1fr; padding-top: 38px; padding-bottom: 46px; }
-    .flist { grid-template-columns: 1fr; }
-    .topbar nav a:not(.btn-top) { display: none; }
-    .lead { max-width: 560px; }
+    .hero { grid-template-columns: 1fr; padding-bottom: 40px; }
+    .art { height: 380px; max-width: 620px; }
+    .fgrid { grid-template-columns: 1fr 1fr; }
+    header nav a:not(.btn-top) { display: none; }
+    .hero::after { display: none; }
   }
   @media (max-width: 600px) {
-    .wrap { padding: 0 20px; }
-    .sgrid { grid-template-columns: 1fr; }
+    .fgrid { grid-template-columns: 1fr; }
     .dl-row { grid-template-columns: 1fr; gap: 4px; }
-    .demo-bar { flex-direction: column; align-items: flex-start; }
+    .art { height: 300px; }
+    .sgrid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap topbar-in">
+<div class="wrap">
+  <header>
     <a class="logo-link" href="/"><img src="assets/logo.png" alt="">Luckstrap</a>
     <span class="ver">v3.6.3</span>
     <nav>
-      <a href="#features">能干什么</a>
-      <a href="#shots">界面</a>
+      <a href="#features">功能</a>
+      <a href="#shots">截图</a>
       <a href="#download">下载</a>
       <a href="#changelog">更新</a>
       <a href="#faq">常见问题</a>
@@ -210,110 +189,71 @@
       <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
       <a class="btn-top" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">下载</a>
     </nav>
-  </div>
-</div>
+  </header>
 
-<div class="wrap">
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span><b>v3.6.3</b> · Windows 10 / 11 · MIT 开源</div>
-        <h1>把 Roblox 调成<br><em>你顺手的样子</em></h1>
-        <p class="lead">帧率想解锁就解锁，阴影不想看就关掉，主题、好友、小号都在侧栏里。原来 Bloxstrap 那套它都有，还多了设置搜索和完整中文界面。</p>
+        <div class="eyebrow"><span class="dot"></span>最新版 <b>v3.6.3</b> · Windows 10 / 11</div>
+        <h1>让 Roblox<br><em>更好用</em></h1>
+        <p class="lead">Luckstrap 是 Roblox 的替代启动器。FastFlags 调优、主题模组、好友列表、多账号，装进一个干净的小客户端。</p>
         <div class="actions">
           <a class="btn btn-solid" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">
             <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M169.4 502.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 402.7 224 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 370.7-105.4-105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
             下载 Windows 版
           </a>
-          <a class="btn btn-ghost" href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">看源码</a>
+          <a class="btn btn-ghost" href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">查看源码</a>
         </div>
-        <p class="meta">不知道下哪个就下 full，自带运行时，双击就能用 · 灵感来自 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap（原 Bloxstrap）</a></p>
+        <p class="meta">免费开源（MIT） · full 版开箱即用，lite 版需要 .NET 10 桌面运行时 · 灵感来源于 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap（原 Bloxstrap）</a></p>
       </div>
 
-      <div class="demo" id="demo">
-        <div class="demo-frame">
-          <img id="demo-img" src="assets/screens/zh-luckstrap.png" width="1243" height="790" alt="Luckstrap 设置窗口">
-          <button class="hot" style="top:12.91%" data-page="integrations" aria-label="附属功能"></button>
-          <button class="hot" style="top:18.61%" data-page="bootstrapper" aria-label="启动器"></button>
-          <button class="hot" style="top:35.57%" data-page="accounts" aria-label="账号切换"></button>
-          <button class="hot" style="top:41.27%" data-page="friends" aria-label="好友"></button>
-          <button class="hot" style="top:52.41%" data-page="fflags" aria-label="FFlags"></button>
-          <button class="hot" style="top:69.37%" data-page="appearance" aria-label="个性化"></button>
-          <button class="hot" style="top:90.00%" data-page="luckstrap" aria-label="Luckstrap"></button>
-        </div>
-        <div class="demo-bar">
-          <span>这是真实界面 —— <b>点左边栏能直接切页</b></span>
-          <span class="seg" role="group" aria-label="界面语言">
-            <button type="button" class="on" data-dl="zh">中文</button>
-            <button type="button" data-dl="en">EN</button>
-          </span>
-        </div>
+      <div class="art">
+        <img class="shot" src="assets/screens/zh-luckstrap.png" width="1243" height="790" alt="Luckstrap 设置窗口：检查更新、崩溃报告与启动器选项">
+        <img class="shot-sm" src="assets/screens/zh-friends.png" width="1243" height="790" alt="Luckstrap 好友列表：按游戏中、在线、离线分组，一键加入">
       </div>
     </section>
 
-    <section class="sec reveal" id="features">
-      <div class="sec-head"><h2>装上之后，多了这些</h2><span>都是 Luckstrap 自己写的，不是套壳</span></div>
-      <div class="flist">
-        <div class="fitem">
+    <section class="features" id="features">
+      <div class="sec-title"><h2>里面有什么</h2><span>都塞在这个小客户端里</span></div>
+      <div class="fgrid">
+        <div class="fcard">
           <div class="ficon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="4" rx="1" fill="#3ddc5a"/><rect x="3" y="10" width="12" height="4" rx="1" fill="#3ddc5a" opacity=".55"/><rect x="3" y="16" width="16" height="4" rx="1" fill="#3ddc5a" opacity=".3"/></svg></div>
-          <div>
-            <h3>帧率不再锁 60</h3>
-            <p>FFlags 里直接改帧率上限，顺手把阴影、后处理关掉。预设点一下就行，想自己写原始 FastFlags 也行。</p>
-          </div>
+          <h3>FastFlags 调优</h3>
+          <p>帧率上限、材质质量、渲染模式、MSAA，预设一键套用，也能直接改原始 FastFlags。</p>
         </div>
-        <div class="fitem">
+        <div class="fcard">
           <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="#3ddc5a"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="#3ddc5a" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="#3ddc5a" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="#ffc83d"/></svg></div>
-          <div>
-            <h3>界面换个顺眼的</h3>
-            <p>8 套主题色板，深浅都有。光标、字体、老版音效这些模组照旧能用，Roblox 更新也不会冲掉。</p>
-          </div>
+          <h3>主题与模组</h3>
+          <p>主题色板、字体、光标、社区模组，Roblox 更新也不会被覆盖。</p>
         </div>
-        <div class="fitem">
+        <div class="fcard">
           <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="2" width="7" height="7" rx="2" fill="#3ddc5a"/><rect x="14" y="2" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".55"/><rect x="3" y="12" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".55"/><rect x="14" y="12" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".3"/></svg></div>
-          <div>
-            <h3>好友在侧栏就能看到</h3>
-            <p>谁在游戏中、谁只是在线、谁离线，分开排好。点「加入」直接进同一个服务器。</p>
-          </div>
+          <h3>好友与多账号</h3>
+          <p>好友按游戏中 / 在线 / 离线分组，一键加入；多个账号保存切换。</p>
         </div>
-        <div class="fitem">
-          <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="12" height="12" rx="2.5" fill="#3ddc5a" opacity=".45"/><rect x="9" y="8" width="12" height="12" rx="2.5" fill="#3ddc5a"/><rect x="12.5" y="13" width="5" height="2" rx="1" fill="#0b0e0c"/></svg></div>
-          <div>
-            <h3>小号不用反复登录</h3>
-            <p>账号存在本机，Windows DPAPI 加密，只有这台电脑的这个账户能解开。切换下次启动生效。</p>
-          </div>
-        </div>
-        <div class="fitem">
-          <div class="ficon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="#3ddc5a" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="#3ddc5a" stroke-width="2.4" stroke-linecap="round"/><rect x="9" y="9" width="4" height="4" rx="1" fill="#ffc83d"/></svg></div>
-          <div>
-            <h3>设置能搜了</h3>
-            <p>输「更新」「帧率」「主题」直接出结果，点一下就跳过去。不用在侧栏里一个个翻。</p>
-          </div>
-        </div>
-        <div class="fitem">
+        <div class="fcard">
           <div class="ficon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="8" rx="2" fill="#3ddc5a"/><rect x="8" y="12" width="14" height="8" rx="2" fill="#3ddc5a" opacity=".5"/></svg></div>
-          <div>
-            <h3>更新不用你操心</h3>
-            <p>启动时自动检查更新，走镜像下载，装之前校验 SHA-256。真崩了会在本地留一份脱敏报告，一键提 issue。</p>
-          </div>
+          <h3>更新与崩溃报告</h3>
+          <p>镜像下载 + SHA-256 校验自动更新；崩溃时本地脱敏保存、一键提交 issue。</p>
         </div>
       </div>
     </section>
 
-    <section class="sec reveal" id="shots">
-      <div class="sec-head"><h2>界面长这样</h2><span>没修图，就是窗口截下来的</span></div>
+    <section class="shots" id="shots">
+      <div class="sec-title"><h2>截图</h2><span>真实界面，中英文都有</span></div>
       <div class="tabs" role="tablist">
         <button type="button" class="on" data-lang="zh">中文</button>
         <button type="button" data-lang="en">English</button>
       </div>
 
       <div class="sgrid" data-lang="zh">
-        <figure><img loading="lazy" src="assets/screens/zh-luckstrap.png" alt="设置 → Luckstrap"><figcaption><b>Luckstrap</b>检查更新、崩溃报告、进程优先级，导出诊断数据也在这儿</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-fflags.png" alt="FFlags"><figcaption><b>FFlags</b>帧率上限、抗锯齿、光照技术、渲染模式都在这一页</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-appearance.png" alt="个性化"><figcaption><b>个性化</b>主题色板、界面语言、启动器样式和图标</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-friends.png" alt="好友"><figcaption><b>好友</b>按游戏中 / 在线 / 离线分组，每张卡片下面就是加入</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-accounts.png" alt="账号切换"><figcaption><b>账号切换</b>账号本地加密保存，备注名随便写</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-bootstrapper.png" alt="启动器"><figcaption><b>启动器</b>多开确认、后台更新、强制重装</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-integrations.png" alt="附属功能"><figcaption><b>附属功能</b>游戏追踪、Discord 状态、接管浏览器启动</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-luckstrap.png" alt="设置 → Luckstrap"><figcaption><b>Luckstrap</b>检查更新、崩溃报告、进程优先级、诊断数据导出</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-fflags.png" alt="FFlags"><figcaption><b>FFlags</b>帧率上限、抗锯齿、光照技术、渲染模式，预设一键套用</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-appearance.png" alt="个性化"><figcaption><b>个性化</b>8 套主题色板、界面语言、启动器样式与图标</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-friends.png" alt="好友"><figcaption><b>好友</b>按游戏中 / 在线 / 离线分组，一键加入服务器</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-accounts.png" alt="账号切换"><figcaption><b>账号切换</b>多个账号本地加密保存，随时切换</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-bootstrapper.png" alt="启动器"><figcaption><b>启动器</b>多开确认、后台更新、强制重装 Roblox</figcaption></figure>
+        <figure><img loading="lazy" src="assets/screens/zh-integrations.png" alt="附属功能"><figcaption><b>附属功能</b>游戏追踪、Discord 状态、浏览器启动接管</figcaption></figure>
       </div>
 
       <div class="sgrid" data-lang="en" hidden>
@@ -327,10 +267,9 @@
       </div>
     </section>
 
-    <section class="sec reveal" id="download">
-      <div class="sec-head"><h2>下载</h2><span>都在 GitHub Releases，附 SHA256SUMS.txt</span></div>
+    <section class="download" id="download">
+      <div class="sec-title"><h2>下载</h2><span>所有版本在 GitHub Releases，附 SHA256SUMS.txt</span></div>
       <div class="dl-box">
-        <p class="dl-tip">不知道下哪个？<b>下 full</b>，自带运行时，双击就能用。</p>
         <div class="dl-row">
           <div class="dl-name">Luckstrap-full.exe <span class="pill">推荐</span><small>约 178 MB</small></div>
           <div class="dl-desc">完整版单文件，自带运行时，双击即用</div>
@@ -347,42 +286,34 @@
           <a class="dl-go" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest" target="_blank" rel="noopener">GitHub Releases →</a>
         </div>
       </div>
-      <p class="fine">Luckstrap 不改 Roblox 客户端文件，但第三方启动器终归不是官方，风险自己掂量。</p>
+      <p class="fine">Luckstrap 不会修改 Roblox 客户端本身，但使用第三方启动器请自行评估风险。</p>
     </section>
 
-    <section class="sec reveal" id="changelog">
-      <div class="sec-head"><h2>最近改了什么</h2></div>
-      <div class="lrow"><span class="v">v3.6.3</span><p>设置搜索能搜到具体设置项；修了 7 个问题：好友页超时卡转圈、点 X 丢输入、Ctrl+S 失效等</p></div>
-      <div class="lrow"><span class="v">v3.6.2</span><p>搜「更新」「帧率」能命中页面里的关键词</p></div>
-      <div class="lrow"><span class="v">v3.6.1</span><p>好友列表的名字和在线状态修好了，分组和「加入」按钮回来了</p></div>
+    <section class="changelog" id="changelog">
+      <div class="sec-title"><h2>最近更新</h2></div>
+      <div class="lrow"><span class="v">v3.6.3</span><p>设置搜索能列出具体设置项；修好友超时卡加载、关闭丢输入、Ctrl+S 失效等 7 个问题</p></div>
+      <div class="lrow"><span class="v">v3.6.2</span><p>设置搜索能命中页面内容关键词，搜「更新」「帧率」直接跳到对应页</p></div>
+      <div class="lrow"><span class="v">v3.6.1</span><p>好友列表恢复显示名字和在线状态，分组和「加入」按钮回来了</p></div>
       <a class="lmore" href="https://github.com/hckerelauk-git/Luckstrap/releases" target="_blank" rel="noopener">全部更新日志 →</a>
     </section>
 
-    <section class="sec reveal" id="faq">
-      <div class="sec-head"><h2>常见问题</h2></div>
+    <section class="faq" id="faq">
+      <div class="sec-title"><h2>常见问题</h2></div>
       <details>
-        <summary>和 Bloxstrap / Corestrap 什么关系？</summary>
-        <p>灵感来自 Corestrap（原 Bloxstrap），代码是另起的。配置、日志都放在 %LOCALAPPDATA%\Luckstrap，不会动你原来 Bloxstrap 的配置。</p>
+        <summary>Luckstrap 和 Corestrap / Bloxstrap 是什么关系？</summary>
+        <p>Luckstrap 的灵感来源于 Corestrap（原 Bloxstrap），是独立维护的替代启动器，和它们没有隶属关系，也不共享账号或配置。</p>
       </details>
       <details>
         <summary>下载哪个文件？</summary>
-        <p>下 Luckstrap-full.exe，自带运行时，双击就能用。装了 .NET 10 桌面运行时的话可以用 lite，体积小很多。</p>
+        <p>直接下 Luckstrap-full.exe 就行，自带运行时、双击即用。装了 .NET 10 桌面运行时的话可以用 Luckstrap-lite.exe，体积小很多。</p>
       </details>
       <details>
-        <summary>会被封号吗？</summary>
-        <p>Luckstrap 不改 Roblox 客户端文件，只改启动参数和 FastFlags。FastFlags 是 Roblox 自己支持的，但第三方启动器终归不是官方，用不用自己掂量。</p>
+        <summary>配置和日志存在哪？</summary>
+        <p>都在 %LOCALAPPDATA%\Luckstrap 目录，和 Bloxstrap 分开。日志在 Logs 子目录，崩溃报告在 Logs\Crashes。</p>
       </details>
       <details>
-        <summary>杀毒报毒怎么办？</summary>
-        <p>exe 没买签名证书，个别杀软会误报。不放心可以自己拉源码编译，或者用 lite 版加 .NET 10 运行时。</p>
-      </details>
-      <details>
-        <summary>配置和日志在哪？</summary>
-        <p>都在 %LOCALAPPDATA%\Luckstrap，日志在 Logs，崩溃报告在 Logs\Crashes。</p>
-      </details>
-      <details>
-        <summary>遇到问题去哪说？</summary>
-        <p>GitHub Issues，带上最新那份日志最快；也可以先翻 Wiki。</p>
+        <summary>遇到问题去哪反馈？</summary>
+        <p>到 GitHub Issues 提，附上最新日志文件最有用；也可以先看 Wiki。</p>
       </details>
     </section>
   </main>
@@ -390,8 +321,8 @@
   <footer>
     <div class="foot">
       <div>
-        © 2026 Luckstrap · MIT 开源 · 和 Roblox 公司没关系
-        <div class="foot-credit">灵感来自 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap</a>（原 Bloxstrap），谢谢它的开源工作。</div>
+        © 2026 Luckstrap · MIT 开源项目 · 社区项目，与 Roblox 公司没有任何关联
+        <div class="foot-credit">灵感来源于 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap</a>（原 Bloxstrap），感谢它的开源工作。</div>
       </div>
       <div class="foot-links">
         <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
@@ -404,59 +335,6 @@
 </div>
 
 <script>
-  document.documentElement.classList.add('js');
-
-  // ---------- hero demo: click sidebar hotspots to switch real screenshots ----------
-  (function () {
-    var DEMO = {
-      zh: {
-        integrations: 'assets/screens/zh-integrations.png',
-        bootstrapper: 'assets/screens/zh-bootstrapper.png',
-        accounts: 'assets/screens/zh-accounts.png',
-        friends: 'assets/screens/zh-friends.png',
-        fflags: 'assets/screens/zh-fflags.png',
-        appearance: 'assets/screens/zh-appearance.png',
-        luckstrap: 'assets/screens/zh-luckstrap.png'
-      },
-      en: {
-        integrations: 'assets/screens/en-integrations.png',
-        bootstrapper: 'assets/screens/en-bootstrapper.png',
-        accounts: 'assets/screens/en-accounts.png',
-        friends: 'assets/screens/en-friends.png',
-        fflags: 'assets/screens/en-fflags.png',
-        appearance: 'assets/screens/en-appearance.png',
-        luckstrap: 'assets/screens/en-luckstrap.png'
-      }
-    };
-    var img = document.getElementById('demo-img');
-    var lang = 'zh';
-    var page = 'luckstrap';
-
-    function apply() {
-      var src = DEMO[lang][page];
-      if (img.getAttribute('src') !== src) img.src = src;
-    }
-
-    document.querySelectorAll('.hot').forEach(function (btn) {
-      btn.addEventListener('click', function () { page = btn.dataset.page; apply(); });
-    });
-
-    var seg = document.querySelectorAll('.seg button');
-    seg.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        seg.forEach(function (b) { b.classList.toggle('on', b === btn); });
-        lang = btn.dataset.dl;
-        apply();
-      });
-    });
-
-    // preload so switching is instant
-    Object.keys(DEMO).forEach(function (l) {
-      Object.keys(DEMO[l]).forEach(function (k) { var i = new Image(); i.src = DEMO[l][k]; });
-    });
-  })();
-
-  // ---------- screenshot gallery language tabs ----------
   (function () {
     var tabs = document.querySelectorAll('.tabs button');
     var grids = document.querySelectorAll('.sgrid');
@@ -466,17 +344,6 @@
         grids.forEach(function (g) { g.hidden = g.dataset.lang !== btn.dataset.lang; });
       });
     });
-  })();
-
-  // ---------- subtle reveal on scroll ----------
-  (function () {
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.06 });
-    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   })();
 </script>
 </body>
