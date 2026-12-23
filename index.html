@@ -135,6 +135,7 @@
   summary::after { content: "+"; color: var(--green); font-size: 20px; line-height: 1; transition: transform .2s; }
   details[open] summary::after { transform: rotate(45deg); }
   details p { font-size: 14px; color: var(--fg-2); margin-top: 10px; }
+  details p a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
   /* ---------- footer ---------- */
   footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 13px; color: var(--fg-3); }
@@ -267,8 +268,12 @@
         <p>都在 %LOCALAPPDATA%\Luckstrap。日志在 Logs 子目录，崩溃报告在 Logs\Crashes。</p>
       </details>
       <details>
+        <summary>多账号怎么切？</summary>
+        <p>设置 → 账号切换，保存当前登录后随时切回，不用重新输密码。做法和限制见 <a href="https://github.com/hckerelauk-git/Luckstrap/wiki/Accounts" target="_blank" rel="noopener">Wiki</a>。</p>
+      </details>
+      <details>
         <summary>遇到问题去哪反馈？</summary>
-        <p>去 GitHub Issues，附上 %LOCALAPPDATA%\Luckstrap\Logs 里最新的日志最快。也可以先翻 Wiki。</p>
+        <p>去 GitHub Issues，附上 %LOCALAPPDATA%\Luckstrap\Logs 里最新的日志最快。也可以先翻 <a href="https://github.com/hckerelauk-git/Luckstrap/wiki/Troubleshooting" target="_blank" rel="noopener">Wiki 排查页</a>。</p>
       </details>
     </section>
   </main>

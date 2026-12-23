@@ -135,6 +135,7 @@
   summary::after { content: "+"; color: var(--green); font-size: 20px; line-height: 1; transition: transform .2s; }
   details[open] summary::after { transform: rotate(45deg); }
   details p { font-size: 14px; color: var(--fg-2); margin-top: 10px; }
+  details p a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
   /* ---------- footer ---------- */
   footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 13px; color: var(--fg-3); }
@@ -267,8 +268,12 @@
         <p>Both in %LOCALAPPDATA%\Luckstrap. Logs are in the Logs subfolder, crash reports in Logs\Crashes.</p>
       </details>
       <details>
+        <summary>How do I switch accounts?</summary>
+        <p>Settings → Accounts: save the current login, then switch back to it any time without typing a password again. Details and limits are on the <a href="https://github.com/hckerelauk-git/Luckstrap/wiki/Accounts" target="_blank" rel="noopener">Wiki</a>.</p>
+      </details>
+      <details>
         <summary>Where do I report a problem?</summary>
-        <p>GitHub Issues, with the newest log from %LOCALAPPDATA%\Luckstrap\Logs attached. Check the Wiki first if you have not.</p>
+        <p>GitHub Issues, with the newest log from %LOCALAPPDATA%\Luckstrap\Logs attached. Check the <a href="https://github.com/hckerelauk-git/Luckstrap/wiki/Troubleshooting" target="_blank" rel="noopener">Wiki troubleshooting page</a> first if you have not.</p>
       </details>
     </section>
   </main>
