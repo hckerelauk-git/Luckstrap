@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Luckstrap 是 Roblox 的替代启动器：改帧率和画质、换主题、看好友、切多账号，自动更新并带崩溃报告。免费开源（MIT）。">
+<meta name="description" content="Luckstrap 是 Roblox 的替代启动器：改帧率和画质、换主题、看好友、切多账号，启动时自动更新。免费开源（MIT）。">
 <meta name="theme-color" content="#0b0e0c">
 <title>Luckstrap — 给 Roblox 换个启动器</title>
 <link rel="canonical" href="https://luckstrap.elauk.top/">
@@ -11,7 +11,7 @@
 <meta property="og:title" content="Luckstrap — 给 Roblox 换个启动器">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luckstrap.elauk.top/">
-<meta property="og:description" content="Roblox 的替代启动器：改帧率和画质、换主题、看好友、切多账号，自动更新并带崩溃报告。">
+<meta property="og:description" content="Roblox 的替代启动器：改帧率和画质、换主题、看好友、切多账号，启动时自动更新。">
 <meta property="og:image" content="https://luckstrap.elauk.top/assets/og.png?v=8">
 <style>
   :root {
@@ -133,20 +133,6 @@
   details[open] summary::after { transform: rotate(45deg); }
   details p { font-size: 14px; color: var(--fg-2); margin-top: 10px; }
 
-  /* ---------- screenshots ---------- */
-  .shots { padding: 52px 0 0; }
-  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 18px; }
-  .tabs button { background: transparent; border: 0; color: var(--fg-2); font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 18px; cursor: pointer; }
-  .tabs button.on { background: var(--green); color: var(--ink); }
-  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .sgrid[hidden] { display: none; }
-  .sgrid figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
-  .sgrid figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .sgrid figure:last-child:nth-child(odd) img { max-width: 760px; margin: 0 auto; }
-  .sgrid img { display: block; width: 100%; height: auto; }
-  .sgrid figcaption { font-size: 13px; color: var(--fg-2); padding: 10px 14px; border-top: 1px solid var(--line); }
-  .sgrid figcaption b { color: var(--fg); font-weight: 700; margin-right: 6px; }
-
   /* ---------- footer ---------- */
   footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 13px; color: var(--fg-3); }
   .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
@@ -164,7 +150,6 @@
     .fgrid { grid-template-columns: 1fr; }
     .dl-row { grid-template-columns: 1fr; gap: 4px; }
     .art { height: 300px; }
-    .sgrid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -176,7 +161,7 @@
     <span class="ver">v3.6.3</span>
     <nav>
       <a href="#features">功能</a>
-      <a href="#shots">截图</a>
+      <a href="screenshots/">截图</a>
       <a href="#changelog">更新</a>
       <a href="#faq">常见问题</a>
       <a href="https://github.com/hckerelauk-git/Luckstrap/wiki" target="_blank" rel="noopener">Wiki</a>
@@ -190,7 +175,7 @@
       <div class="hero-copy">
         <div class="eyebrow"><span class="dot"></span><b>v3.6.3</b> · Windows 10 / 11 · MIT 开源</div>
         <h1>给 Roblox<br><em>换个启动器</em></h1>
-        <p class="lead"><span style="white-space:nowrap">帧率、画质、主题、好友、多账号，</span>Luckstrap <span style="white-space:nowrap">都放进一个窗口。</span><span style="white-space:nowrap">设置能搜，更新自动装。</span></p>
+        <p class="lead">Luckstrap 是 Roblox 的替代启动器。可以改帧率上限和画质、换主题、看好友在线状态、切换多个账号，启动时自动检查更新。</p>
         <div class="actions">
           <a class="btn btn-solid" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">
             <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M169.4 502.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 402.7 224 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 370.7-105.4-105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
@@ -198,7 +183,7 @@
           </a>
           <a class="btn btn-ghost" href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">查看源码</a>
         </div>
-        <p class="meta">免费开源（MIT） · full 版自带运行时，双击就用；lite 版需要 .NET 10 桌面运行时 · <span style="white-space:nowrap">灵感来自 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap（原 Bloxstrap）</a></span></p>
+        <p class="meta">免费开源（MIT） · full 版自带运行时，lite 版需要 .NET 10 桌面运行时 · <span style="white-space:nowrap">灵感来自 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap（原 Bloxstrap）</a></span></p>
       </div>
 
       <div class="art">
@@ -208,56 +193,28 @@
     </section>
 
     <section class="features" id="features">
-      <div class="sec-title"><h2>里面有什么</h2><span>一个窗口里全有</span></div>
+      <div class="sec-title"><h2>功能</h2><span>Luckstrap 在原生启动器之外加的东西</span></div>
       <div class="fgrid">
         <div class="fcard">
           <div class="ficon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="4" rx="1" fill="#3ddc5a"/><rect x="3" y="10" width="12" height="4" rx="1" fill="#3ddc5a" opacity=".55"/><rect x="3" y="16" width="16" height="4" rx="1" fill="#3ddc5a" opacity=".3"/></svg></div>
           <h3>帧率和画质</h3>
-          <p>帧率上限、材质质量、渲染模式、MSAA 都有预设，点一下套用；<span style="white-space:nowrap">也能自己写原始 FastFlags。</span></p>
+          <p>帧率上限、材质质量、渲染模式、MSAA 都有预设，点一下套用。要更细可以直接改原始 FastFlags。</p>
         </div>
         <div class="fcard">
           <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="#3ddc5a"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="#3ddc5a" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="#3ddc5a" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="#ffc83d"/></svg></div>
-          <h3>主题与模组</h3>
-          <p>8 套主题色板，字体、光标、老版音效都能换，Roblox 更新也不会覆盖。</p>
+          <h3>主题和模组</h3>
+          <p>8 套配色，字体、光标、老版音效都能换。改的是本地文件，Roblox 更新不会覆盖。</p>
         </div>
         <div class="fcard">
           <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="2" width="7" height="7" rx="2" fill="#3ddc5a"/><rect x="14" y="2" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".55"/><rect x="3" y="12" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".55"/><rect x="14" y="12" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".3"/></svg></div>
-          <h3>好友与多账号</h3>
-          <p>好友按游戏中、在线、离线分组，点「加入」直接进服。<span style="white-space:nowrap">多个账号存在本机，切换不用重新登录。</span></p>
+          <h3>好友和多账号</h3>
+          <p>好友按游戏中、在线、离线分组，点「加入」直接进服。多个账号存在本机，切换不用重新登录。</p>
         </div>
         <div class="fcard">
           <div class="ficon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="8" rx="2" fill="#3ddc5a"/><rect x="8" y="12" width="14" height="8" rx="2" fill="#3ddc5a" opacity=".5"/></svg></div>
-          <h3>更新与崩溃报告</h3>
-          <p>启动时自动检查更新，走镜像下载，装之前校验 SHA-256。<span style="white-space:nowrap">崩溃会在本地留一份脱敏报告，可以一键提 issue。</span></p>
+          <h3>更新和崩溃报告</h3>
+          <p>启动时自动检查更新，走镜像下载，装之前校验 SHA-256。崩溃后本地留一份报告，可以一键提到 GitHub。</p>
         </div>
-      </div>
-    </section>
-
-    <section class="shots" id="shots">
-      <div class="sec-title"><h2>截图</h2><span>真实界面，中英文都有</span></div>
-      <div class="tabs" role="tablist">
-        <button type="button" class="on" data-lang="zh">中文</button>
-        <button type="button" data-lang="en">English</button>
-      </div>
-
-      <div class="sgrid" data-lang="zh">
-        <figure><img loading="lazy" src="assets/screens/zh-luckstrap.png" alt="设置 → Luckstrap"><figcaption><b>Luckstrap</b>检查更新、崩溃报告、进程优先级、诊断数据导出</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-fflags.png" alt="FFlags"><figcaption><b>FFlags</b>帧率上限、抗锯齿、光照技术、渲染模式，预设一键套用</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-appearance.png" alt="个性化"><figcaption><b>个性化</b>8 套主题色板、界面语言、启动器样式与图标</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-friends.png" alt="好友"><figcaption><b>好友</b>按游戏中 / 在线 / 离线分组，一键加入服务器</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-accounts.png" alt="账号切换"><figcaption><b>账号切换</b>多个账号本地加密保存，随时切换</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-bootstrapper.png" alt="启动器"><figcaption><b>启动器</b>多开确认、后台更新、强制重装 Roblox</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/zh-integrations.png" alt="附属功能"><figcaption><b>附属功能</b>游戏追踪、Discord 状态、浏览器启动接管</figcaption></figure>
-      </div>
-
-      <div class="sgrid" data-lang="en" hidden>
-        <figure><img loading="lazy" src="assets/screens/en-luckstrap.png" alt="Settings → Luckstrap"><figcaption><b>Luckstrap</b>Check for updates, crash reports, process priority, diagnostic export</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/en-fflags.png" alt="Engine Settings"><figcaption><b>Engine Settings</b>Framerate limit, MSAA, lighting technology, rendering mode</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/en-appearance.png" alt="Appearance"><figcaption><b>Appearance</b>8 theme palettes, language, bootstrapper style and icon</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/en-friends.png" alt="Friends"><figcaption><b>Friends</b>Grouped into In game / Online / Offline, one-click Join</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/en-accounts.png" alt="Accounts"><figcaption><b>Accounts</b>Multiple accounts stored locally with DPAPI, switch anytime</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/en-bootstrapper.png" alt="Bootstrapper"><figcaption><b>Bootstrapper</b>Multi-instance prompt, background updates, force reinstall</figcaption></figure>
-        <figure><img loading="lazy" src="assets/screens/en-integrations.png" alt="Integrations"><figcaption><b>Integrations</b>Activity tracking, Discord presence, browser launch handling</figcaption></figure>
       </div>
     </section>
 
@@ -266,21 +223,21 @@
       <div class="dl-box">
         <div class="dl-row">
           <div class="dl-name">Luckstrap-full.exe <span class="pill">推荐</span><small>约 178 MB</small></div>
-          <div class="dl-desc">完整版单文件，自带运行时，双击就能用</div>
+          <div class="dl-desc">自带 .NET 运行时，不用另装</div>
           <a class="dl-go" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">下载</a>
         </div>
         <div class="dl-row">
           <div class="dl-name">Luckstrap-lite.exe <small>约 13 MB</small></div>
-          <div class="dl-desc">轻量版，需要 .NET 10 桌面运行时</div>
+          <div class="dl-desc">不含运行时，需要先装 .NET 10 桌面运行时</div>
           <a class="dl-go" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-lite.exe">下载</a>
         </div>
         <div class="dl-row">
           <div class="dl-name">压缩包 zip <small>full / lite 两种</small></div>
-          <div class="dl-desc">自解压包；老版本自动更新用的 Luckstrap.exe 也在</div>
+          <div class="dl-desc">zip 压缩包，full 和 lite 都有；旧版自动更新用的 Luckstrap.exe 也在</div>
           <a class="dl-go" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest" target="_blank" rel="noopener">打开 Releases</a>
         </div>
       </div>
-      <p class="fine">Luckstrap 不改 Roblox 客户端文件。第三方启动器不是官方，用不用自己判断。</p>
+      <p class="fine">Luckstrap 不是 Roblox 官方工具，也不会改动 Roblox 客户端文件。</p>
     </section>
 
     <section class="changelog" id="changelog">
@@ -295,11 +252,11 @@
       <div class="sec-title"><h2>常见问题</h2></div>
       <details>
         <summary>和 Corestrap / Bloxstrap 什么关系？</summary>
-        <p>灵感来自 Corestrap（原 Bloxstrap），代码是另外写的，和它们没有隶属关系。配置和日志放在 %LOCALAPPDATA%\Luckstrap，和 Bloxstrap 分开。</p>
+        <p>灵感来自 Corestrap（原 Bloxstrap），代码是另写的，跟它们没有隶属关系。配置和日志放在 %LOCALAPPDATA%\Luckstrap，和 Bloxstrap 分开。</p>
       </details>
       <details>
         <summary>下载哪个文件？</summary>
-        <p>下 Luckstrap-full.exe，自带运行时，双击就能用。装了 .NET 10 桌面运行时的话可以用 Luckstrap-lite.exe，体积小很多。</p>
+        <p>不确定就下 Luckstrap-full.exe，自带运行时。已经装了 .NET 10 桌面运行时的话，下 Luckstrap-lite.exe，体积小很多。</p>
       </details>
       <details>
         <summary>配置和日志存在哪？</summary>
@@ -307,7 +264,7 @@
       </details>
       <details>
         <summary>遇到问题去哪反馈？</summary>
-        <p>GitHub Issues，带上最新的日志文件最快；也可以先翻 Wiki。</p>
+        <p>去 GitHub Issues，附上 %LOCALAPPDATA%\Luckstrap\Logs 里最新的日志最快。也可以先翻 Wiki。</p>
       </details>
     </section>
   </main>
@@ -316,7 +273,7 @@
     <div class="foot">
       <div>
         © 2026 Luckstrap · MIT 开源 · 社区项目，与 Roblox 公司无关
-        <div class="foot-credit">灵感来自 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap</a>（原 Bloxstrap），感谢它的开源工作。</div>
+        <div class="foot-credit">灵感来自 <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap</a>（原 Bloxstrap）。</div>
       </div>
       <div class="foot-links">
         <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
@@ -328,17 +285,5 @@
   </footer>
 </div>
 
-<script>
-  (function () {
-    var tabs = document.querySelectorAll('.tabs button');
-    var grids = document.querySelectorAll('.sgrid');
-    tabs.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        tabs.forEach(function (b) { b.classList.toggle('on', b === btn); });
-        grids.forEach(function (g) { g.hidden = g.dataset.lang !== btn.dataset.lang; });
-      });
-    });
-  })();
-</script>
 </body>
 </html>
