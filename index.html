@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#0b0e0c">
 <title>Luckstrap — 给 Roblox 换个启动器</title>
 <link rel="canonical" href="https://luckstrap.elauk.top/">
+<link rel="alternate" hreflang="zh-CN" href="https://luckstrap.elauk.top/">
+<link rel="alternate" hreflang="en" href="https://luckstrap.elauk.top/en/">
 <link rel="icon" href="assets/logo.png">
 <meta property="og:title" content="Luckstrap — 给 Roblox 换个启动器">
 <meta property="og:type" content="website">
@@ -47,6 +49,7 @@
   .ver { font-family: var(--mono); font-size: 12px; color: var(--fg-3); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; margin-left: 2px; }
   header nav { margin-left: auto; display: flex; align-items: center; gap: 24px; font-size: 14.5px; color: var(--fg-2); }
   header nav a:hover { color: #fff; }
+  .lang { color: var(--fg-3); }
   .btn-top { background: var(--green); color: var(--ink) !important; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
   .btn-top:hover { background: #57e470; }
 
@@ -144,7 +147,7 @@
     .hero { grid-template-columns: 1fr; padding-bottom: 40px; }
     .art { height: 380px; max-width: 620px; }
     .fgrid { grid-template-columns: 1fr; }
-    header nav a:not(.btn-top) { display: none; }
+    header nav a:not(.btn-top):not(.lang) { display: none; }
   }
   @media (max-width: 600px) {
     .fgrid { grid-template-columns: 1fr; }
@@ -166,6 +169,7 @@
       <a href="#faq">常见问题</a>
       <a href="https://github.com/hckerelauk-git/Luckstrap/wiki" target="_blank" rel="noopener">Wiki</a>
       <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
+      <a class="lang" href="en/">EN</a>
       <a class="btn-top" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">下载</a>
     </nav>
   </header>

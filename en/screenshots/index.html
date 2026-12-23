@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshots — Luckstrap</title>
+<meta name="description" content="Screenshots of the Luckstrap interface in English. Click an image to open the full size.">
+<meta name="theme-color" content="#0b0e0c">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="alternate" hreflang="zh-CN" href="https://luckstrap.elauk.top/screenshots/">
+<link rel="alternate" hreflang="en" href="https://luckstrap.elauk.top/en/screenshots/">
+<style>
+  :root {
+    --bg: #0b0e0c;
+    --panel: #121713;
+    --line: #232b25;
+    --line-2: #2e3831;
+    --fg: #f0f4f1;
+    --fg-2: #b9c6bd;
+    --fg-3: #7f8f84;
+    --green: #3ddc5a;
+    --ink: #04170a;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--sans);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--green); color: var(--ink); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+  .logo-link { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: .2px; }
+  .logo-link img { width: 30px; height: 30px; border-radius: 6px; display: block; }
+  header nav { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 14.5px; color: var(--fg-2); }
+  header nav a:hover { color: #fff; }
+  .lang { color: var(--fg-3); }
+  .btn-top { background: var(--green); color: var(--ink) !important; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
+  .btn-top:hover { background: #57e470; }
+
+  .page-head { padding: 34px 0 8px; }
+  .page-head h1 { font-size: clamp(36px, 4.4vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -1.4px; }
+  .page-head p { margin-top: 10px; font-size: 15.5px; color: var(--fg-2); }
+
+  .group { padding: 34px 0 0; }
+  .group h2 { font-size: 20px; font-weight: 700; letter-spacing: -.2px; margin-bottom: 4px; }
+  .group .hint { font-size: 13px; color: var(--fg-3); margin-bottom: 16px; }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sgrid figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); transition: border-color .2s; }
+  .sgrid figure:hover { border-color: var(--line-2); }
+  .sgrid figure.wide { grid-column: 1 / -1; }
+  .sgrid figure.wide img { max-width: 780px; margin: 0 auto; }
+  .sgrid a { display: block; }
+  .sgrid img { display: block; width: 100%; height: auto; }
+  .sgrid figcaption { font-size: 13px; color: var(--fg-2); padding: 10px 14px; border-top: 1px solid var(--line); }
+  .sgrid figcaption b { color: var(--fg); font-weight: 700; margin-right: 6px; }
+
+  footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 13px; color: var(--fg-3); }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .foot-links { display: flex; gap: 20px; color: var(--fg-2); }
+  .foot-credit { margin-top: 8px; }
+  .foot-credit a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 700px) {
+    .sgrid { grid-template-columns: 1fr; }
+    header nav a:not(.btn-top):not(.lang) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="logo-link" href="../"><img src="../../assets/logo.png" alt="">Luckstrap</a>
+    <nav>
+      <a href="../">Home</a>
+      <a href="https://github.com/hckerelauk-git/Luckstrap/wiki" target="_blank" rel="noopener">Wiki</a>
+      <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
+      <a class="lang" href="../../screenshots/">中文</a>
+      <a class="btn-top" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Screenshots</h1>
+      <p>The English interface on Windows 11 with the default dark theme. Click an image to open the full size.</p>
+    </div>
+
+    <section class="group">
+      <div class="sgrid">
+        <figure><a href="../../assets/screens/en-luckstrap.png" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/screens/en-luckstrap.png" width="1243" height="790" alt="Settings → Luckstrap"></a><figcaption><b>Luckstrap</b>Update check, crash reports, process priority, diagnostic export</figcaption></figure>
+        <figure><a href="../../assets/screens/en-fflags.png" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/screens/en-fflags.png" width="1243" height="790" alt="Engine Settings"></a><figcaption><b>Engine Settings</b>Framerate limit, MSAA, lighting, rendering mode</figcaption></figure>
+        <figure><a href="../../assets/screens/en-appearance.png" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/screens/en-appearance.png" width="1243" height="790" alt="Appearance"></a><figcaption><b>Appearance</b>8 palettes, language, bootstrapper style and icon</figcaption></figure>
+        <figure><a href="../../assets/screens/en-friends.png" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/screens/en-friends.png" width="1243" height="790" alt="Friends"></a><figcaption><b>Friends</b>Grouped into In game / Online / Offline, one-click Join</figcaption></figure>
+        <figure><a href="../../assets/screens/en-accounts.png" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/screens/en-accounts.png" width="1243" height="790" alt="Accounts"></a><figcaption><b>Accounts</b>Multiple accounts stored locally, switch anytime</figcaption></figure>
+        <figure><a href="../../assets/screens/en-bootstrapper.png" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/screens/en-bootstrapper.png" width="1243" height="790" alt="Bootstrapper"></a><figcaption><b>Bootstrapper</b>Multi-instance prompt, background updates, force reinstall</figcaption></figure>
+        <figure class="wide"><a href="../../assets/screens/en-integrations.png" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/screens/en-integrations.png" width="1243" height="790" alt="Integrations"></a><figcaption><b>Integrations</b>Playtime tracking, Discord presence, browser launch handling</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>
+        © 2026 Luckstrap · MIT open source · Community project, not affiliated with Roblox Corporation
+        <div class="foot-credit">Inspired by <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap</a> (formerly Bloxstrap).</div>
+      </div>
+      <div class="foot-links">
+        <a href="../">Home</a>
+        <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hckerelauk-git/Luckstrap/wiki" target="_blank" rel="noopener">Wiki</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

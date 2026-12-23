@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Luckstrap is an alternative launcher for Roblox: change the framerate limit and graphics, switch themes, see friends online, switch between accounts. Checks for updates on launch. Free and open source (MIT).">
+<meta name="theme-color" content="#0b0e0c">
+<title>Luckstrap — An alternative launcher for Roblox</title>
+<link rel="canonical" href="https://luckstrap.elauk.top/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://luckstrap.elauk.top/">
+<link rel="alternate" hreflang="en" href="https://luckstrap.elauk.top/en/">
+<link rel="icon" href="../assets/logo.png">
+<meta property="og:title" content="Luckstrap — An alternative launcher for Roblox">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luckstrap.elauk.top/en/">
+<meta property="og:description" content="An alternative launcher for Roblox: framerate and graphics, themes, friends, multiple accounts. Checks for updates on launch.">
+<meta property="og:image" content="https://luckstrap.elauk.top/assets/og.png?v=8">
+<meta property="og:locale" content="en_US">
+<style>
+  :root {
+    --bg: #0b0e0c;
+    --panel: #121713;
+    --panel-2: #171d18;
+    --line: #232b25;
+    --line-2: #2e3831;
+    --fg: #f0f4f1;
+    --fg-2: #b9c6bd;
+    --fg-3: #7f8f84;
+    --green: #3ddc5a;
+    --green-2: #2fbf4a;
+    --ink: #04170a;
+    --yellow: #ffc83d;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--sans);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--green); color: var(--ink); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- top ---------- */
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+  .logo-link { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: .2px; }
+  .logo-link img { width: 30px; height: 30px; border-radius: 6px; display: block; }
+  .ver { font-family: var(--mono); font-size: 12px; color: var(--fg-3); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; margin-left: 2px; }
+  header nav { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 14.5px; color: var(--fg-2); }
+  header nav a:hover { color: #fff; }
+  .lang { color: var(--fg-3); }
+  .btn-top { background: var(--green); color: var(--ink) !important; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
+  .btn-top:hover { background: #57e470; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; display: grid; grid-template-columns: .93fr 1.07fr; gap: 44px; align-items: center; padding: 46px 0 70px; }
+  .hero::before {
+    content: ""; position: absolute; right: -40px; top: 10px; width: 280px; height: 280px; border-radius: 52px;
+    background: var(--green); opacity: .12; transform: rotate(12deg); pointer-events: none;
+  }
+  .hero-copy { position: relative; z-index: 2; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; margin-bottom: 24px; }
+  .eyebrow b { color: var(--green); font-weight: 700; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+  h1 { font-size: clamp(38px, 4.2vw, 56px); font-weight: 800; line-height: 1.06; letter-spacing: -1.8px; margin-bottom: 22px; }
+  h1 em { font-style: normal; color: var(--green); display: inline-block; white-space: nowrap; position: relative; }
+  h1 em::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 4px; height: 8px; background: var(--yellow); opacity: .85; z-index: -1; border-radius: 3px; }
+  .lead { font-size: 17.5px; color: var(--fg-2); max-width: 500px; margin-bottom: 30px; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 10px;
+    font-size: 16px; font-weight: 700; transition: transform .15s, background .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .btn-solid { background: var(--green); color: var(--ink); }
+  .btn-solid:hover { background: #57e470; }
+  .btn-ghost { border: 1px solid var(--line-2); color: var(--fg); font-weight: 600; }
+  .btn-ghost:hover { border-color: #4a574d; background: var(--panel); }
+  .meta { font-size: 13px; color: var(--fg-3); }
+  .meta a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- hero art: real app screenshots ---------- */
+  .art { position: relative; z-index: 2; height: 440px; }
+  .shot, .shot-sm {
+    position: absolute; display: block; height: auto; border-radius: 12px; border: 1px solid var(--line-2);
+    box-shadow: 0 30px 70px rgba(0,0,0,.6); transition: transform .35s ease; background: var(--panel);
+  }
+  .shot { width: 94%; right: 0; top: 4px; transform: rotate(-1.2deg); }
+  .shot-sm { width: 58%; left: -2%; bottom: -18px; transform: rotate(2.4deg); z-index: 2; box-shadow: 0 24px 60px rgba(0,0,0,.7); }
+  .art:hover .shot { transform: rotate(-1.2deg) translateY(-4px); }
+  .art:hover .shot-sm { transform: rotate(2.4deg) translateY(-4px); }
+
+  /* ---------- features ---------- */
+  .features { padding: 52px 0 0; }
+  .sec-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .sec-title h2 { font-size: 26px; font-weight: 800; letter-spacing: -.4px; }
+  .sec-title span { font-size: 13.5px; color: var(--fg-3); }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fcard { display: grid; grid-template-columns: 38px 1fr; column-gap: 16px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 22px 20px; transition: border-color .2s; }
+  .fcard:hover { border-color: var(--line-2); }
+  .ficon { grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 9px; background: #1a241d; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .ficon svg { width: 20px; height: 20px; }
+  .fcard h3 { grid-column: 2; font-size: 16.5px; font-weight: 700; margin-bottom: 5px; }
+  .fcard p { grid-column: 2; font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
+
+  /* ---------- download ---------- */
+  .download { padding: 52px 0 0; }
+  .dl-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 24px; }
+  .dl-row { display: grid; grid-template-columns: 1.15fr 1.5fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .dl-row:last-child { border-bottom: 0; }
+  .dl-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dl-name small { font-size: 12px; font-weight: 400; color: var(--fg-3); }
+  .pill { font-size: 10.5px; font-weight: 800; color: var(--ink); background: var(--green); padding: 2px 8px; border-radius: 5px; }
+  .dl-desc { font-size: 13.5px; color: var(--fg-2); }
+  .dl-go { font-size: 13.5px; font-weight: 700; color: var(--green); white-space: nowrap; }
+  .dl-go:hover { text-decoration: underline; }
+  .fine { font-size: 12.5px; color: var(--fg-3); margin-top: 12px; }
+
+  /* ---------- changelog ---------- */
+  .changelog { padding: 52px 0 0; }
+  .lrow { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .lrow:last-of-type { border-bottom: 0; }
+  .lrow .v { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--green); }
+  .lrow p { color: var(--fg-2); }
+  .lmore { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--green); }
+
+  /* ---------- faq ---------- */
+  .faq { padding: 52px 0 0; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; background: var(--panel); }
+  summary { font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--green); font-size: 20px; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { font-size: 14px; color: var(--fg-2); margin-top: 10px; }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 13px; color: var(--fg-3); }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .foot-links { display: flex; gap: 20px; color: var(--fg-2); }
+  .foot-credit { margin-top: 8px; }
+  .foot-credit a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; padding-bottom: 40px; }
+    .art { height: 380px; max-width: 620px; }
+    .fgrid { grid-template-columns: 1fr; }
+    header nav a:not(.btn-top):not(.lang) { display: none; }
+  }
+  @media (max-width: 600px) {
+    .fgrid { grid-template-columns: 1fr; }
+    .dl-row { grid-template-columns: 1fr; gap: 4px; }
+    .art { height: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="logo-link" href="./"><img src="../assets/logo.png" alt="">Luckstrap</a>
+    <span class="ver">v3.6.3</span>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="screenshots/">Screenshots</a>
+      <a href="#changelog">Updates</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/hckerelauk-git/Luckstrap/wiki" target="_blank" rel="noopener">Wiki</a>
+      <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
+      <a class="lang" href="../">中文</a>
+      <a class="btn-top" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span><b>v3.6.3</b> · Windows 10 / 11 · MIT open source</div>
+        <h1>A different<br><em>Roblox launcher</em></h1>
+        <p class="lead">Luckstrap is an alternative launcher for Roblox. Change the framerate limit and graphics, switch themes, see which friends are online, and switch between multiple accounts. It checks for updates every time it starts.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">
+            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M169.4 502.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 402.7 224 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 370.7-105.4-105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">View source</a>
+        </div>
+        <p class="meta">Free and open source (MIT) · full includes the .NET runtime, lite needs the .NET 10 Desktop Runtime · <span style="white-space:nowrap">Inspired by <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap (formerly Bloxstrap)</a></span></p>
+      </div>
+
+      <div class="art">
+        <img class="shot" src="../assets/screens/en-luckstrap.png" width="1243" height="790" alt="Luckstrap settings window: update check, crash reports and launcher options">
+        <img class="shot-sm" src="../assets/screens/en-friends.png" width="1243" height="790" alt="Luckstrap friends list grouped into In game, Online and Offline, with Join buttons">
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="sec-title"><h2>Features</h2><span>What Luckstrap adds on top of the stock Roblox launcher</span></div>
+      <div class="fgrid">
+        <div class="fcard">
+          <div class="ficon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="4" rx="1" fill="#3ddc5a"/><rect x="3" y="10" width="12" height="4" rx="1" fill="#3ddc5a" opacity=".55"/><rect x="3" y="16" width="16" height="4" rx="1" fill="#3ddc5a" opacity=".3"/></svg></div>
+          <h3>Framerate and graphics</h3>
+          <p>Presets for the framerate limit, texture quality, rendering mode and MSAA. Apply one with a click, or edit the raw FastFlags yourself.</p>
+        </div>
+        <div class="fcard">
+          <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="#3ddc5a"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="#3ddc5a" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="#3ddc5a" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="#ffc83d"/></svg></div>
+          <h3>Themes and mods</h3>
+          <p>8 colour palettes, plus fonts, cursors and the old sounds. Files are changed locally, so Roblox updates do not overwrite them.</p>
+        </div>
+        <div class="fcard">
+          <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="2" width="7" height="7" rx="2" fill="#3ddc5a"/><rect x="14" y="2" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".55"/><rect x="3" y="12" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".55"/><rect x="14" y="12" width="7" height="7" rx="2" fill="#3ddc5a" opacity=".3"/></svg></div>
+          <h3>Friends and accounts</h3>
+          <p>Friends grouped into In game, Online and Offline, with a Join button. Multiple accounts are stored on this PC, so switching does not need a new login.</p>
+        </div>
+        <div class="fcard">
+          <div class="ficon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="8" rx="2" fill="#3ddc5a"/><rect x="8" y="12" width="14" height="8" rx="2" fill="#3ddc5a" opacity=".5"/></svg></div>
+          <h3>Updates and crash reports</h3>
+          <p>Checks for updates on launch, downloads through mirrors and verifies SHA-256 before installing. Crashes leave a local report you can send to GitHub in one click.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="sec-title"><h2>Download</h2><span>Every build is on GitHub Releases, with SHA256SUMS.txt</span></div>
+      <div class="dl-box">
+        <div class="dl-row">
+          <div class="dl-name">Luckstrap-full.exe <span class="pill">Recommended</span><small>about 178 MB</small></div>
+          <div class="dl-desc">Includes the .NET runtime, nothing else to install</div>
+          <a class="dl-go" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-full.exe">Download</a>
+        </div>
+        <div class="dl-row">
+          <div class="dl-name">Luckstrap-lite.exe <small>about 13 MB</small></div>
+          <div class="dl-desc">No runtime included, needs the .NET 10 Desktop Runtime</div>
+          <a class="dl-go" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest/download/Luckstrap-lite.exe">Download</a>
+        </div>
+        <div class="dl-row">
+          <div class="dl-name">Zip archives <small>full and lite</small></div>
+          <div class="dl-desc">Zip builds for both variants; also has Luckstrap.exe for older auto-updates</div>
+          <a class="dl-go" href="https://github.com/hckerelauk-git/Luckstrap/releases/latest" target="_blank" rel="noopener">Open Releases</a>
+        </div>
+      </div>
+      <p class="fine">Luckstrap is not an official Roblox tool and does not modify Roblox client files.</p>
+    </section>
+
+    <section class="changelog" id="changelog">
+      <div class="sec-title"><h2>Recent updates</h2></div>
+      <div class="lrow"><span class="v">v3.6.3</span><p>Settings search now finds individual settings; 7 fixes including the friends page stuck loading, lost input on window close, and Ctrl+S not working</p></div>
+      <div class="lrow"><span class="v">v3.6.2</span><p>Settings search matches keywords inside pages, so "update" or "framerate" jumps straight to the page</p></div>
+      <div class="lrow"><span class="v">v3.6.1</span><p>Friends list shows names and online state again, with groups and the Join button back</p></div>
+      <a class="lmore" href="https://github.com/hckerelauk-git/Luckstrap/releases" target="_blank" rel="noopener">All release notes</a>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="sec-title"><h2>FAQ</h2></div>
+      <details>
+        <summary>How is this related to Corestrap / Bloxstrap?</summary>
+        <p>Inspired by Corestrap (formerly Bloxstrap). The code is written separately and there is no affiliation. Config and logs live in %LOCALAPPDATA%\Luckstrap, separate from Bloxstrap.</p>
+      </details>
+      <details>
+        <summary>Which file should I download?</summary>
+        <p>When in doubt, get Luckstrap-full.exe, it includes the runtime. If you already have the .NET 10 Desktop Runtime, Luckstrap-lite.exe is much smaller.</p>
+      </details>
+      <details>
+        <summary>Where are config and logs stored?</summary>
+        <p>Both in %LOCALAPPDATA%\Luckstrap. Logs are in the Logs subfolder, crash reports in Logs\Crashes.</p>
+      </details>
+      <details>
+        <summary>Where do I report a problem?</summary>
+        <p>GitHub Issues, with the newest log from %LOCALAPPDATA%\Luckstrap\Logs attached. Check the Wiki first if you have not.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>
+        © 2026 Luckstrap · MIT open source · Community project, not affiliated with Roblox Corporation
+        <div class="foot-credit">Inspired by <a href="https://corestrap.app/" target="_blank" rel="noopener">Corestrap</a> (formerly Bloxstrap).</div>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/hckerelauk-git/Luckstrap" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hckerelauk-git/Luckstrap/wiki" target="_blank" rel="noopener">Wiki</a>
+        <a href="https://github.com/hckerelauk-git/Luckstrap/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/hckerelauk-git/Luckstrap/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
