@@ -4,6 +4,10 @@
 
 <h1 align="center">Luckstrap</h1>
 
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1aqS7zyEwD/"><b>▶ Demo video (Bilibili, 46s, Chinese UI)</b></a>
+</p>
+
 ----
 
 A multi-purpose Roblox launcher based on [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap).
