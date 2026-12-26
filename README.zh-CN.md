@@ -4,6 +4,10 @@
 
 <h1 align="center">Luckstrap</h1>
 
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1aqS7zyEwD/"><b>▶ 实机演示视频（B站，46 秒）</b></a>
+</p>
+
 ----
 
 [English](README.md)
