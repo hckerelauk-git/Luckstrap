@@ -93,6 +93,15 @@
   .art:hover .shot { transform: rotate(-1.2deg) translateY(-4px); }
   .art:hover .shot-sm { transform: rotate(2.4deg) translateY(-4px); }
 
+  /* ---------- video ---------- */
+  .video-band { display: block; margin-top: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color .2s; }
+  .video-band:hover { border-color: var(--green); }
+  .video-band-inner { display: grid; grid-template-columns: 240px 1fr auto; gap: 22px; align-items: center; }
+  .video-band img { display: block; width: 240px; height: 136px; object-fit: cover; }
+  .video-txt b { display: block; font-size: 16.5px; font-weight: 700; color: var(--fg); margin-bottom: 4px; }
+  .video-txt span { font-size: 13.5px; color: var(--fg-3); }
+  .video-go { padding-right: 24px; font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
   /* ---------- features ---------- */
   .features { padding: 52px 0 0; }
   .sec-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
@@ -196,6 +205,14 @@
         <img class="shot-sm" src="../assets/screens/en-friends.png" width="1243" height="790" alt="Luckstrap friends list grouped into In game, Online and Offline, with Join buttons">
       </div>
     </section>
+
+    <a class="video-band" href="https://www.bilibili.com/video/BV1aqS7zyEwD/" target="_blank" rel="noopener">
+      <div class="video-band-inner">
+        <img src="../assets/bili-cover.jpg" alt="Luckstrap demo video cover" loading="lazy">
+        <div class="video-txt"><b>Luckstrap demo video (Bilibili, Chinese UI)</b><span>46 seconds of the interface, themes, FFlags, friends and accounts</span></div>
+        <span class="video-go">Watch on Bilibili</span>
+      </div>
+    </a>
 
     <section class="features" id="features">
       <div class="sec-title"><h2>Features</h2><span>What Luckstrap adds on top of the stock Roblox launcher</span></div>

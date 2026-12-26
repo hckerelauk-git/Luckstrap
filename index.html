@@ -93,6 +93,15 @@
   .art:hover .shot { transform: rotate(-1.2deg) translateY(-4px); }
   .art:hover .shot-sm { transform: rotate(2.4deg) translateY(-4px); }
 
+  /* ---------- video ---------- */
+  .video-band { display: block; margin-top: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color .2s; }
+  .video-band:hover { border-color: var(--green); }
+  .video-band-inner { display: grid; grid-template-columns: 240px 1fr auto; gap: 22px; align-items: center; }
+  .video-band img { display: block; width: 240px; height: 136px; object-fit: cover; }
+  .video-txt b { display: block; font-size: 16.5px; font-weight: 700; color: var(--fg); margin-bottom: 4px; }
+  .video-txt span { font-size: 13.5px; color: var(--fg-3); }
+  .video-go { padding-right: 24px; font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
   /* ---------- features ---------- */
   .features { padding: 52px 0 0; }
   .sec-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
@@ -196,6 +205,14 @@
         <img class="shot-sm" src="assets/screens/zh-friends.png" width="1243" height="790" alt="Luckstrap 好友列表：按游戏中、在线、离线分组，一键加入">
       </div>
     </section>
+
+    <a class="video-band" href="https://www.bilibili.com/video/BV1aqS7zyEwD/" target="_blank" rel="noopener">
+      <div class="video-band-inner">
+        <img src="assets/bili-cover.jpg" alt="Luckstrap 演示视频封面" loading="lazy">
+        <div class="video-txt"><b>Luckstrap 实机演示视频（B站）</b><span>46 秒看完界面、主题切换、FFlags、好友和多账号</span></div>
+        <span class="video-go">去 B 站看看</span>
+      </div>
+    </a>
 
     <section class="features" id="features">
       <div class="sec-title"><h2>功能</h2><span>Luckstrap 在原生启动器之外加的东西</span></div>
